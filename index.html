@@ -35,6 +35,36 @@ table{border-collapse:collapse;width:100%;margin-top:20px;background:rgba(255,25
 #topBtn{position:fixed;right:22px;bottom:70px;z-index:25;display:none;border:1px solid var(--line);background:#0b2138;color:white;padding:9px 12px;border-radius:3px;cursor:pointer}
 @media(max-width:850px){.nav{display:none}.hero-grid,.grid2,.demo{grid-template-columns:1fr}.hero-logo{min-height:220px}.hero-logo img{max-height:230px}.section{padding:85px 22px 75px;min-height:100vh}.grid3,.steps{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr}.artbox{min-height:220px}.demo-panel .artbox{height:260px}.footer{left:22px;right:22px}}
 @media(max-width:520px){.grid3,.steps{grid-template-columns:1fr}.brand img{width:43px}.brand b{font-size:15px}.section{padding-left:18px;padding-right:18px}}
+
+/* Technical alignment + staged print sequence */
+.dual-callout{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+.dual-number{padding:24px;background:linear-gradient(135deg,rgba(251,79,20,.2),rgba(11,32,55,.95));border:1px solid rgba(251,79,20,.55);position:relative}
+.dual-number strong{font:900 clamp(58px,8vw,104px)/.9 'Barlow Condensed';color:var(--orange);display:block}
+.dual-number span{display:block;text-transform:uppercase;letter-spacing:.14em;font-size:12px;margin-top:12px;color:#d7e1eb}
+.reason-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.reason-strip .card{min-height:130px}
+.sequence{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:20px;margin-top:22px;align-items:stretch}
+.sequence-stage{background:#eef1f4;border-radius:5px;position:relative;min-height:390px;overflow:hidden;padding:14px}
+.sequence-stage .stage-layer{position:absolute;inset:4%;width:92%;height:92%;object-fit:fill;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.sequence-stage .stage-layer.show{opacity:1}
+.sequence-stage .stage-layer.pass-block{filter:grayscale(1) brightness(.16)}
+.sequence-stage .stage-layer.pass-white{filter:grayscale(1) brightness(0) invert(1)}
+.sequence-stage .stage-layer.pass-orange{filter:none}
+.align-guide{position:absolute;inset:4%;pointer-events:none;border:1px dashed rgba(0,80,130,.35)}
+.align-guide:before{content:"";position:absolute;top:0;bottom:0;left:48%;border-left:2px dashed #00a6d8}
+.align-guide:after{content:"";position:absolute;left:0;right:0;top:83%;border-top:2px dashed #e34b20}
+.guide-label{position:absolute;z-index:8;background:#06213a;color:white;font:700 9px Inter,sans-serif;letter-spacing:.1em;padding:5px 7px;border-radius:2px}
+.guide-label.center{left:48%;top:5px;transform:translateX(5px)}.guide-label.bottom{right:5px;top:83%;transform:translateY(-100%)}
+.sequence-info{background:rgba(255,255,255,.04);border:1px solid var(--line);padding:22px;border-radius:5px;display:flex;flex-direction:column}
+.sequence-info .phase{font:900 56px/.9 'Barlow Condensed';color:var(--orange)}
+.sequence-info h3{margin-top:14px}
+.sequence-controls{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.sequence-controls button{cursor:pointer;border:1px solid var(--line);background:#0b2138;color:#d5e0e9;padding:10px 12px;border-radius:3px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.sequence-controls button.active{background:var(--orange);border-color:var(--orange);color:#fff}
+.sequence-note{font-size:12px;line-height:1.55;color:#aebdca;margin-top:15px}
+.pass-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:10px;color:#c6d2de;text-transform:uppercase;letter-spacing:.08em}
+.pass-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#242424}.pass-legend .white{background:#fff;border:1px solid #9ba7b2}.pass-legend .orange{background:#fa5d2c}
+@media(max-width:850px){.dual-callout,.sequence{grid-template-columns:1fr}.reason-strip{grid-template-columns:1fr}.sequence-stage{min-height:300px}}
 </style>
 </head>
 <body>
@@ -46,10 +76,13 @@ table{border-collapse:collapse;width:100%;margin-top:20px;background:rgba(255,25
 <div class="footer"><span>Production engineering · Screen printing</span><span>01 / 06</span></div>
 </section>
 <section class="section" id="config" data-no="02">
-<div class="kicker">01 · Referencia de armado</div><h2>Así debe quedar la manga</h2><p class="lead">El archivo <strong>TODO.svg</strong> es la referencia principal de la composición armada. Esta vista se presenta como guía de distribución; el logo de Denver Broncos de la portada es únicamente decorativo y no forma parte del arte de manga.</p>
-<div class="artbox" style="margin-top:25px;min-height:360px"><img src="archivos/svg/TODO.svg" alt="Referencia de armado de manga, archivo TODO.svg"></div>
-<div class="caption">REFERENCIA DE ARMADO · TODO.svg · COMPOSICIÓN ORIGINAL</div>
-<div class="footer"><span>Assembly reference</span><span>02 / 06</span></div>
+<div class="kicker">01 · Decisión de montaje</div><h2>Dos mangas.<br><span style="color:var(--orange)">Dos montajes.</span></h2>
+<p class="lead">La manga izquierda y la derecha se preparan en <strong>tableros independientes</strong>. No se recomienda reunir ambas en un solo tablero: en la prueba conjunta aparecieron desviaciones de registro en las líneas finas.</p>
+<div class="dual-callout"><div class="dual-number"><strong>01</strong><span>Montaje · Manga izquierda</span></div><div class="dual-number"><strong>02</strong><span>Montaje · Manga derecha</span></div></div>
+<div class="reason-strip"><div class="card"><span class="tag">Control de registro</span><h3>Menos interferencia</h3><p>Cada manga conserva su propio eje y referencias de alineación.</p></div><div class="card"><span class="tag">Calidad visual</span><h3>Líneas finas</h3><p>Se evita forzar el registro de dos orientaciones dentro de un mismo montaje.</p></div><div class="card cyan"><span class="tag">Orientación</span><h3>Izquierda / derecha</h3><p>La manga derecha requiere el espejo selectivo de los componentes; el patch mantiene su sentido.</p></div></div>
+<div class="artbox" style="margin-top:26px;min-height:340px"><img src="archivos/svg/TODO.svg" alt="Referencia de armado de manga, archivo TODO.svg"></div>
+<div class="caption">REFERENCIA VISUAL DE ARMADO · TODO.svg · EL LOGO BRONCOS ES SOLO DECORATIVO</div>
+<div class="footer"><span>Two independent sleeve setups</span><span>02 / 06</span></div>
 </section>
 <section class="section" id="orientacion" data-no="03">
 <div class="kicker">02 · Regla de orientación</div><h2>Espejo selectivo, no total</h2><p class="lead">El juego de archivos se preparó para la manga izquierda. Para representar la derecha, se refleja horizontalmente cada componente de manga, pero el patch permanece en su orientación original.</p>
@@ -61,16 +94,25 @@ table{border-collapse:collapse;width:100%;margin-top:20px;background:rgba(255,25
 <div class="footer"><span>Interactive orientation demo</span><span>03 / 06</span></div>
 </section>
 <section class="section" id="componentes" data-no="04">
-<div class="kicker">03 · Desglose de componentes</div><h2>Una base, cuatro reflejos y una excepción</h2>
-<div class="grid3">
-<div class="card"><span class="tag">01 · Fondo</span><div class="artbox" style="min-height:160px;margin:10px 0"><img src="archivos/svg/fondo.svg"></div><p>Original para izquierda; espejo horizontal para derecha.</p></div>
-<div class="card"><span class="tag">02 · Patrones</span><div class="artbox" style="min-height:160px;margin:10px 0"><img src="archivos/svg/patrones.svg"></div><p>Un único juego base; cambia la orientación para la manga derecha.</p></div>
-<div class="card"><span class="tag">03 · Montaña</span><div class="artbox" style="min-height:160px;margin:10px 0"><img src="archivos/svg/screen%20printng.svg"></div><p>Pico alto hacia la izquierda en manga izquierda y hacia la derecha en manga derecha.</p></div>
-<div class="card"><span class="tag">04 · Swoosh</span><div class="artbox" style="min-height:160px;margin:10px 0"><img src="archivos/svg/SWOOSH.svg"></div><p>Se refleja horizontalmente para la manga derecha.</p></div>
-<div class="card cyan"><span class="tag">05 · Patch</span><div class="artbox" style="min-height:160px;margin:10px 0"><img src="archivos/svg/pATCH.svg"></div><p><strong>Misma orientación</strong> en ambas mangas. No aplicar espejo.</p></div>
-<div class="card"><span class="tag">06 · Identidad</span><div class="artbox dark" style="min-height:160px;margin:10px 0"><img src="archivos/svg/denver-broncos-on-an-abraded-steel-texture-movie-poster-prints-transparent.png" style="max-height:140px"></div><p>Logo decorativo de la presentación. No pertenece al montaje de manga.</p></div>
+<div class="kicker">03 · Secuencia de impresión</div><h2>Montaje por etapas</h2>
+<p class="lead">La demostración construye la manga en el orden de colocación. El patrón permanece como base de referencia; la montaña se presenta en tres pasadas de color antes de añadir el swoosh y el patch.</p>
+<div class="sequence">
+<div><div class="sequence-stage" id="sequenceStage">
+<img class="stage-layer show" id="seqPattern" src="archivos/svg/patrones.svg" alt="Patrón base">
+<img class="stage-layer" id="seqBlock" src="archivos/svg/screen%20printng.svg" alt="Montaña, pasada de bloqueador C">
+<img class="stage-layer" id="seqWhite" src="archivos/svg/screen%20printng.svg" alt="Montaña, pasada de base blanca">
+<img class="stage-layer" id="seqOrange" src="archivos/svg/screen%20printng.svg" alt="Montaña, pasada naranja">
+<img class="stage-layer" id="seqSwoosh" src="archivos/svg/SWOOSH.svg" alt="Swoosh">
+<img class="stage-layer" id="seqPatch" src="archivos/svg/pATCH.svg" alt="Patch">
+<div class="align-guide"></div><span class="guide-label center">EJE / LÍNEA CENTRAL</span><span class="guide-label bottom">REFERENCIA INFERIOR</span>
 </div>
-<div class="footer"><span>Asset map</span><span>04 / 06</span></div>
+<div class="pass-legend"><span><i></i>Bloqueador C</span><span><i class="white"></i>Base blanca</span><span><i class="orange"></i>Naranja</span></div>
+<div class="sequence-controls" id="sequenceControls"><button class="active" data-step="0">01 · Patrón</button><button data-step="1">02 · Bloqueador</button><button data-step="2">03 · Base blanca</button><button data-step="3">04 · Naranja</button><button data-step="4">05 · Swoosh</button><button data-step="5">06 · Patch</button></div>
+</div>
+<div class="sequence-info"><div class="phase" id="phaseNumber">01 / 06</div><h3 id="phaseTitle">Patrón base</h3><p class="muted" id="phaseText">Primero se coloca el patrón. Su línea central y su referencia inferior gobiernan la alineación de las capas siguientes.</p><div class="sequence-controls"><button id="seqPrev">← Anterior</button><button id="seqNext">Siguiente →</button><button id="seqAuto">▶ Reproducir secuencia</button></div><p class="sequence-note">Simulación visual de las etapas y tintas. No sustituye la separación técnica ni define por sí sola los valores reales de impresión.</p></div>
+</div>
+<div class="callout">Alineación crítica: mantener el arte dentro de la referencia del patrón, registrar la montaña contra el eje central y hacer coincidir su extremo inferior con la línea baja del patrón. Repetir el proceso en el segundo montaje con la orientación de manga derecha.</div>
+<div class="footer"><span>Layer-by-layer assembly simulation</span><span>04 / 06</span></div>
 </section>
 <section class="section" id="registro" data-no="05">
 <div class="kicker">04 · Observaciones de producción</div><h2>El reto: registro de líneas finas</h2><p class="lead">Se intentó montar ambas mangas en un solo juego de patrones. Durante la prueba aparecieron problemas de registro, especialmente en las líneas más delgadas.</p>
@@ -88,6 +130,30 @@ table{border-collapse:collapse;width:100%;margin-top:20px;background:rgba(255,25
 <button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Inicio</button>
 <div class="controls"><button id="prev">←</button><button id="next">→</button><button id="full">⛶ Pantalla completa</button></div>
 <script>
+
+const sequenceSteps=[
+{title:'Patrón base',text:'Primero se coloca el patrón. Su línea central y su referencia inferior gobiernan la alineación de las capas siguientes.',layers:['seqPattern']},
+{title:'Bloqueador C',text:'Primera pasada de la montaña: bloqueador C. La posición debe conservar el eje y la referencia inferior del patrón.',layers:['seqPattern','seqBlock']},
+{title:'Base blanca',text:'Segunda pasada: base blanca sobre la misma silueta de montaña. Se conserva el registro de la primera pasada.',layers:['seqPattern','seqBlock','seqWhite']},
+{title:'Naranja',text:'Tercera pasada: naranja. Las tres pasadas de montaña deben coincidir entre sí y permanecer alineadas con el patrón.',layers:['seqPattern','seqBlock','seqWhite','seqOrange']},
+{title:'Swoosh',text:'Se incorpora el swoosh después de completar las pasadas de montaña, respetando las referencias del patrón.',layers:['seqPattern','seqBlock','seqWhite','seqOrange','seqSwoosh']},
+{title:'Patch',text:'El patch se coloca al final. En el montaje de la manga derecha conserva su orientación original: no se refleja.',layers:['seqPattern','seqBlock','seqWhite','seqOrange','seqSwoosh','seqPatch']}
+];
+let sequenceIndex=0,sequenceTimer=null;
+function showSequenceStep(index){
+ sequenceIndex=Math.max(0,Math.min(sequenceSteps.length-1,index));
+ const step=sequenceSteps[sequenceIndex];
+ document.querySelectorAll('#sequenceStage .stage-layer').forEach(el=>el.classList.toggle('show',step.layers.includes(el.id)));
+ document.querySelectorAll('#sequenceControls [data-step]').forEach(b=>b.classList.toggle('active',Number(b.dataset.step)===sequenceIndex));
+ document.getElementById('phaseNumber').textContent=String(sequenceIndex+1).padStart(2,'0')+' / 06';
+ document.getElementById('phaseTitle').textContent=step.title;
+ document.getElementById('phaseText').textContent=step.text;
+}
+document.querySelectorAll('#sequenceControls [data-step]').forEach(b=>b.addEventListener('click',()=>{if(sequenceTimer){clearInterval(sequenceTimer);sequenceTimer=null;document.getElementById('seqAuto').textContent='▶ Reproducir secuencia'}showSequenceStep(Number(b.dataset.step))}));
+document.getElementById('seqPrev').onclick=()=>showSequenceStep(sequenceIndex-1);
+document.getElementById('seqNext').onclick=()=>showSequenceStep(sequenceIndex+1);
+document.getElementById('seqAuto').onclick=()=>{if(sequenceTimer){clearInterval(sequenceTimer);sequenceTimer=null;document.getElementById('seqAuto').textContent='▶ Reproducir secuencia';return}showSequenceStep(0);document.getElementById('seqAuto').textContent='Ⅱ Pausar';sequenceTimer=setInterval(()=>{if(sequenceIndex>=5){clearInterval(sequenceTimer);sequenceTimer=null;document.getElementById('seqAuto').textContent='▶ Reproducir secuencia';return}showSequenceStep(sequenceIndex+1)},1700)};
+
 const sections=[...document.querySelectorAll('.section')];let active=0;
 function go(n){active=Math.max(0,Math.min(sections.length-1,n));sections[active].scrollIntoView({behavior:'smooth'});}
 document.getElementById('prev').onclick=()=>go(active-1);document.getElementById('next').onclick=()=>go(active+1);
