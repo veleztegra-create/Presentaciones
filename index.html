@@ -212,6 +212,9 @@ th{font-size:10px;color:#ff936f;text-transform:uppercase;letter-spacing:.15em}td
 .shortcuts-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:11px}
 .shortcut-item{display:flex;justify-content:space-between;align-items:center;padding:8px;background:rgba(255,255,255,.05);border-radius:4px}
 .shortcut-key{background:var(--panel2);padding:4px 8px;border-radius:3px;font-weight:800;font-family:monospace;color:var(--cyan)}
+
+@media(max-width:900px){.config-intro{grid-template-columns:1fr}.config-pair{max-height:260px}.simplified-sequence{grid-template-columns:1fr}}
+@media(max-width:640px){.zoom-lens{width:145px;height:145px}}
 </style>
 </head>
 <body>
@@ -333,8 +336,8 @@ th{font-size:10px;color:#ff936f;text-transform:uppercase;letter-spacing:.15em}td
 <p class="muted">El archivo de prueba con ambas mangas permite observar el defecto en la manga inferior. La ampliación se centra en esa zona para identificar dónde la base blanca se sale del límite previsto.</p>
 <div class="zoom-window auto-zoom" id="zoomWindow">
 <img id="zoomEvidence" src="archivos/svg/2%20mangas.svg" alt="Vista completa de las dos mangas y ampliación automática del desborde de la base blanca">
-</div>
 <div class="zoom-lens" id="zoomLens" aria-hidden="true"></div>
+</div>
 <div class="zoom-actions">
 <button id="zoomReplay" type="button" data-tooltip="Repetir animación de zoom">↻ Repetir zoom</button>
 <button id="zoomToggle" type="button" data-tooltip="Activar la lupa de ampliación">⌕ Activar lupa</button>
@@ -414,9 +417,9 @@ th{font-size:10px;color:#ff936f;text-transform:uppercase;letter-spacing:.15em}td
 </div>
 </div>
 <table class="fade-up">
-<thead><tr><th>Parámetro</th><th>Desplazamiento</th></tr></thead>
+<thead><tr><th>Parámetro</th><th>Reducción</th></tr></thead>
 <tbody>
-<tr data-tooltip="Valor de corrección para bloqueador"><td>Bloqueador C</td><td>-0.017</td></tr>
+<tr data-tooltip="Valor de corrección para bloqueador"><td>Bloqueador C</td><td>-0.17</td></tr>
 <tr data-tooltip="Valor de corrección para base blanca"><td>Base blanca</td><td>-0.5</td></tr>
 </tbody>
 </table>
@@ -622,12 +625,15 @@ function moveLens(e) {
  zoomLens.style.top = (y - lensH / 2) + 'px';
  const renderedW = zoomImg.clientWidth;
  const renderedH = zoomImg.clientHeight;
- const offsetX = zoomImg.offsetLeft;
- const offsetY = zoomImg.offsetTop;
- const imageX = x - offsetX;
- const imageY = y - offsetY;
+ const naturalW = zoomImg.naturalWidth || renderedW;
+ const naturalH = zoomImg.naturalHeight || renderedH;
+ const fitScale = Math.min(renderedW / naturalW, renderedH / naturalH);
+ const drawW = naturalW * fitScale;
+ const drawH = naturalH * fitScale;
+ const imageX = x - (renderedW - drawW) / 2;
+ const imageY = y - (renderedH - drawH) / 2;
  zoomLens.style.backgroundImage = 'url("' + zoomSource + '")';
- zoomLens.style.backgroundSize = (renderedW * lensMagnification) + 'px ' + (renderedH * lensMagnification) + 'px';
+ zoomLens.style.backgroundSize = (drawW * lensMagnification) + 'px ' + (drawH * lensMagnification) + 'px';
  zoomLens.style.backgroundPosition = (-(imageX * lensMagnification) + lensW/2) + 'px ' + (-(imageY * lensMagnification) + lensH/2) + 'px';
 }
 zoomWindow.addEventListener('mousemove', e => { if (manualZoom) moveLens(e); });
