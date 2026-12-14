@@ -268,11 +268,7 @@ th{font-size:10px;color:#ff936f;text-transform:uppercase;letter-spacing:.15em}td
 <button class="panel-btn" onclick="togglePresentation()" id="presentBtn" data-tooltip="Modo presentación">🎬 Presentar</button>
 <button class="panel-btn" onclick="restartAnimations()" data-tooltip="Reiniciar todas las animaciones">↻ Reiniciar</button>
 <button class="panel-btn" onclick="document.getElementById('shortcutsHelp').classList.add('show')" data-tooltip="Ver atajos">?</button>
-<div class="speed-control">
-<span>Velocidad:</span>
-<input type="range" class="speed-slider" id="speedSlider" min="0.5" max="2" step="0.1" value="1" onchange="updateSpeed(this.value)">
-<span id="speedValue">1x</span>
-</div>
+
 </div>
 </div>
 
@@ -419,8 +415,8 @@ th{font-size:10px;color:#ff936f;text-transform:uppercase;letter-spacing:.15em}td
 <table class="fade-up">
 <thead><tr><th>Parámetro</th><th>Reducción</th></tr></thead>
 <tbody>
-<tr data-tooltip="Valor de corrección para bloqueador"><td>Bloqueador C</td><td>-0.17</td></tr>
-<tr data-tooltip="Valor de corrección para base blanca"><td>Base blanca</td><td>-0.5</td></tr>
+<tr data-tooltip="Reducción aplicada al bloqueador C"><td>Bloqueador C</td><td>-0.17</td></tr>
+<tr data-tooltip="Reducción aplicada a la base blanca"><td>Base blanca</td><td>-0.5</td></tr>
 </tbody>
 </table>
 </div>
