@@ -121,7 +121,7 @@ h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:'Barlow Condensed';text-transform:u
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{cursor:pointer;background:#0b2138;color:#b9c8d6;border:1px solid var(--line);padding:11px 16px;border-radius:3px;font-size:11px;text-transform:uppercase;font-weight:800;letter-spacing:.1em;transition:all .3s;position:relative;overflow:hidden}
 .tab:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(0,0,0,.2)}
 .tab.active{background:var(--orange);border-color:var(--orange);color:white;box-shadow:0 0 20px rgba(251,79,20,.4)}
-.demo{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}.demo-panel{background:rgba(255,255,255,.035);border:1px solid var(--line);padding:18px;border-radius:5px;transition:all .3s}.demo-panel:hover{border-color:rgba(0,183,239,.4)}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}.single-sleeve{grid-template-columns:minmax(0,1fr)}.single-sleeve .demo-panel{max-width:900px;width:100%;margin:0 auto}.single-sleeve .artbox{height:auto;min-height:0;padding:12px}.single-sleeve-image{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain}.demo-panel{background:rgba(255,255,255,.035);border:1px solid var(--line);padding:18px;border-radius:5px;transition:all .3s}.demo-panel:hover{border-color:rgba(0,183,239,.4)}
 .demo-panel h3{font-size:22px}.demo-panel .artbox{height:330px}.key{color:var(--cyan);font-weight:800}
 .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.metric{padding:19px;background:#0d2742;border:1px solid var(--line);border-top:3px solid var(--orange);transition:all .3s;cursor:pointer;position:relative;overflow:hidden}
 .metric:hover{transform:translateY(-5px);box-shadow:0 10px 25px rgba(0,0,0,.3)}
@@ -141,7 +141,7 @@ th{font-size:10px;color:#ff936f;text-transform:uppercase;letter-spacing:.15em}td
 @media(max-width:520px){.grid3,.steps{grid-template-columns:1fr}.brand img{width:43px}.brand b{font-size:15px}.section{padding-left:18px;padding-right:18px}}
 
 /* Technical alignment + staged print sequence */
-.dual-callout{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+.config-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,1fr);gap:30px;align-items:center}.config-pair{display:block;width:100%;height:auto;max-height:320px;object-fit:contain;background:#f2f4f6;border-radius:5px;padding:12px}.dual-callout{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
 .dual-number{padding:24px;background:linear-gradient(135deg,rgba(251,79,20,.2),rgba(11,32,55,.95));border:1px solid rgba(251,79,20,.55);position:relative;transition:all .3s;cursor:pointer;overflow:hidden}
 .dual-number:hover{transform:translateY(-5px);box-shadow:0 15px 35px rgba(251,79,20,.2)}
 .dual-number strong{font:900 clamp(58px,8vw,104px)/.9 'Barlow Condensed';color:var(--orange);display:block;transition:all .3s}
@@ -180,11 +180,11 @@ th{font-size:10px;color:#ff936f;text-transform:uppercase;letter-spacing:.15em}td
 #seqBlock{filter:grayscale(1) brightness(.12)}
 #seqWhite{filter:brightness(0) invert(1) drop-shadow(0 0 1px rgba(0,0,0,.65))}
 #seqOrange{filter:none}
-.sequence-stage{background:#d5dce4}
+.sequence-stage{background:#d5dce4}.simplified-sequence{grid-template-columns:minmax(0,1.4fr) minmax(250px,.6fr)}#seqBlock.show{transform:scale(.9983)}#seqWhite.show{transform:scale(.995)}
 .diagnostic-zoom{margin-top:26px;border:1px solid rgba(251,79,20,.45);background:#0b2037;padding:16px;border-radius:5px;transition:all .3s}
 .diagnostic-zoom:hover{box-shadow:0 0 30px rgba(251,79,20,.2)}
 .zoom-window{height:clamp(300px,48vw,560px);overflow:hidden;position:relative;background:#d8dee6;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;cursor:zoom-in}
-.zoom-window.zoomed{cursor:zoom-out}
+.zoom-window.zoomed{cursor:crosshair}.zoom-lens{display:none;position:absolute;z-index:5;width:190px;height:190px;border:5px solid #fff;border-radius:50%;box-shadow:0 5px 24px rgba(0,0,0,.55),0 0 0 2px rgba(0,0,0,.3);pointer-events:none;background-repeat:no-repeat;background-color:#d8dee6}.zoom-window.lens-active{cursor:none}.zoom-window.lens-active .zoom-lens{display:block}
 .zoom-window img{display:block;width:100%;height:100%;object-fit:contain;transform:scale(1);transform-origin:50% 58%;transition:transform .1s}
 .zoom-window.auto-zoom img{animation:zoomToWhiteSpill 10s cubic-bezier(.4,0,.2,1) 1.2s forwards}
 @keyframes zoomToWhiteSpill{0%,18%{transform:scale(1)}75%,100%{transform:scale(3.15)}}
@@ -310,48 +310,14 @@ th{font-size:10px;color:#ff936f;text-transform:uppercase;letter-spacing:.15em}td
 </section>
 
 <section class="section" id="config" data-no="02">
-<div class="fade-up">
+<div class="config-intro fade-up">
+<div>
 <div class="kicker">01 · Decisión de montaje</div>
 <h2>Dos mangas.<br><span style="color:var(--orange)">Dos montajes.</span></h2>
 <p class="lead">La manga izquierda y la derecha se preparan en <strong>tableros independientes</strong>. No se recomienda reunir ambas en un solo tablero: en la prueba conjunta aparecieron desviaciones de registro en las líneas finas.</p>
 </div>
-<div class="dual-callout stagger">
-<div class="dual-number" onclick="notify('Montaje 01', 'Configuración para manga izquierda seleccionada')">
-<strong>01</strong>
-<span>Montaje · Manga izquierda</span>
+<img class="config-pair" src="https://raw.githubusercontent.com/veleztegra-create/Presentaciones/44d7bfa2badf408ce572918896ca0bf14f42eb98/archivos/svg/L-R.svg" alt="Montaje de manga izquierda y manga derecha">
 </div>
-<div class="dual-number" onclick="notify('Montaje 02', 'Configuración para manga derecha seleccionada')">
-<strong>02</strong>
-<span>Montaje · Manga derecha</span>
-</div>
-</div>
-<div class="reason-strip stagger">
-<div class="card" data-tooltip="Cada manga mantiene sus propias referencias">
-<span class="tag">Control de registro</span>
-<h3>Menos interferencia</h3>
-<p>Cada manga conserva su propio eje y referencias de alineación.</p>
-</div>
-<div class="card" data-tooltip="Evita forzar el registro de dos orientaciones">
-<span class="tag">Calidad visual</span>
-<h3>Líneas finas</h3>
-<p>Se evita forzar el registro de dos orientaciones dentro de un mismo montaje.</p>
-</div>
-<div class="card cyan" data-tooltip="El patch mantiene su orientación original">
-<span class="tag">Orientación</span>
-<h3>Izquierda / derecha</h3>
-<p>La manga derecha requiere el espejo selectivo de los componentes; el patch mantiene su sentido.</p>
-</div>
-</div>
-<div class="todo-editor fade-up">
-<div class="todo-toolbar">
-<span class="caption">💡 ARRASTRA LOS GRUPOS VECTORIALES PARA AJUSTAR SU POSICIÓN</span>
-<button id="resetTodo" type="button" data-tooltip="Restaurar posiciones originales">↻ Restablecer posiciones</button>
-</div>
-<div class="artbox todo-canvas" id="todoCanvas">
-<object id="todoObject" type="image/svg+xml" data="archivos/svg/TODO.svg" aria-label="Armado TODO.svg con grupos vectoriales movibles"></object>
-</div>
-</div>
-<div class="caption">TODO.svg · VISTA VECTORIAL INTERACTIVA · LOS GRUPOS SE PUEDEN MOVER SIN ALTERAR EL ARCHIVO ORIGINAL</div>
 <div class="footer"><span>Two independent sleeve setups</span><span>02 / 07</span></div>
 </section>
 
@@ -368,10 +334,11 @@ th{font-size:10px;color:#ff936f;text-transform:uppercase;letter-spacing:.15em}td
 <div class="zoom-window auto-zoom" id="zoomWindow">
 <img id="zoomEvidence" src="archivos/svg/2%20mangas.svg" alt="Vista completa de las dos mangas y ampliación automática del desborde de la base blanca">
 </div>
+<div class="zoom-lens" id="zoomLens" aria-hidden="true"></div>
 <div class="zoom-actions">
 <button id="zoomReplay" type="button" data-tooltip="Repetir animación de zoom">↻ Repetir zoom</button>
-<button id="zoomToggle" type="button" data-tooltip="Activar/desactivar zoom manual">🔍 Zoom manual</button>
-<span class="caption">Primero se muestran ambas mangas completas; después la vista se acerca a la zona inferior para examinar el desborde.</span>
+<button id="zoomToggle" type="button" data-tooltip="Activar la lupa de ampliación">⌕ Activar lupa</button>
+<span class="caption">La lupa permite examinar un punto concreto con una ampliación adicional.</span>
 </div>
 <div class="zoom-caption"><strong>Vista completa → superzoom automático</strong><span>Referencia de diagnóstico: 2 mangas.svg · no usar como arte final de impresión.</span></div>
 </div>
@@ -381,36 +348,20 @@ th{font-size:10px;color:#ff936f;text-transform:uppercase;letter-spacing:.15em}td
 <section class="section" id="orientacion" data-no="04">
 <div class="fade-up">
 <div class="kicker">02 · Regla de orientación</div>
-<h2>Espejo selectivo, no total</h2>
-<p class="lead">El juego de archivos se preparó para la manga izquierda. Para representar la derecha, se refleja horizontalmente cada componente de manga, pero el patch permanece en su orientación original.</p>
+<h2>Una imagen por cada lado</h2>
+<p class="lead">Se utiliza el archivo preparado para cada manga. No se aplica ningún espejo ni transformación desde la presentación.</p>
 </div>
 <div class="tabs fade-up">
-<button class="tab active" data-side="left" data-tooltip="Ver configuración original">◀ Manga izquierda</button>
-<button class="tab" data-side="right" data-tooltip="Ver configuración en espejo">▶ Manga derecha</button>
+<button class="tab active" data-side="left" data-tooltip="Mostrar archivo mangas-L.svg">◀ Manga izquierda</button>
+<button class="tab" data-side="right" data-tooltip="Mostrar archivo mangas-R.svg">▶ Manga derecha</button>
 </div>
-<div class="demo">
-<div class="demo-panel fade-left">
-<h3 id="sideTitle">Manga izquierda · original</h3>
+<div class="demo single-sleeve">
+<div class="demo-panel fade-up">
+<h3 id="sideTitle">Manga izquierda</h3>
 <div class="artbox" id="sidePreview">
-<img class="layer" id="bgLayer" src="archivos/svg/fondo.svg">
-<img class="layer" id="mountLayer" src="archivos/svg/screen%20printng.svg">
-<img class="layer" id="swooshLayer" src="archivos/svg/SWOOSH.svg">
-<img class="layer" id="patternLayer" src="archivos/svg/patrones.svg">
-<img class="layer patch" src="archivos/svg/pATCH.svg">
+<img class="single-sleeve-image" id="sideImage" src="archivos/svg/mangas-L.svg" alt="Montaje completo de manga izquierda">
 </div>
-<div class="caption" id="sideCaption">Componentes en orientación original. Patch sin transformación.</div>
-</div>
-<div class="demo-panel fade-right">
-<h3>Regla que no cambia</h3>
-<div class="card cyan" data-tooltip="Estos elementos sí se reflejan">
-<span class="tag">✓ Se espejan</span>
-<p>Patrones, fondo, arte de montaña y swoosh.</p>
-</div>
-<div class="card" style="margin-top:12px" data-tooltip="Este elemento permanece fijo">
-<span class="tag">✗ No se espeja</span>
-<p>Patch: conserva el mismo sentido en ambas mangas.</p>
-</div>
-<div class="callout">💡 Usa los botones para alternar la demostración. El cambio afecta solo a los cuatro componentes indicados; el patch queda fijo.</div>
+<div class="caption" id="sideCaption">Archivo fuente: mangas-L.svg</div>
 </div>
 </div>
 <div class="footer"><span>Interactive orientation demo</span><span>04 / 07</span></div>
@@ -420,48 +371,23 @@ th{font-size:10px;color:#ff936f;text-transform:uppercase;letter-spacing:.15em}td
 <div class="fade-up">
 <div class="kicker">03 · Secuencia de impresión</div>
 <h2>Montaje por etapas</h2>
-<p class="lead">La demostración construye la manga en el orden de colocación. El patrón permanece como base de referencia; la montaña se presenta en tres pasadas de color antes de añadir el swoosh y el patch.</p>
+<p class="lead">Se muestran únicamente las dos pasadas de la montaña: bloqueador C y base blanca.</p>
 </div>
-<div class="sequence">
-<div class="fade-left">
+<div class="sequence simplified-sequence">
 <div class="sequence-stage" id="sequenceStage">
-<img class="stage-layer show" id="seqPattern" src="archivos/svg/patrones.svg" alt="Patrón base">
-<img class="stage-layer" id="seqBlock" src="archivos/svg/screen%20printng.svg" alt="Montaña, pasada de bloqueador C">
-<img class="stage-layer" id="seqWhite" src="archivos/svg/screen%20printng.svg" alt="Montaña, pasada de base blanca">
-<img class="stage-layer" id="seqOrange" src="archivos/svg/screen%20printng.svg" alt="Montaña, pasada naranja">
-<img class="stage-layer" id="seqSwoosh" src="archivos/svg/SWOOSH.svg" alt="Swoosh">
-<img class="stage-layer" id="seqPatch" src="archivos/svg/pATCH.svg" alt="Patch">
-<div class="align-guide"></div>
-<span class="guide-label center">EJE / LÍNEA CENTRAL</span>
-<span class="guide-label bottom">REFERENCIA INFERIOR</span>
+<img class="stage-layer show" id="seqBlock" src="archivos/svg/screen%20printng.svg" alt="Montaña con bloqueador C, reducción 0.17">
+<img class="stage-layer" id="seqWhite" src="archivos/svg/screen%20printng.svg" alt="Montaña con base blanca, reducción 0.5">
 </div>
-<div class="pass-legend">
-<span><i></i>Bloqueador C</span>
-<span><i class="white"></i>Base blanca</span>
-<span><i class="orange"></i>Naranja</span>
-</div>
+<div class="sequence-info">
+<div class="phase" id="phaseNumber">01 / 02</div>
+<h3 id="phaseTitle">Bloqueador C</h3>
+<p class="muted" id="phaseText">Montaña con reducción de 0.17.</p>
 <div class="sequence-controls" id="sequenceControls">
-<button class="active" data-step="0">01 · Patrón</button>
-<button data-step="1">02 · Bloqueador</button>
-<button data-step="2">03 · Base blanca</button>
-<button data-step="3">04 · Naranja</button>
-<button data-step="4">05 · Swoosh</button>
-<button data-step="5">06 · Patch</button>
+<button class="active" data-step="0">Bloqueador C · −0.17</button>
+<button data-step="1">Base blanca · −0.5</button>
 </div>
 </div>
-<div class="sequence-info fade-right">
-<div class="phase" id="phaseNumber">01 / 06</div>
-<h3 id="phaseTitle">Patrón base</h3>
-<p class="muted" id="phaseText">Primero se coloca el patrón. Su línea central y su referencia inferior gobiernan la alineación de las capas siguientes.</p>
-<div class="sequence-controls">
-<button id="seqPrev" data-tooltip="Paso anterior">← Anterior</button>
-<button id="seqNext" data-tooltip="Siguiente paso">Siguiente →</button>
-<button id="seqAuto" data-tooltip="Reproducir automáticamente">▶ Reproducir</button>
 </div>
-<p class="sequence-note">⚠️ Simulación visual de las etapas y tintas. No sustituye la separación técnica ni define por sí sola los valores reales de impresión.</p>
-</div>
-</div>
-<div class="callout">🎯 <strong>Alineación crítica:</strong> la montaña se desplaza verticalmente para que su límite inferior coincida con la línea inferior del patrón. Mantener también el eje central como referencia horizontal. Repetir el ajuste en el segundo montaje con la orientación de manga derecha.</div>
 <div class="footer"><span>Layer-by-layer assembly simulation</span><span>05 / 07</span></div>
 </section>
 
@@ -666,96 +592,61 @@ if (window.soundEnabled) playSound('click');
 });
 });
 
-// SECUENCIA DE IMPRESIÓN MEJORADA
-const sequenceSteps = [
-{title:'Patrón base', text:'Primero se coloca el patrón. Su línea central y su referencia inferior gobiernan la alineación de las capas siguientes.', layers:['seqPattern']},
-{title:'Bloqueador C', text:'Primera pasada: el bloqueador C se muestra en tono oscuro. La montaña se desplaza hasta hacer coincidir su borde inferior con la línea baja del patrón.', layers:['seqPattern','seqBlock']},
-{title:'Base blanca', text:'Segunda pasada: la misma silueta cambia a blanco. Debe quedar dentro del límite del bloqueador y no sobresalir del patrón.', layers:['seqPattern','seqWhite']},
-{title:'Naranja', text:'Tercera pasada: la montaña cambia a naranja. Las tres pasadas deben conservar exactamente la misma posición y registro.', layers:['seqPattern','seqOrange']},
-{title:'Swoosh', text:'Se incorpora el swoosh después de completar las pasadas de montaña, respetando las referencias del patrón.', layers:['seqPattern','seqBlock','seqWhite','seqOrange','seqSwoosh']},
-{title:'Patch', text:'El patch se coloca al final. En el montaje de la manga derecha conserva su orientación original: no se refleja.', layers:['seqPattern','seqBlock','seqWhite','seqOrange','seqSwoosh','seqPatch']}
-];
-let sequenceIndex = 0, sequenceTimer = null, sequenceSpeed = 1;
+// SECUENCIA SIMPLIFICADA: SOLO MONTAÑA, BLOQUEADOR C Y BASE BLANCA
+let sequenceIndex = 0;
 function showSequenceStep(index) {
-sequenceIndex = Math.max(0, Math.min(sequenceSteps.length - 1, index));
-const step = sequenceSteps[sequenceIndex];
-document.querySelectorAll('#sequenceStage .stage-layer').forEach(el => {
-el.classList.toggle('show', step.layers.includes(el.id));
-});
-document.querySelectorAll('#sequenceControls [data-step]').forEach(b => {
-b.classList.toggle('active', Number(b.dataset.step) === sequenceIndex);
-});
-document.getElementById('phaseNumber').textContent = String(sequenceIndex + 1).padStart(2, '0') + ' / 06';
-document.getElementById('phaseTitle').textContent = step.title;
-document.getElementById('phaseText').textContent = step.text;
-// Actualizar estado de botones
-document.getElementById('seqPrev').disabled = sequenceIndex === 0;
-document.getElementById('seqNext').disabled = sequenceIndex === 5;
+ sequenceIndex = Math.max(0, Math.min(1, index));
+ document.getElementById('seqBlock').classList.toggle('show', sequenceIndex === 0);
+ document.getElementById('seqWhite').classList.toggle('show', sequenceIndex === 1);
+ document.querySelectorAll('#sequenceControls [data-step]').forEach(b => b.classList.toggle('active', Number(b.dataset.step) === sequenceIndex));
+ document.getElementById('phaseNumber').textContent = sequenceIndex === 0 ? '01 / 02' : '02 / 02';
+ document.getElementById('phaseTitle').textContent = sequenceIndex === 0 ? 'Bloqueador C' : 'Base blanca';
+ document.getElementById('phaseText').textContent = sequenceIndex === 0 ? 'Montaña con reducción de 0.17.' : 'Montaña con reducción de 0.5.';
 }
-document.querySelectorAll('#sequenceControls [data-step]').forEach(b => {
-b.addEventListener('click', () => {
-stopAutoPlay();
-showSequenceStep(Number(b.dataset.step));
-if (window.soundEnabled) playSound('click');
-});
-});
-document.getElementById('seqPrev').onclick = () => { stopAutoPlay(); showSequenceStep(sequenceIndex - 1); };
-document.getElementById('seqNext').onclick = () => { stopAutoPlay(); showSequenceStep(sequenceIndex + 1); };
-function stopAutoPlay() {
-if (sequenceTimer) {
-clearInterval(sequenceTimer);
-sequenceTimer = null;
-document.getElementById('seqAuto').textContent = '▶ Reproducir';
-}
-}
-document.getElementById('seqAuto').onclick = () => {
-if (sequenceTimer) { stopAutoPlay(); return; }
-showSequenceStep(0);
-document.getElementById('seqAuto').textContent = 'Ⅱ Pausar';
-if (window.soundEnabled) playSound('success');
-sequenceTimer = setInterval(() => {
-if (sequenceIndex >= 5) {
-stopAutoPlay();
-notify('Secuencia completada', 'Se han mostrado todas las etapas de impresión');
-return;
-}
-showSequenceStep(sequenceIndex + 1);
-}, 1700 / sequenceSpeed);
-};
-function updateSpeed(val) {
-sequenceSpeed = parseFloat(val);
-document.getElementById('speedValue').textContent = val + 'x';
-}
+document.querySelectorAll('#sequenceControls [data-step]').forEach(b => b.addEventListener('click', () => showSequenceStep(Number(b.dataset.step))));
 
-// ZOOM INTERACTIVO
+// LUPA DE PRECISIÓN: AMPLIACIÓN ADICIONAL SOBRE LA IMAGEN
 let manualZoom = false;
 const zoomWindow = document.getElementById('zoomWindow');
 const zoomImg = document.getElementById('zoomEvidence');
-zoomWindow.addEventListener('click', (e) => {
-if (!manualZoom) return;
-const rect = zoomWindow.getBoundingClientRect();
-const x = ((e.clientX - rect.left) / rect.width) * 100;
-const y = ((e.clientY - rect.top) / rect.height) * 100;
-zoomImg.style.transformOrigin = `${x}% ${y}%`;
-zoomImg.style.transform = zoomImg.style.transform === 'scale(3)' ? 'scale(1)' : 'scale(3)';
-if (window.soundEnabled) playSound('click');
-});
+const zoomLens = document.getElementById('zoomLens');
+const zoomSource = 'archivos/svg/2%20mangas.svg';
+const lensMagnification = 5.8;
+function moveLens(e) {
+ const rect = zoomWindow.getBoundingClientRect();
+ const x = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+ const y = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+ const lensW = zoomLens.offsetWidth || 190;
+ const lensH = zoomLens.offsetHeight || 190;
+ zoomLens.style.left = (x - lensW / 2) + 'px';
+ zoomLens.style.top = (y - lensH / 2) + 'px';
+ const renderedW = zoomImg.clientWidth;
+ const renderedH = zoomImg.clientHeight;
+ const offsetX = zoomImg.offsetLeft;
+ const offsetY = zoomImg.offsetTop;
+ const imageX = x - offsetX;
+ const imageY = y - offsetY;
+ zoomLens.style.backgroundImage = 'url("' + zoomSource + '")';
+ zoomLens.style.backgroundSize = (renderedW * lensMagnification) + 'px ' + (renderedH * lensMagnification) + 'px';
+ zoomLens.style.backgroundPosition = (-(imageX * lensMagnification) + lensW/2) + 'px ' + (-(imageY * lensMagnification) + lensH/2) + 'px';
+}
+zoomWindow.addEventListener('mousemove', e => { if (manualZoom) moveLens(e); });
+zoomWindow.addEventListener('mouseenter', e => { if (manualZoom) moveLens(e); });
 document.getElementById('zoomToggle').onclick = () => {
-manualZoom = !manualZoom;
-zoomWindow.classList.toggle('auto-zoom', !manualZoom);
-zoomWindow.classList.toggle('zoomed', manualZoom);
-zoomImg.style.transform = 'scale(1)';
-document.getElementById('zoomToggle').textContent = manualZoom ? '🖱️ Zoom activo' : '🔍 Zoom manual';
-notify('Modo zoom', manualZoom ? 'Haz clic en la imagen para acercar' : 'Zoom automático activado');
+ manualZoom = !manualZoom;
+ zoomWindow.classList.toggle('lens-active', manualZoom);
+ document.getElementById('zoomToggle').textContent = manualZoom ? '✕ Cerrar lupa' : '⌕ Activar lupa';
+ if (!manualZoom) zoomLens.style.display = 'none';
+ notify('Lupa de precisión', manualZoom ? 'Mueve el cursor sobre la imagen para ampliar la zona.' : 'Lupa desactivada.');
 };
 document.getElementById('zoomReplay').onclick = () => {
-if (manualZoom) return;
-zoomImg.style.animation = 'none';
-void zoomImg.offsetWidth;
-zoomImg.style.animation = 'zoomToWhiteSpill 10s cubic-bezier(.4,0,.2,1) 0s forwards';
-if (window.soundEnabled) playSound('click');
+ manualZoom = false;
+ zoomWindow.classList.remove('lens-active');
+ document.getElementById('zoomToggle').textContent = '⌕ Activar lupa';
+ zoomImg.style.animation = 'none';
+ void zoomImg.offsetWidth;
+ zoomImg.style.animation = 'zoomToWhiteSpill 10s cubic-bezier(.4,0,.2,1) 0s forwards';
 };
-
 // NAVEGACIÓN PRINCIPAL
 const sections = [...document.querySelectorAll('.section')];
 let active = 0;
@@ -804,60 +695,17 @@ document.getElementById('progressBar').style.width = percent + '%';
 document.getElementById('progressText').textContent = String(Math.floor(percent)).padStart(2, '0') + '%';
 });
 
-// DRAG & DROP SVG
-const todoObject = document.getElementById('todoObject');
-function enableTodoDragging() {
-const doc = todoObject.contentDocument;
-if (!doc) return;
-const root = doc.documentElement;
-const groups = [...root.children].filter(el => el.tagName.toLowerCase() === 'g');
-groups.forEach((group, index) => {
-group.dataset.draggable = 'true';
-group.style.cursor = 'grab';
-let start = null, base = group.getAttribute('transform') || '';
-group.addEventListener('pointerdown', e => {
-e.preventDefault();
-e.stopPropagation();
-const box = root.getBoundingClientRect();
-const vb = root.viewBox.baseVal;
-const scale = Math.min(box.width / (vb.width || 1964.98), box.height / (vb.height || 1084.3));
-start = { x: e.clientX, y: e.clientY, scale, base };
-group.setPointerCapture?.(e.pointerId);
-if (window.soundEnabled) playSound('click');
-});
-group.addEventListener('pointermove', e => {
-if (!start) return;
-const dx = (e.clientX - start.x) / start.scale;
-const dy = (e.clientY - start.y) / start.scale;
-group.setAttribute('transform', `${start.base} translate(${dx} ${dy})`.trim());
-});
-const end = () => { start = null; };
-group.addEventListener('pointerup', end);
-group.addEventListener('pointercancel', end);
-});
-}
-todoObject.addEventListener('load', enableTodoDragging);
-document.getElementById('resetTodo').addEventListener('click', () => {
-const src = todoObject.getAttribute('data');
-todoObject.setAttribute('data', '');
-requestAnimationFrame(() => todoObject.setAttribute('data', src));
-notify('Editor SVG', 'Posiciones restablecidas a los valores originales');
-if (window.soundEnabled) playSound('success');
-});
-
-// TABS DE ORIENTACIÓN
-document.querySelectorAll('.tab').forEach(btn => {
-btn.addEventListener('click', () => {
-document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === btn));
-const right = btn.dataset.side === 'right';
-document.getElementById('sideTitle').textContent = right ? 'Manga derecha · espejo selectivo' : 'Manga izquierda · original';
-document.getElementById('sideCaption').textContent = right ? 'Fondo, montaña, swoosh y patrones reflejados. Patch conserva su orientación.' : 'Componentes en orientación original. Patch sin transformación.';
-['bgLayer', 'mountLayer', 'swooshLayer', 'patternLayer'].forEach(id => {
-document.getElementById(id).classList.toggle('mirror', right);
-});
-notify('Orientación', right ? 'Mostrando configuración de manga derecha' : 'Mostrando configuración de manga izquierda');
-if (window.soundEnabled) playSound('click');
-});
+// TABS DE ORIENTACIÓN: CARGA DIRECTA DE CADA ARCHIVO
+document.querySelectorAll('#orientacion .tab').forEach(btn => {
+ btn.addEventListener('click', () => {
+  const right = btn.dataset.side === 'right';
+  document.querySelectorAll('#orientacion .tab').forEach(b => b.classList.toggle('active', b === btn));
+  const img = document.getElementById('sideImage');
+  img.src = right ? 'archivos/svg/mangas-R.svg' : 'archivos/svg/mangas-L.svg';
+  img.alt = right ? 'Montaje completo de manga derecha' : 'Montaje completo de manga izquierda';
+  document.getElementById('sideTitle').textContent = right ? 'Manga derecha' : 'Manga izquierda';
+  document.getElementById('sideCaption').textContent = right ? 'Archivo fuente: mangas-R.svg' : 'Archivo fuente: mangas-L.svg';
+ });
 });
 
 // MODO PRESENTACIÓN
