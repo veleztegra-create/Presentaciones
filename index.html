@@ -65,6 +65,18 @@ table{border-collapse:collapse;width:100%;margin-top:20px;background:rgba(255,25
 .pass-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:10px;color:#c6d2de;text-transform:uppercase;letter-spacing:.08em}
 .pass-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#242424}.pass-legend .white{background:#fff;border:1px solid #9ba7b2}.pass-legend .orange{background:#fa5d2c}
 @media(max-width:850px){.dual-callout,.sequence{grid-template-columns:1fr}.reason-strip{grid-template-columns:1fr}.sequence-stage{min-height:300px}}
+
+/* Correcciones de tinta y registro de montaña */
+#seqBlock,#seqWhite,#seqOrange{top:10.67%;left:4%;width:92%;height:92%}
+#seqBlock{filter:grayscale(1) brightness(.12)}
+#seqWhite{filter:brightness(0) invert(1) drop-shadow(0 0 1px rgba(0,0,0,.65))}
+#seqOrange{filter:none}
+.sequence-stage{background:#d5dce4}
+.diagnostic-zoom{margin-top:26px;border:1px solid rgba(251,79,20,.45);background:#0b2037;padding:16px;border-radius:5px}
+.zoom-window{height:340px;overflow:hidden;position:relative;background:#d8dee6;border:1px solid rgba(255,255,255,.18)}
+.zoom-window img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 67%;transform:scale(1.12);transform-origin:center 67%}
+.zoom-caption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;color:#c5d2df;font-size:11px;line-height:1.5}
+.zoom-caption strong{color:var(--orange);text-transform:uppercase;letter-spacing:.09em}
 </style>
 </head>
 <body>
@@ -111,7 +123,8 @@ table{border-collapse:collapse;width:100%;margin-top:20px;background:rgba(255,25
 </div>
 <div class="sequence-info"><div class="phase" id="phaseNumber">01 / 06</div><h3 id="phaseTitle">Patrón base</h3><p class="muted" id="phaseText">Primero se coloca el patrón. Su línea central y su referencia inferior gobiernan la alineación de las capas siguientes.</p><div class="sequence-controls"><button id="seqPrev">← Anterior</button><button id="seqNext">Siguiente →</button><button id="seqAuto">▶ Reproducir secuencia</button></div><p class="sequence-note">Simulación visual de las etapas y tintas. No sustituye la separación técnica ni define por sí sola los valores reales de impresión.</p></div>
 </div>
-<div class="callout">Alineación crítica: mantener el arte dentro de la referencia del patrón, registrar la montaña contra el eje central y hacer coincidir su extremo inferior con la línea baja del patrón. Repetir el proceso en el segundo montaje con la orientación de manga derecha.</div>
+<div class="callout">Alineación crítica: la montaña se desplaza verticalmente para que su límite inferior coincida con la línea inferior del patrón. Mantener también el eje central como referencia horizontal. Repetir el ajuste en el segundo montaje con la orientación de manga derecha.</div>
+<div class="diagnostic-zoom"><div class="kicker">04 · Evidencia del problema de registro</div><h3>El desborde de la base blanca</h3><p class="muted">El archivo de prueba con ambas mangas permite observar el defecto en la manga inferior. La ampliación se centra en esa zona para identificar dónde la base blanca se sale del límite previsto.</p><div class="zoom-window"><img src="archivos/svg/2%20mangas.svg" alt="Ampliación de la manga inferior del archivo 2 mangas, mostrando el desborde de la base blanca"></div><div class="zoom-caption"><strong>Zona inferior · superzoom</strong><span>Referencia de diagnóstico: 2 mangas.svg · no usar como arte final de impresión.</span></div></div>
 <div class="footer"><span>Layer-by-layer assembly simulation</span><span>04 / 06</span></div>
 </section>
 <section class="section" id="registro" data-no="05">
@@ -133,9 +146,9 @@ table{border-collapse:collapse;width:100%;margin-top:20px;background:rgba(255,25
 
 const sequenceSteps=[
 {title:'Patrón base',text:'Primero se coloca el patrón. Su línea central y su referencia inferior gobiernan la alineación de las capas siguientes.',layers:['seqPattern']},
-{title:'Bloqueador C',text:'Primera pasada de la montaña: bloqueador C. La posición debe conservar el eje y la referencia inferior del patrón.',layers:['seqPattern','seqBlock']},
-{title:'Base blanca',text:'Segunda pasada: base blanca sobre la misma silueta de montaña. Se conserva el registro de la primera pasada.',layers:['seqPattern','seqBlock','seqWhite']},
-{title:'Naranja',text:'Tercera pasada: naranja. Las tres pasadas de montaña deben coincidir entre sí y permanecer alineadas con el patrón.',layers:['seqPattern','seqBlock','seqWhite','seqOrange']},
+{title:'Bloqueador C',text:'Primera pasada: el bloqueador C se muestra en tono oscuro. La montaña se desplaza hasta hacer coincidir su borde inferior con la línea baja del patrón.',layers:['seqPattern','seqBlock']},
+{title:'Base blanca',text:'Segunda pasada: la misma silueta cambia a blanco. Debe quedar dentro del límite del bloqueador y no sobresalir del patrón.',layers:['seqPattern','seqWhite']},
+{title:'Naranja',text:'Tercera pasada: la montaña cambia a naranja. Las tres pasadas deben conservar exactamente la misma posición y registro.',layers:['seqPattern','seqOrange']},
 {title:'Swoosh',text:'Se incorpora el swoosh después de completar las pasadas de montaña, respetando las referencias del patrón.',layers:['seqPattern','seqBlock','seqWhite','seqOrange','seqSwoosh']},
 {title:'Patch',text:'El patch se coloca al final. En el montaje de la manga derecha conserva su orientación original: no se refleja.',layers:['seqPattern','seqBlock','seqWhite','seqOrange','seqSwoosh','seqPatch']}
 ];
