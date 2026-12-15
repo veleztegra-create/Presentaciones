@@ -108,3 +108,58 @@
   offsetButton.addEventListener('click',()=>{expanded=!expanded;renderState();});
   resetButton.addEventListener('click',()=>{scaled=false;expanded=false;renderState();});
 })();
+
+// Screen-print sequence: each pass accumulates without changing the source SVG geometry.
+(()=>{
+  const stage=document.getElementById('printArtStage');
+  if(!stage)return;
+  const layers=[...stage.querySelectorAll('[data-screen-layer]')];
+  const count=document.getElementById('printStepCount');
+  const title=document.getElementById('printStepTitle');
+  const description=document.getElementById('printStepDescription');
+  const chip=document.getElementById('printColorChip');
+  const colorName=document.getElementById('printColorName');
+  const note=document.getElementById('printWhiteBaseNote');
+  const previous=document.getElementById('printPrev');
+  const next=document.getElementById('printNext');
+  const reset=document.getElementById('printReset');
+  const progress=[...document.querySelectorAll('#printProgress span')];
+  const finish=document.getElementById('printFinishLabel');
+  const loading=document.getElementById('printArtLoading');
+  const steps=[
+    {title:'Blocker A',description:'Primera pantalla de preparación. Se aplica antes de las tintas de color.',color:'#b1b9bd',name:'BLOCKER A',note:'La base blanca B se reserva para los puntos del positivo 1.'},
+    {title:'White Base B',description:'Base blanca localizada exclusivamente debajo de los puntos del Field Silver 07R.',color:'#88d5f3',name:'WHITE BASE B',note:'No extender esta base a Metallic 877 C ni a College Navy.'},
+    {title:'Positive 1 · Field Silver 07R',description:'Primera tinta de color. Esta separación contiene los elementos Field Silver y sus puntos.',color:'#b1b9bd',name:'FIELD SILVER 07R',note:'WITH WHITE BASE · La base blanca aplica únicamente a los puntitos de este positivo.'},
+    {title:'Positive 2 · Metallic 877 C',description:'Segunda tinta de color. La separación conserva su geometría y se imprime sin base blanca.',color:'#8d9090',name:'METALLIC 877 C',note:'NO WHITE BASE · Metallic 877 C se imprime directamente.'},
+    {title:'Positive 3 · College Navy',description:'Tercera tinta de color. Completa la separación y construye el acabado final.',color:'#2e3443',name:'COLLEGE NAVY',note:'NO WHITE BASE · ALL SCREENS / FINISHED ARTWORK.'}
+  ];
+  let current=0;
+  const render=()=>{
+    layers.forEach((layer,index)=>{
+      const visible=index<=current;
+      layer.hidden=!visible;
+      layer.classList.toggle('is-final',current===steps.length-1&&visible);
+    });
+    const step=steps[current];
+    count.textContent=current===steps.length-1?'ALL SCREENS / FINISHED':'SCREEN '+String(current+1).padStart(2,'0')+' / 05';
+    title.textContent=step.title;
+    description.textContent=step.description;
+    chip.style.background=step.color;
+    colorName.textContent=step.name;
+    note.textContent=step.note;
+    previous.disabled=current===0;
+    next.disabled=current===steps.length-1;
+    next.textContent=current===steps.length-2?'SHOW FINISHED ARTWORK →':'NEXT SCREEN →';
+    progress.forEach((item,index)=>item.classList.toggle('active',index<=current));
+    finish.hidden=current!==steps.length-1;
+  };
+  Promise.all(layers.map(layer=>new Promise(resolve=>{
+    if(layer.complete&&layer.naturalWidth){resolve();return;}
+    layer.addEventListener('load',resolve,{once:true});
+    layer.addEventListener('error',resolve,{once:true});
+  }))).then(()=>{if(loading)loading.remove();});
+  previous.addEventListener('click',()=>{if(current>0){current--;render();}});
+  next.addEventListener('click',()=>{if(current<steps.length-1){current++;render();}});
+  reset.addEventListener('click',()=>{current=0;render();});
+  render();
+})();
