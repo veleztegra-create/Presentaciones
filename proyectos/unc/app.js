@@ -16,11 +16,61 @@
   const offsetAction=offsetButton.querySelector('span');
   const offsetHint=offsetButton.querySelector('small');
   let scaled=false, expanded=false, artwork=null;
+  let numberBadges=[];
+
+  const makeBadge=(x,label,offsetX,width)=>{
+    const ns='http://www.w3.org/2000/svg';
+    const group=document.createElementNS(ns,'g');
+    group.setAttribute('transform',`translate(${x+offsetX} 48)`);
+    group.setAttribute('class','number-status-badge');
+    group.setAttribute('aria-hidden','true');
+    const rect=document.createElementNS(ns,'rect');
+    rect.setAttribute('width',String(width));
+    rect.setAttribute('height','34');
+    rect.setAttribute('rx','4');
+    rect.setAttribute('fill','#071321');
+    rect.setAttribute('stroke','#d5b36a');
+    rect.setAttribute('stroke-width','2');
+    const text=document.createElementNS(ns,'text');
+    text.setAttribute('x',String(width/2));
+    text.setAttribute('y','23');
+    text.setAttribute('text-anchor','middle');
+    text.setAttribute('font-family','Arial, sans-serif');
+    text.setAttribute('font-size','19');
+    text.setAttribute('font-weight','700');
+    text.setAttribute('letter-spacing','1');
+    text.setAttribute('fill','#f2f6fa');
+    text.textContent=label;
+    group.append(rect,text);
+    return group;
+  };
+
+  const createNumberBadges=()=>{
+    const ns='http://www.w3.org/2000/svg';
+    numberBadges=[];
+    [{x:170},{x:650}].forEach(({x})=>{
+      const group=document.createElementNS(ns,'g');
+      group.setAttribute('class','number-status-group');
+      const scale=makeBadge(x,'101%',0,76);
+      const offset=makeBadge(x,'+4 mm',84,88);
+      group.append(scale,offset);
+      artwork.append(group);
+      numberBadges.push({scale,offset});
+    });
+  };
+
+  const renderBadges=()=>{
+    numberBadges.forEach(badges=>{
+      badges.scale.style.display=scaled?'':'none';
+      badges.offset.style.display=expanded?'':'none';
+    });
+  };
 
   const renderState=()=>{
     if(!artwork)return;
     artwork.classList.toggle('is-scaled',scaled);
     artwork.classList.toggle('offset-active',expanded);
+    renderBadges();
     artwork.querySelectorAll('path.st1, polygon.st1').forEach(shape=>{
       // Only the dark outer silhouette (.st1) receives the 4 mm outward expansion.
       // The gray inner shapes (.st0), decorative dots and all other details remain untouched.
@@ -54,6 +104,7 @@
       svg.removeAttribute('width');svg.removeAttribute('height');
       svg.setAttribute('preserveAspectRatio','xMidYMid meet');
       artwork=document.importNode(svg,true);
+      createNumberBadges();
       stage.replaceChildren(artwork);
       renderState();
     })
