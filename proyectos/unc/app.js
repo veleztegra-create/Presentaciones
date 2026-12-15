@@ -11,30 +11,37 @@
   const resetButton=document.getElementById('resetArtButton');
   const scaleState=document.getElementById('scaleState');
   const offsetState=document.getElementById('offsetState');
+  const scaleAction=scaleButton.querySelector('span');
+  const scaleHint=scaleButton.querySelector('small');
+  const offsetAction=offsetButton.querySelector('span');
+  const offsetHint=offsetButton.querySelector('small');
   let scaled=false, expanded=false, artwork=null;
 
   const renderState=()=>{
     if(!artwork)return;
     artwork.classList.toggle('is-scaled',scaled);
     artwork.classList.toggle('offset-active',expanded);
-    artwork.querySelectorAll('path').forEach(path=>{
+    artwork.querySelectorAll('path.st1, polygon.st1').forEach(shape=>{
       // Only the dark outer silhouette (.st1) receives the 4 mm outward expansion.
       // The gray inner shapes (.st0), decorative dots and all other details remain untouched.
-      const isOuterSilhouette=path.classList.contains('st1');
-      if(expanded && isOuterSilhouette){
-        path.style.stroke='#2e3443';
-        path.style.strokeWidth='8mm';
-        path.style.strokeLinejoin='round';
-        path.style.strokeLinecap='round';
+      if(expanded){
+        shape.style.stroke='#2e3443';
+        shape.style.strokeWidth='8mm';
+        shape.style.strokeLinejoin='round';
+        shape.style.strokeLinecap='round';
       }else{
-        path.style.removeProperty('stroke');
-        path.style.removeProperty('stroke-width');
-        path.style.removeProperty('stroke-linejoin');
-        path.style.removeProperty('stroke-linecap');
+        shape.style.removeProperty('stroke');
+        shape.style.removeProperty('stroke-width');
+        shape.style.removeProperty('stroke-linejoin');
+        shape.style.removeProperty('stroke-linecap');
       }
     });
     scaleButton.setAttribute('aria-pressed',String(scaled));
     offsetButton.setAttribute('aria-pressed',String(expanded));
+    scaleAction.textContent=scaled?'QUITAR 101%':'APLICAR 101%';
+    scaleHint.textContent=scaled?'VOLVER A 100%':'SCALE ART';
+    offsetAction.textContent=expanded?'QUITAR +4 mm':'APLICAR +4 mm';
+    offsetHint.textContent=expanded?'VOLVER A 0 mm':'SIDE EXPANSION';
     scaleState.textContent='SCALE · '+(scaled?'101%':'100%');
     offsetState.textContent='OFFSET · '+(expanded?'+4 mm / SIDE':'0 mm');
   };
