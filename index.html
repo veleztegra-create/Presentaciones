@@ -604,7 +604,6 @@ document.getElementById('zoomToggle').onclick = () => {
  manualZoom = !manualZoom;
  zoomWindow.classList.toggle('lens-active', manualZoom);
  document.getElementById('zoomToggle').textContent = manualZoom ? '✕ Cerrar lupa' : '⌕ Activar lupa';
- if (!manualZoom) zoomLens.style.display = 'none';
  notify('Lupa de precisión', manualZoom ? 'Mueve el cursor sobre la imagen para ampliar la zona.' : 'Lupa desactivada.');
 };
 document.getElementById('zoomReplay').onclick = () => {
