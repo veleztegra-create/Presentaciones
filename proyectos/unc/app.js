@@ -120,6 +120,7 @@
   const chip=document.getElementById('printColorChip');
   const colorName=document.getElementById('printColorName');
   const note=document.getElementById('printWhiteBaseNote');
+  const meshDetails=document.getElementById('printMeshDetails');
   const previous=document.getElementById('printPrev');
   const next=document.getElementById('printNext');
   const reset=document.getElementById('printReset');
@@ -127,11 +128,11 @@
   const finish=document.getElementById('printFinishLabel');
   const loading=document.getElementById('printArtLoading');
   const steps=[
-    {title:'Blocker A',description:'Primera pantalla de preparación. Se aplica antes de las tintas de color.',color:'#b1b9bd',name:'BLOCKER A',note:'La base blanca B se reserva para los puntos del positivo 1.'},
-    {title:'White Base B',description:'Base blanca localizada exclusivamente debajo de los puntos del Field Silver 07R.',color:'#88d5f3',name:'WHITE BASE B',note:'No extender esta base a Metallic 877 C ni a College Navy.'},
-    {title:'Positive 1 · Field Silver 07R',description:'Primera tinta de color. Esta separación contiene los elementos Field Silver y sus puntos.',color:'#b1b9bd',name:'FIELD SILVER 07R',note:'WITH WHITE BASE · La base blanca aplica únicamente a los puntitos de este positivo.'},
-    {title:'Positive 2 · Metallic 877 C',description:'Segunda tinta de color. La separación conserva su geometría y se imprime sin base blanca.',color:'#8d9090',name:'METALLIC 877 C',note:'NO WHITE BASE · Metallic 877 C se imprime directamente.'},
-    {title:'Positive 3 · College Navy',description:'Tercera tinta de color. Completa la separación y construye el acabado final.',color:'#2e3443',name:'COLLEGE NAVY',note:'NO WHITE BASE · ALL SCREENS / FINISHED ARTWORK.'}
+    {title:'Blocker A',description:'Estación A · tinta BLOCKER CHT. El documento registra tres configuraciones de malla para esta pantalla.',color:'#b1b9bd',name:'BLOCKER CHT',note:'La base blanca B se reserva para los puntos del positivo 1.',meshes:['110/64','122/48','157/48'],records:3,recipe:'Sin mezcla adicional indicada en la secuencia.'},
+    {title:'White Base B',description:'Estación B · AQUAFLEX MAGNA V2 WHITE. Base blanca localizada exclusivamente debajo de los puntos del Field Silver 07R.',color:'#ffffff',name:'AQUAFLEX MAGNA V2 WHITE',note:'No extender esta base a PMS 877 C ni a College Navy 41S.',meshes:['198/48'],records:1,recipe:'Tinta blanca; sin mezcla adicional indicada en la secuencia.'},
+    {title:'Positive 1 · Field Silver 07R',description:'Primera tinta de color. La secuencia registra dos configuraciones de malla para FIELD SILVER 07R.',color:'#b1b9bd',name:'FIELD SILVER 07R',note:'WITH WHITE BASE · La base blanca aplica únicamente a los puntitos de este positivo.',meshes:['157/48','122/48'],records:2,recipe:'3% CL500 + 5% ECOFLIX'},
+    {title:'Positive 2 · PMS 877 C',description:'Segunda tinta de color. La secuencia registra dos configuraciones de malla para PMS 877 C.',color:'#8d9090',name:'PMS 877 C',note:'NO WHITE BASE · PMS 877 C se imprime directamente.',meshes:['198/48','157/48'],records:2,recipe:'Sin mezcla adicional indicada en la secuencia.'},
+    {title:'Positive 3 · College Navy 41S',description:'Tercera tinta de color. Completa la separación y construye el acabado final.',color:'#2e3443',name:'COLLEGE NAVY 41S',note:'NO WHITE BASE · ALL SCREENS / FINISHED ARTWORK.',meshes:['198/48','157/48'],records:2,recipe:'10% MAT TOP COAT + 1.5% ANTITAC'}
   ];
   let current=0;
   const render=()=>{
@@ -147,6 +148,14 @@
     chip.style.background=step.color;
     colorName.textContent=step.name;
     note.textContent=step.note;
+    if(meshDetails){
+      meshDetails.replaceChildren();
+      const heading=document.createElement('p');heading.className='mesh-heading';heading.textContent='MESH / MALLA · '+step.records+' PRINT RECORD'+(step.records===1?'':'S');
+      const list=document.createElement('div');list.className='mesh-list';
+      step.meshes.forEach(mesh=>{const tag=document.createElement('span');tag.className='mesh-tag';tag.textContent=mesh;list.append(tag);});
+      const recipe=document.createElement('p');recipe.className='mesh-recipe';recipe.textContent='INK ADDITIVES · '+step.recipe;
+      meshDetails.append(heading,list,recipe);
+    }
     previous.disabled=current===0;
     next.disabled=current===steps.length-1;
     next.textContent=current===steps.length-2?'SHOW FINISHED ARTWORK →':'NEXT SCREEN →';
