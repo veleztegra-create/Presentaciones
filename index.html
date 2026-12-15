@@ -92,7 +92,7 @@ h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:'Barlow Condensed';text-transform:u
 .hero{background:radial-gradient(ellipse at 80% 48%,rgba(0,183,239,.16),transparent 33%),radial-gradient(ellipse at 96% 4%,rgba(251,79,20,.18),transparent 30%),linear-gradient(120deg,#061426,#0b2540 65%,#07182b)}
 .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:4vw;align-items:center}.hero-logo{display:flex;justify-content:center;align-items:center;position:relative;min-height:360px}.hero-logo:before{content:"";position:absolute;width:min(34vw,430px);aspect-ratio:1;border:1px solid rgba(0,183,239,.25);border-radius:50%;box-shadow:0 0 0 28px rgba(0,183,239,.025),0 0 0 56px rgba(0,183,239,.02);animation:rotate 20s linear infinite}
 @keyframes rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-.hero-logo img{width:min(90%,440px);max-height:410px;object-fit:contain;position:relative;filter:drop-shadow(0 20px 35px rgba(0,0,0,.5));animation:float 6s ease-in-out infinite}
+.hero-logo img{width:min(110%,560px);max-height:500px;object-fit:contain;position:relative;filter:drop-shadow(0 20px 35px rgba(0,0,0,.5));animation:float 6s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
 .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}.pill{border:1px solid var(--line);background:rgba(255,255,255,.045);padding:12px 15px;border-radius:3px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#aebdcc;transition:all .3s;cursor:pointer}.pill:hover{background:rgba(251,79,20,.2);border-color:var(--orange);transform:translateY(-3px)}
 .pill strong{color:white;margin-left:6px}
@@ -105,8 +105,12 @@ h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:'Barlow Condensed';text-transform:u
 .todo-editor{margin-top:26px}.todo-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.todo-toolbar button{cursor:pointer;border:1px solid var(--line);background:#102b47;color:#fff;padding:9px 13px;border-radius:3px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;transition:all .2s}
 .todo-toolbar button:hover{background:var(--orange);transform:translateY(-2px)}
 .todo-canvas{display:block;width:100%;height:auto;aspect-ratio:1964.98/1084.3;max-height:65vh;min-height:0;padding:12px;background:#f2f4f6}.todo-canvas object{display:block;width:100%;height:100%;}.todo-canvas svg g[data-draggable="true"]{cursor:grab}.todo-canvas svg g[data-draggable="true"]:active{cursor:grabbing}.artbox .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}.artbox .mirror{transform:scaleX(-1)}
-#sidePreview{width:min(100%,760px);aspect-ratio:1722.65/1194.02;min-height:0;height:auto;margin:0 auto;padding:0;flex:0 0 auto}
-#sidePreview .layer{inset:0;width:100%;height:100%;object-fit:fill}
+#sidePreview{width:100%;min-height:0;height:auto;margin:0 auto;padding:0;background:transparent;display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow:visible;flex:0 0 auto;box-shadow:none}
+#sidePreview .side-art{display:block;width:100%;height:auto;max-height:58vh;object-fit:contain;background:transparent;mix-blend-mode:multiply;transition:opacity .3s ease}
+#sidePreview .side-art.is-muted{opacity:.5}
+#sidePreview .side-art.is-selected{opacity:1}
+#orientacion .demo-panel{width:100%}
+@media(max-width:640px){#sidePreview{gap:4px}#sidePreview .side-art{max-height:42vh}}
 .demo-panel:first-child{display:flex;flex-direction:column;align-items:center}
 .demo-panel:first-child h3,#sideCaption{width:100%;text-align:center}.artbox .patch{z-index:5}
 .caption{font-size:11px;color:#93a8ba;margin-top:9px;letter-spacing:.06em}
@@ -137,7 +141,7 @@ th{font-size:10px;color:#ff936f;text-transform:uppercase;letter-spacing:.15em}td
 .controls button:hover{background:var(--orange);border-color:var(--orange);transform:translateY(-2px)}
 #topBtn{position:fixed;right:22px;bottom:70px;z-index:25;display:none;border:1px solid var(--line);background:#0b2138;color:white;padding:9px 12px;border-radius:3px;cursor:pointer;transition:all .3s}
 #topBtn:hover{background:var(--orange);transform:translateY(-3px)}
-@media(max-width:850px){.nav{display:none}.hero-grid,.grid2,.demo{grid-template-columns:1fr}.hero-logo{min-height:220px}.hero-logo img{max-height:230px}.section{padding:85px 22px 75px;min-height:100vh}.grid3,.steps{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr}.artbox{min-height:220px}.demo-panel .artbox{height:260px}.footer{left:22px;right:22px}.dot-nav{display:none}.control-panel{left:10px;bottom:10px;right:10px}}
+@media(max-width:850px){.nav{display:none}.hero-grid,.grid2,.demo{grid-template-columns:1fr}.hero-logo{min-height:240px}.hero-logo img{width:min(100%,480px);max-height:320px}.section{padding:85px 22px 75px;min-height:100vh}.grid3,.steps{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr}.artbox{min-height:220px}.demo-panel .artbox{height:260px}.footer{left:22px;right:22px}.dot-nav{display:none}.control-panel{left:10px;bottom:10px;right:10px}}
 @media(max-width:520px){.grid3,.steps{grid-template-columns:1fr}.brand img{width:43px}.brand b{font-size:15px}.section{padding-left:18px;padding-right:18px}}
 
 /* Technical alignment + staged print sequence */
@@ -180,7 +184,7 @@ th{font-size:10px;color:#ff936f;text-transform:uppercase;letter-spacing:.15em}td
 #seqBlock{filter:grayscale(1) brightness(.12)}
 #seqWhite{filter:brightness(0) invert(1) drop-shadow(0 0 1px rgba(0,0,0,.65))}
 #seqOrange{filter:none}
-.sequence-stage{background:#d5dce4}.simplified-sequence{grid-template-columns:minmax(0,1.4fr) minmax(250px,.6fr)}#seqBlock.show{transform:scale(.9983)}#seqWhite.show{transform:scale(.995)}
+.sequence-stage{background:#d5dce4;min-height:470px}.simplified-sequence{grid-template-columns:minmax(0,1.55fr) minmax(250px,.55fr)}.sequence-stage .stage-layer{inset:2%;width:96%;height:96%;object-fit:contain}.sequence-stage #seqBlock{z-index:1;filter:grayscale(1) brightness(.58)}.sequence-stage #seqWhite{z-index:2;filter:brightness(0) invert(1) drop-shadow(0 0 1px rgba(0,0,0,.65))}.sequence-stage #seqOrange{z-index:3;filter:brightness(0) saturate(100%) invert(43%) sepia(96%) saturate(2500%) hue-rotate(354deg) brightness(101%) contrast(105%)}#seqBlock.show{transform:scale(.9983)}#seqWhite.show{transform:scale(.995)}#seqOrange.show{transform:scale(1)}
 .diagnostic-zoom{margin-top:26px;border:1px solid rgba(251,79,20,.45);background:#0b2037;padding:16px;border-radius:5px;transition:all .3s}
 .diagnostic-zoom:hover{box-shadow:0 0 30px rgba(251,79,20,.2)}
 .zoom-window{height:clamp(300px,48vw,560px);overflow:hidden;position:relative;background:#d8dee6;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;cursor:zoom-in}
@@ -221,7 +225,7 @@ th{font-size:10px;color:#ff936f;text-transform:uppercase;letter-spacing:.15em}td
 <!-- PRELOADER -->
 <div id="preloader">
 <div class="loader-content">
-<img class="loader-logo" src="archivos/svg/denver-broncos-on-an-abraded-steel-texture-movie-poster-prints-transparent.png" alt="Denver Broncos">
+<img class="loader-logo" src="archivos/svg/logobroncos.png" alt="Denver Broncos">
 <div class="loader-text">Cargando revisión técnica interactiva</div>
 <div class="loader-bar"><div class="loader-progress" id="loaderProgress"></div></div>
 <div class="loader-percent" id="loaderPercent">0%</div>
@@ -286,7 +290,7 @@ th{font-size:10px;color:#ff936f;text-transform:uppercase;letter-spacing:.15em}td
 <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
 <div class="progress-text" id="progressText">00%</div>
 
-<div class="topbar"><div class="brand"><img src="archivos/svg/denver-broncos-on-an-abraded-steel-texture-movie-poster-prints-transparent.png" alt="Denver Broncos"><div><b>Technical review</b><small>Screen printing · Sleeve assembly</small></div></div><nav class="nav"><a href="#inicio">Inicio</a><a href="#config">Montaje</a><a href="#evidencia">Evidencia</a><a href="#orientacion">Orientación</a><a href="#registro">Registro</a><a href="#cierre">Resumen</a></nav></div>
+<div class="topbar"><div class="brand"><img src="archivos/svg/denver-broncos-on-an-abraded-steel-texture-movie-poster-prints-transparent.png" alt="Denver Broncos"><div><b>Technical review</b><small>Screen printing · Sleeve assembly</small></div></div><nav class="nav"><a href="#inicio">Inicio</a><a href="#config">Montaje</a><a href="#evidencia">Evidencia</a><a href="#orientacion">Orientación</a><a href="#registro">Resumen</a></nav></div>
 
 <main>
 <section class="section hero" id="inicio" data-no="01">
@@ -358,9 +362,10 @@ th{font-size:10px;color:#ff936f;text-transform:uppercase;letter-spacing:.15em}td
 <div class="demo-panel fade-up">
 <h3 id="sideTitle">Manga izquierda</h3>
 <div class="artbox" id="sidePreview">
-<img class="single-sleeve-image" id="sideImage" src="archivos/svg/mangas-L.svg" alt="Montaje completo de manga izquierda">
+<img class="side-art is-selected" id="sideImageL" src="archivos/svg/mangas-L.svg" alt="Montaje completo de manga izquierda">
+<img class="side-art is-muted" id="sideImageR" src="archivos/svg/mangas-R.svg" alt="Montaje completo de manga derecha">
 </div>
-<div class="caption" id="sideCaption">Archivo fuente: mangas-L.svg</div>
+<div class="caption" id="sideCaption">Manga izquierda activa · derecha al 50% de opacidad</div>
 </div>
 </div>
 <div class="footer"><span>Interactive orientation demo</span><span>04 / 07</span></div>
@@ -370,100 +375,54 @@ th{font-size:10px;color:#ff936f;text-transform:uppercase;letter-spacing:.15em}td
 <div class="fade-up">
 <div class="kicker">03 · Secuencia de impresión</div>
 <h2>Montaje por etapas</h2>
-<p class="lead">Se muestran únicamente las dos pasadas de la montaña: bloqueador C y base blanca.</p>
+<p class="lead">La montaña se construye en tres pasadas: bloqueador C gris, base blanca y tinta naranja de cobertura.</p>
 </div>
 <div class="sequence simplified-sequence">
 <div class="sequence-stage" id="sequenceStage">
-<img class="stage-layer show" id="seqBlock" src="archivos/svg/screen%20printng.svg" alt="Montaña con bloqueador C, reducción 0.17">
+<img class="stage-layer show" id="seqBlock" src="archivos/svg/screen%20printng.svg" alt="Montaña con bloqueador C gris, reducción 0.17">
 <img class="stage-layer" id="seqWhite" src="archivos/svg/screen%20printng.svg" alt="Montaña con base blanca, reducción 0.5">
+<img class="stage-layer" id="seqOrange" src="archivos/svg/screen%20printng.svg" alt="Montaña con tinta naranja de cobertura">
 </div>
 <div class="sequence-info">
-<div class="phase" id="phaseNumber">01 / 02</div>
-<h3 id="phaseTitle">Bloqueador C</h3>
-<p class="muted" id="phaseText">Montaña con reducción de 0.17.</p>
+<div class="phase" id="phaseNumber">01 / 03</div>
+<h3 id="phaseTitle">Bloqueador C · gris</h3>
+<p class="muted" id="phaseText">Primera pasada: bloqueador C con reducción de −0.17.</p>
 <div class="sequence-controls" id="sequenceControls">
-<button class="active" data-step="0">Bloqueador C · −0.17</button>
-<button data-step="1">Base blanca · −0.5</button>
+<button class="active" data-step="0">01 · Bloqueador C</button>
+<button data-step="1">02 · Base blanca</button>
+<button data-step="2">03 · Naranja</button>
 </div>
 </div>
 </div>
-<div class="footer"><span>Layer-by-layer assembly simulation</span><span>05 / 07</span></div>
+<div class="footer"><span>Layer-by-layer assembly simulation</span><span>05 / 06</span></div>
 </section>
 
 <section class="section" id="registro" data-no="05">
 <div class="fade-up">
-<div class="kicker">04 · Observaciones de producción</div>
-<h2>El reto: registro de líneas finas</h2>
-<p class="lead">Se intentó montar ambas mangas en un solo juego de patrones. Durante la prueba aparecieron problemas de registro, especialmente en las líneas más delgadas.</p>
+<div class="kicker">04 · Resumen técnico</div>
+<h2>Dos montajes.<br><span style="color:var(--orange)">Una lógica clara.</span></h2>
+<p class="lead">Preparar cada manga en su archivo independiente, respetar la orientación de cada lado y controlar el registro de las líneas finas.</p>
 </div>
-<div class="grid2" style="margin-top:20px">
+<div class="grid2" style="margin-top:22px;align-items:start">
 <div class="fade-left">
 <div class="metrics stagger">
-<div class="metric" data-tooltip="Configuraciones independientes requeridas">
-<b>2</b>
-<span>Montajes por estilo</span>
-</div>
-<div class="metric" data-tooltip="Archivos fuente únicos">
-<b>1</b>
-<span>Juego de archivos base</span>
-</div>
-<div class="metric" data-tooltip="El patch no se invierte">
-<b>1</b>
-<span>Orientación fija del patch</span>
-</div>
+<div class="metric"><b>2</b><span>Montajes independientes</span></div>
+<div class="metric"><b>1</b><span>Juego de archivos base</span></div>
+<div class="metric"><b>1</b><span>Orientación fija del patch</span></div>
 </div>
 <table class="fade-up">
-<thead><tr><th>Parámetro</th><th>Reducción</th></tr></thead>
-<tbody>
-<tr data-tooltip="Reducción aplicada al bloqueador C"><td>Bloqueador C</td><td>-0.17</td></tr>
-<tr data-tooltip="Reducción aplicada a la base blanca"><td>Base blanca</td><td>-0.5</td></tr>
-</tbody>
+<thead><tr><th>Pasada</th><th>Reducción / acabado</th></tr></thead>
+<tbody><tr><td>Bloqueador C · gris</td><td>−0.17</td></tr><tr><td>Base blanca</td><td>−0.5</td></tr><tr><td>Tinta naranja</td><td>Cobertura final</td></tr></tbody>
 </table>
 </div>
 <div class="fade-right">
-<div class="card" data-tooltip="Problema identificado en pruebas">
-<span class="tag">⚠ Hallazgo 01</span>
-<h3>Registro</h3>
-<p>La fineza de algunas líneas complica el registro durante la impresión. Este problema requiere evaluación de producción independiente.</p>
-</div>
-<div class="card cyan" style="margin-top:14px" data-tooltip="Regla crítica de orientación">
-<span class="tag">⚠ Hallazgo 02</span>
-<h3>Orientación</h3>
-<p>La manga derecha necesita la composición en espejo; no es correcto reutilizar el arte izquierdo sin ajustar su orientación. El patch es la excepción.</p>
+<div class="card"><span class="tag">Hallazgo 01</span><h3>Registro</h3><p>La fineza de algunas líneas complica el registro durante la impresión. Verificar especialmente los trazos más delgados antes de producción.</p></div>
+<div class="card cyan" style="margin-top:14px"><span class="tag">Criterio de armado</span><h3>Orientación</h3><p>Usar el archivo específico de cada manga. La derecha ya cuenta con su composición preparada; el patch conserva su orientación y no debe invertirse.</p></div>
 </div>
 </div>
-</div>
-<div class="footer"><span>Production observations</span><span>06 / 07</span></div>
-</section>
-
-<section class="section" id="cierre" data-no="06">
-<div class="fade-up">
-<div class="kicker">05 · Criterio final de armado</div>
-<h2>Dos montajes.<br><span style="color:var(--orange)">Una lógica clara.</span></h2>
-</div>
-<div class="steps stagger">
-<div class="step" data-tooltip="Paso 1: Comenzar con archivos base">
-<b>01</b>
-<span>Partir del juego original preparado para la manga izquierda.</span>
-</div>
-<div class="step" data-tooltip="Paso 2: Mantener orientación original">
-<b>02</b>
-<span>Conservar la orientación original para la manga izquierda.</span>
-</div>
-<div class="step" data-tooltip="Paso 3: Aplicar espejo selectivo">
-<b>03</b>
-<span>Espejar fondo, patrones, montaña y swoosh para la manga derecha.</span>
-</div>
-<div class="step" data-tooltip="Paso 4: Excepción del patch">
-<b>04</b>
-<span>Mantener el patch en el mismo sentido en ambos lados.</span>
-</div>
-</div>
-<div class="callout fade-up" style="margin-top:30px">
-<strong>✓ Control antes de producción:</strong> comprobar el sentido del pico de montaña en cada manga, confirmar el registro de las líneas finas y verificar que el patch no haya sido invertido.
-</div>
-<p class="muted fade-up" style="margin-top:28px;font-size:13px">Estilo 37NM-0MVY-8WF · Denver Broncos · Revisión técnica de serigrafía</p>
-<div class="footer"><span>End of technical review</span><span>07 / 07</span></div>
+<div class="callout fade-up" style="margin-top:24px"><strong>Control antes de producción:</strong> confirmar el registro de las líneas finas, la secuencia de tintas y la orientación del patch en ambos montajes.</div>
+<p class="muted fade-up" style="margin-top:20px;font-size:13px">Estilo 37NM-0MVY-8WF · Denver Broncos · Revisión técnica de serigrafía</p>
+<div class="footer"><span>Technical summary · Production review</span><span>06 / 06</span></div>
 </section>
 </main>
 
@@ -591,16 +550,22 @@ if (window.soundEnabled) playSound('click');
 });
 });
 
-// SECUENCIA SIMPLIFICADA: SOLO MONTAÑA, BLOQUEADOR C Y BASE BLANCA
+// SECUENCIA DE MONTAÑA: BLOQUEADOR C GRIS, BASE BLANCA Y NARANJA
 let sequenceIndex = 0;
 function showSequenceStep(index) {
- sequenceIndex = Math.max(0, Math.min(1, index));
- document.getElementById('seqBlock').classList.toggle('show', sequenceIndex === 0);
- document.getElementById('seqWhite').classList.toggle('show', sequenceIndex === 1);
+ sequenceIndex = Math.max(0, Math.min(2, index));
+ document.getElementById('seqBlock').classList.toggle('show', sequenceIndex >= 0);
+ document.getElementById('seqWhite').classList.toggle('show', sequenceIndex >= 1);
+ document.getElementById('seqOrange').classList.toggle('show', sequenceIndex >= 2);
  document.querySelectorAll('#sequenceControls [data-step]').forEach(b => b.classList.toggle('active', Number(b.dataset.step) === sequenceIndex));
- document.getElementById('phaseNumber').textContent = sequenceIndex === 0 ? '01 / 02' : '02 / 02';
- document.getElementById('phaseTitle').textContent = sequenceIndex === 0 ? 'Bloqueador C' : 'Base blanca';
- document.getElementById('phaseText').textContent = sequenceIndex === 0 ? 'Montaña con reducción de 0.17.' : 'Montaña con reducción de 0.5.';
+ const labels = [
+  ['01 / 03','Bloqueador C · gris','Primera pasada: bloqueador C con reducción de −0.17.'],
+  ['02 / 03','Base blanca','Segunda pasada: base blanca con reducción de −0.5.'],
+  ['03 / 03','Naranja','Tercera pasada: tinta naranja que cubre la base y completa la montaña.']
+ ];
+ document.getElementById('phaseNumber').textContent = labels[sequenceIndex][0];
+ document.getElementById('phaseTitle').textContent = labels[sequenceIndex][1];
+ document.getElementById('phaseText').textContent = labels[sequenceIndex][2];
 }
 document.querySelectorAll('#sequenceControls [data-step]').forEach(b => b.addEventListener('click', () => showSequenceStep(Number(b.dataset.step))));
 
@@ -612,25 +577,26 @@ const zoomLens = document.getElementById('zoomLens');
 const zoomSource = 'archivos/svg/2%20mangas.svg';
 const lensMagnification = 5.8;
 function moveLens(e) {
- const rect = zoomWindow.getBoundingClientRect();
- const x = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
- const y = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+ const winRect = zoomWindow.getBoundingClientRect();
+ const imgRect = zoomImg.getBoundingClientRect();
  const lensW = zoomLens.offsetWidth || 190;
  const lensH = zoomLens.offsetHeight || 190;
- zoomLens.style.left = (x - lensW / 2) + 'px';
- zoomLens.style.top = (y - lensH / 2) + 'px';
- const renderedW = zoomImg.clientWidth;
- const renderedH = zoomImg.clientHeight;
- const naturalW = zoomImg.naturalWidth || renderedW;
- const naturalH = zoomImg.naturalHeight || renderedH;
- const fitScale = Math.min(renderedW / naturalW, renderedH / naturalH);
+ const x = Math.max(0, Math.min(winRect.width, e.clientX - winRect.left));
+ const y = Math.max(0, Math.min(winRect.height, e.clientY - winRect.top));
+ zoomLens.style.left = Math.max(0, Math.min(winRect.width - lensW, x - lensW / 2)) + 'px';
+ zoomLens.style.top = Math.max(0, Math.min(winRect.height - lensH, y - lensH / 2)) + 'px';
+ const naturalW = zoomImg.naturalWidth || imgRect.width;
+ const naturalH = zoomImg.naturalHeight || imgRect.height;
+ const fitScale = Math.min(imgRect.width / naturalW, imgRect.height / naturalH);
  const drawW = naturalW * fitScale;
  const drawH = naturalH * fitScale;
- const imageX = x - (renderedW - drawW) / 2;
- const imageY = y - (renderedH - drawH) / 2;
+ const padX = (imgRect.width - drawW) / 2;
+ const padY = (imgRect.height - drawH) / 2;
+ const imageX = e.clientX - imgRect.left - padX;
+ const imageY = e.clientY - imgRect.top - padY;
  zoomLens.style.backgroundImage = 'url("' + zoomSource + '")';
  zoomLens.style.backgroundSize = (drawW * lensMagnification) + 'px ' + (drawH * lensMagnification) + 'px';
- zoomLens.style.backgroundPosition = (-(imageX * lensMagnification) + lensW/2) + 'px ' + (-(imageY * lensMagnification) + lensH/2) + 'px';
+ zoomLens.style.backgroundPosition = (-(imageX * lensMagnification) + lensW / 2) + 'px ' + (-(imageY * lensMagnification) + lensH / 2) + 'px';
 }
 zoomWindow.addEventListener('mousemove', e => { if (manualZoom) moveLens(e); });
 zoomWindow.addEventListener('mouseenter', e => { if (manualZoom) moveLens(e); });
@@ -697,16 +663,19 @@ document.getElementById('progressBar').style.width = percent + '%';
 document.getElementById('progressText').textContent = String(Math.floor(percent)).padStart(2, '0') + '%';
 });
 
-// TABS DE ORIENTACIÓN: CARGA DIRECTA DE CADA ARCHIVO
+// TABS DE ORIENTACIÓN: AMBAS MANGAS VISIBLES, UNA DESTACADA
 document.querySelectorAll('#orientacion .tab').forEach(btn => {
  btn.addEventListener('click', () => {
   const right = btn.dataset.side === 'right';
   document.querySelectorAll('#orientacion .tab').forEach(b => b.classList.toggle('active', b === btn));
-  const img = document.getElementById('sideImage');
-  img.src = right ? 'archivos/svg/mangas-R.svg' : 'archivos/svg/mangas-L.svg';
-  img.alt = right ? 'Montaje completo de manga derecha' : 'Montaje completo de manga izquierda';
-  document.getElementById('sideTitle').textContent = right ? 'Manga derecha' : 'Manga izquierda';
-  document.getElementById('sideCaption').textContent = right ? 'Archivo fuente: mangas-R.svg' : 'Archivo fuente: mangas-L.svg';
+  const leftImg = document.getElementById('sideImageL');
+  const rightImg = document.getElementById('sideImageR');
+  leftImg.classList.toggle('is-selected', !right);
+  leftImg.classList.toggle('is-muted', right);
+  rightImg.classList.toggle('is-selected', right);
+  rightImg.classList.toggle('is-muted', !right);
+  document.getElementById('sideTitle').textContent = right ? 'Manga derecha destacada' : 'Manga izquierda destacada';
+  document.getElementById('sideCaption').textContent = right ? 'Manga derecha activa · izquierda al 50% de opacidad' : 'Manga izquierda activa · derecha al 50% de opacidad';
  });
 });
 
