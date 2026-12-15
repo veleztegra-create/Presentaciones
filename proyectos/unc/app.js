@@ -17,6 +17,19 @@
     if(!artwork)return;
     artwork.classList.toggle('is-scaled',scaled);
     artwork.classList.toggle('offset-active',expanded);
+    artwork.querySelectorAll('path').forEach(path=>{
+      if(expanded){
+        path.style.stroke=getComputedStyle(path).fill;
+        path.style.strokeWidth='8mm';
+        path.style.strokeLinejoin='round';
+        path.style.strokeLinecap='round';
+      }else{
+        path.style.removeProperty('stroke');
+        path.style.removeProperty('stroke-width');
+        path.style.removeProperty('stroke-linejoin');
+        path.style.removeProperty('stroke-linecap');
+      }
+    });
     scaleButton.setAttribute('aria-pressed',String(scaled));
     offsetButton.setAttribute('aria-pressed',String(expanded));
     scaleState.textContent='SCALE · '+(scaled?'101%':'100%');
