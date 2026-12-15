@@ -26,7 +26,7 @@
     text.setAttribute('class','number-status-label');
     text.setAttribute('text-anchor','middle');
     text.setAttribute('font-family','Arial, sans-serif');
-    text.setAttribute('font-size','22');
+    text.setAttribute('font-size','40');
     text.setAttribute('font-weight','700');
     text.setAttribute('letter-spacing','1');
     text.setAttribute('fill','#737d86');
