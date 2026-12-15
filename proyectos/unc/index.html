@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071321">
+<title>UNC · Sacred Saturdays | Technical Presentation</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../index.html"><span>TEGRA</span><i>TECHNICAL PRESENTATIONS</i></a>
+  <nav aria-label="Secciones">
+    <a href="#overview">Overview</a><a href="#twill">Twill</a><a href="#sleeves">Sleeves</a><a href="#screenprint">Screen print</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" id="overview">
+    <div class="hero-copy">
+      <p class="eyebrow">PROJECT 02 / UNIVERSITY OF NORTH CAROLINA</p>
+      <p class="code">JLCF-0MUM-CPU-XXX</p>
+      <h1>Sacred<br><em>Saturdays</em></h1>
+      <div class="meta"><span>UNC</span><span>MEN’S</span><span>LIMITED</span></div>
+      <p class="intro">Technical production review · Front, back twill, sleeves and screen-print sequence.</p>
+    </div>
+    <div class="hero-mark">
+      <img src="https://raw.githubusercontent.com/veleztegra-create/Presentaciones/refs/heads/feature/portal-presentaciones/proyectos/unc/archivos/referencias/Interlocking_NC_1-300x235.avif" alt="UNC interlocking logo">
+      <small>OFFICIAL TEAM MARK</small>
+    </div>
+  </section>
+
+  <section class="section identity">
+    <div class="section-head"><p class="eyebrow">01 / GARMENT REFERENCE</p><h2>Product overview</h2></div>
+    <div class="garment-frame"><img src="https://raw.githubusercontent.com/veleztegra-create/Presentaciones/refs/heads/feature/portal-presentaciones/proyectos/unc/archivos/referencias/camisetas.png" alt="UNC garment reference"></div>
+  </section>
+
+  <section class="section" id="twill">
+    <div class="section-head"><p class="eyebrow">02 / BACK + FRONT</p><h2>Twill separation</h2><p class="section-intro">Los números de Front y Back se trabajan en twill. Ambos deben mantenerse juntos en un solo montaje para producción.</p></div>
+    <div class="two-col">
+      <article class="panel artwork">
+        <div class="panel-top"><span>NUMBER ARTWORK</span><span class="tag">TWILL</span></div>
+        <img src="archivos/back-twill/NUMERO.svg" alt="Arte vectorial de números para twill">
+        <p class="caption">Arte de números suministrado · vector original</p>
+      </article>
+      <article class="panel rules">
+        <div class="panel-top"><span>ART TRANSFORMATION</span><span class="tag">01 → 02</span></div>
+        <div class="step"><b>01</b><div><strong>Scale to 101%</strong><p>Aumentar el arte completo al 101%, conservando proporciones y centro.</p></div></div>
+        <div class="step"><b>02</b><div><strong>Side expansion +4 mm</strong><p>Después de escalar, expandir el contorno 4 mm hacia cada lado: 8 mm adicionales en el ancho total.</p></div></div>
+        <div class="formula"><span>100%</span><i>→</i><span>101%</span><i>→</i><strong>+4 mm / side</strong></div>
+        <p class="warning">La expansión debe ser un offset real del contorno lateral, no un estiramiento horizontal. Validar dimensiones físicas del archivo antes de liberar.</p>
+      </article>
+    </div>
+    <article class="panel montage">
+      <div class="panel-top"><span>PRODUCTION LAYOUT</span><span class="tag">FRONT + BACK</span></div>
+      <img src="archivos/back-twill/FRONT%20BACK.svg" alt="Montaje vectorial Front y Back">
+      <div class="montage-note"><strong>16 × 25</strong><span>Front + Back juntos · un solo montaje de producción</span></div>
+    </article>
+  </section>
+
+  <section class="section" id="sleeves">
+    <div class="section-head"><p class="eyebrow">03 / SLEEVE ARTWORK</p><h2>Mirror placement</h2><p class="section-intro">Duplicar el arte en espejo para formar manga izquierda y derecha, orientadas hacia abajo según el montaje del patrón.</p></div>
+    <div class="two-col sleeve-grid">
+      <article class="panel sleeve-original"><div class="panel-top"><span>ORIGINAL ART</span><span class="tag">SOURCE SVG</span></div><img src="archivos/mangas/mangas.svg" alt="Arte original de mangas"><p class="caption">Archivo vectorial de mangas suministrado.</p></article>
+      <article class="panel mirror-panel"><div class="panel-top"><span>MIRROR PAIR · CONCEPT</span><span class="tag">L / R</span></div>
+        <div class="mirror-stage"><div class="mirror-item"><span>LEFT</span><img src="archivos/mangas/mangas.svg" alt="Vista conceptual manga izquierda"></div><div class="mirror-item"><span>RIGHT · MIRRORED</span><img class="flip" src="archivos/mangas/mangas.svg" alt="Vista conceptual manga derecha en espejo"></div></div>
+        <p class="warning">Vista conceptual de duplicación espejo. La orientación y posición finales se ajustan al patrón aprobado.</p>
+      </article>
+    </div>
+    <div class="rule-banner"><span class="rule-icon">!</span><div><strong>SIMETRÍA OBLIGATORIA</strong><p>Las mangas no deben prepararse como piezas asimétricas: ambos lados del patrón no son exactamente iguales. Utilizar la misma geometría reflejada para mantener correspondencia.</p></div></div>
+  </section>
+
+  <section class="section" id="screenprint">
+    <div class="section-head"><p class="eyebrow">04 / FRONT + BACK SCREEN PRINT</p><h2>Print sequence</h2><p class="section-intro">Los positivos se pintan en secuencia normal. La base blanca no se aplica a todos los colores: únicamente al Field Silver 07R.</p></div>
+    <div class="sequence">
+      <div class="sequence-card"><span class="seq-no">A</span><div><small>PASS A</small><h3>Blocker</h3><p>Blocker A</p></div></div>
+      <div class="sequence-card"><span class="seq-no">B</span><div><small>PASS B</small><h3>White base</h3><p>Base blanca B · solo positivo 1</p></div></div>
+      <div class="sequence-card"><span class="seq-no">01</span><div><small>POSITIVE 1</small><h3>Field Silver 07R</h3><p>Base blanca aplicada a los puntitos.</p><span class="status required">WITH WHITE BASE</span></div></div>
+      <div class="sequence-card"><span class="seq-no">02</span><div><small>POSITIVE 2</small><h3>Metallic 877 C</h3><p>Color metálico aprobado sin base blanca.</p><span class="status">NO WHITE BASE</span></div></div>
+      <div class="sequence-card"><span class="seq-no">03</span><div><small>POSITIVE 3</small><h3>College Navy</h3><p>Color aprobado sin base blanca.</p><span class="status">NO WHITE BASE</span></div></div>
+    </div>
+    <div class="technical-note"><strong>CONTROL DE BASE BLANCA</strong><p>Aplicar base blanca exclusivamente al Field Silver 07R (positivo 1 / puntitos). College Navy (positivo 3) y Metallic 877 C (positivo 2) están aprobados para imprimirse sin base blanca.</p></div>
+  </section>
+
+  <section class="section pending">
+    <div class="section-head"><p class="eyebrow">05 / PRODUCTION REVIEW</p><h2>Open technical checks</h2></div>
+    <div class="check-grid">
+      <div><span>01</span><strong>Confirmar unidad de 16 × 25</strong><p>La medida se conserva tal como fue indicada; confirmar unidad antes de liberar el montaje.</p></div>
+      <div><span>02</span><strong>Validar offset real de twill</strong><p>Verificar la expansión de 4 mm por lado sobre el contorno final al 101%.</p></div>
+      <div><span>03</span><strong>Validar orientación de mangas</strong><p>Confirmar la posición final espejo sobre el patrón físico.</p></div>
+    </div>
+  </section>
+  <footer><span>TEGRA · PRODUCTION DEVELOPMENT</span><span>UNC / SACRED SATURDAYS</span></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
