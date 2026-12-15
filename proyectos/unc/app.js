@@ -128,11 +128,16 @@
   const finish=document.getElementById('printFinishLabel');
   const loading=document.getElementById('printArtLoading');
   const steps=[
-    {title:'Blocker A',description:'Estación A · tinta BLOCKER CHT. El documento registra tres configuraciones de malla para esta pantalla.',color:'#b1b9bd',name:'BLOCKER CHT',note:'La base blanca B se reserva para los puntos del positivo 1.',meshes:['110/64','122/48','157/48'],records:3,recipe:'Sin mezcla adicional indicada en la secuencia.'},
-    {title:'White Base B',description:'Estación B · AQUAFLEX MAGNA V2 WHITE. Base blanca localizada exclusivamente debajo de los puntos del Field Silver 07R.',color:'#ffffff',name:'AQUAFLEX MAGNA V2 WHITE',note:'No extender esta base a PMS 877 C ni a College Navy 41S.',meshes:['198/48'],records:1,recipe:'Tinta blanca; sin mezcla adicional indicada en la secuencia.'},
-    {title:'Positive 1 · Field Silver 07R',description:'Primera tinta de color. La secuencia registra dos configuraciones de malla para FIELD SILVER 07R.',color:'#b1b9bd',name:'FIELD SILVER 07R',note:'WITH WHITE BASE · La base blanca aplica únicamente a los puntitos de este positivo.',meshes:['157/48','122/48'],records:2,recipe:'3% CL500 + 5% ECOFLIX'},
-    {title:'Positive 2 · PMS 877 C',description:'Segunda tinta de color. La secuencia registra dos configuraciones de malla para PMS 877 C.',color:'#8d9090',name:'PMS 877 C',note:'NO WHITE BASE · PMS 877 C se imprime directamente.',meshes:['198/48','157/48'],records:2,recipe:'Sin mezcla adicional indicada en la secuencia.'},
-    {title:'Positive 3 · College Navy 41S',description:'Tercera tinta de color. Completa la separación y construye el acabado final.',color:'#2e3443',name:'COLLEGE NAVY 41S',note:'NO WHITE BASE · ALL SCREENS / FINISHED ARTWORK.',meshes:['198/48','157/48'],records:2,recipe:'10% MAT TOP COAT + 1.5% ANTITAC'}
+    {title:'Blocker A · Pass 1 of 3',description:'BLOCKER CHT · primera pasada de la estación A.',color:'#b1b9bd',name:'BLOCKER CHT',note:'Estación A · pasada 1 de 3.',mesh:'110/64',station:'A',pass:1,total:3,recipe:'Sin mezcla adicional indicada en la secuencia.'},
+    {title:'Blocker A · Pass 2 of 3',description:'BLOCKER CHT · segunda pasada de la estación A.',color:'#b1b9bd',name:'BLOCKER CHT',note:'Estación A · pasada 2 de 3.',mesh:'122/48',station:'A',pass:2,total:3,recipe:'Sin mezcla adicional indicada en la secuencia.'},
+    {title:'Blocker A · Pass 3 of 3',description:'BLOCKER CHT · tercera pasada de la estación A.',color:'#b1b9bd',name:'BLOCKER CHT',note:'Estación A · pasada 3 de 3.',mesh:'157/48',station:'A',pass:3,total:3,recipe:'Sin mezcla adicional indicada en la secuencia.'},
+    {title:'White Base B · Pass 1 of 1',description:'AQUAFLEX MAGNA V2 WHITE · pasada única de la estación B.',color:'#ffffff',name:'AQUAFLEX MAGNA V2 WHITE',note:'Estación B · base blanca exclusiva para los puntos de Field Silver 07R.',mesh:'198/48',station:'B',pass:1,total:1,recipe:'Tinta blanca; sin mezcla adicional indicada en la secuencia.'},
+    {title:'Positive 1 · Field Silver 07R · Pass 1 of 2',description:'FIELD SILVER 07R · primera pasada del positivo 1.',color:'#b1b9bd',name:'FIELD SILVER 07R',note:'WITH WHITE BASE · La base blanca aplica únicamente a los puntitos de este positivo.',mesh:'157/48',station:'1',pass:1,total:2,recipe:'3% CL500 + 5% ECOFLIX'},
+    {title:'Positive 1 · Field Silver 07R · Pass 2 of 2',description:'FIELD SILVER 07R · segunda pasada del positivo 1.',color:'#b1b9bd',name:'FIELD SILVER 07R',note:'WITH WHITE BASE · La base blanca aplica únicamente a los puntitos de este positivo.',mesh:'122/48',station:'1',pass:2,total:2,recipe:'3% CL500 + 5% ECOFLIX'},
+    {title:'Positive 2 · PMS 877 C · Pass 1 of 2',description:'PMS 877 C · primera pasada del positivo 2.',color:'#8d9090',name:'PMS 877 C',note:'NO WHITE BASE · PMS 877 C se imprime directamente.',mesh:'198/48',station:'2',pass:1,total:2,recipe:'Sin mezcla adicional indicada en la secuencia.'},
+    {title:'Positive 2 · PMS 877 C · Pass 2 of 2',description:'PMS 877 C · segunda pasada del positivo 2.',color:'#8d9090',name:'PMS 877 C',note:'NO WHITE BASE · PMS 877 C se imprime directamente.',mesh:'157/48',station:'2',pass:2,total:2,recipe:'Sin mezcla adicional indicada en la secuencia.'},
+    {title:'Positive 3 · College Navy 41S · Pass 1 of 2',description:'COLLEGE NAVY 41S · primera pasada del positivo 3.',color:'#2e3443',name:'COLLEGE NAVY 41S',note:'NO WHITE BASE · College Navy completa la separación.',mesh:'198/48',station:'3',pass:1,total:2,recipe:'10% MAT TOP COAT + 1.5% ANTITAC'},
+    {title:'Positive 3 · College Navy 41S · Pass 2 of 2',description:'COLLEGE NAVY 41S · segunda pasada del positivo 3.',color:'#2e3443',name:'COLLEGE NAVY 41S',note:'NO WHITE BASE · ALL SCREENS / FINISHED ARTWORK.',mesh:'157/48',station:'3',pass:2,total:2,recipe:'10% MAT TOP COAT + 1.5% ANTITAC'}
   ];
   let current=0;
   const render=()=>{
@@ -142,7 +147,7 @@
       layer.classList.toggle('is-final',current===steps.length-1&&visible);
     });
     const step=steps[current];
-    count.textContent=current===steps.length-1?'ALL SCREENS / FINISHED':'SCREEN '+String(current+1).padStart(2,'0')+' / 05';
+    count.textContent=current===steps.length-1?'ALL SCREENS / FINISHED':'PRINT PASS '+String(current+1).padStart(2,'0')+' / '+String(steps.length).padStart(2,'0');
     title.textContent=step.title;
     description.textContent=step.description;
     chip.style.background=step.color;
@@ -150,15 +155,15 @@
     note.textContent=step.note;
     if(meshDetails){
       meshDetails.replaceChildren();
-      const heading=document.createElement('p');heading.className='mesh-heading';heading.textContent='MESH / MALLA · '+step.records+' PRINT RECORD'+(step.records===1?'':'S');
+      const heading=document.createElement('p');heading.className='mesh-heading';heading.textContent='STATION '+step.station+' · PASS '+step.pass+' OF '+step.total;
       const list=document.createElement('div');list.className='mesh-list';
-      step.meshes.forEach(mesh=>{const tag=document.createElement('span');tag.className='mesh-tag';tag.textContent=mesh;list.append(tag);});
+      const tag=document.createElement('span');tag.className='mesh-tag';tag.textContent='MESH '+step.mesh;list.append(tag);
       const recipe=document.createElement('p');recipe.className='mesh-recipe';recipe.textContent='INK ADDITIVES · '+step.recipe;
       meshDetails.append(heading,list,recipe);
     }
     previous.disabled=current===0;
     next.disabled=current===steps.length-1;
-    next.textContent=current===steps.length-2?'SHOW FINISHED ARTWORK →':'NEXT SCREEN →';
+    next.textContent=current===steps.length-2?'SHOW FINISHED ARTWORK →':'NEXT PRINT PASS →';
     progress.forEach((item,index)=>item.classList.toggle('active',index<=current));
     finish.hidden=current!==steps.length-1;
   };
