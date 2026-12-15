@@ -22,11 +22,11 @@
     const ns='http://www.w3.org/2000/svg';
     const text=document.createElementNS(ns,'text');
     text.setAttribute('x',String(x));
-    text.setAttribute('y','86');
+    text.setAttribute('y','430');
     text.setAttribute('class','number-status-label');
-    text.setAttribute('text-anchor','middle');
+    text.setAttribute('text-anchor',x<0?'start':'end');
     text.setAttribute('font-family','Arial, sans-serif');
-    text.setAttribute('font-size','40');
+    text.setAttribute('font-size','60');
     text.setAttribute('font-weight','700');
     text.setAttribute('letter-spacing','1');
     text.setAttribute('fill','#737d86');
@@ -37,12 +37,12 @@
   const createNumberBadges=()=>{
     const ns='http://www.w3.org/2000/svg';
     numberBadges=[];
-    [{x:475},{x:875}].forEach(({x})=>{
+    [{x:-170},{x:1200}].forEach(({x})=>{
       const group=document.createElementNS(ns,'g');
       group.setAttribute('class','number-status-group');
       const scale=makeBadge(x,'101%');
       const offset=makeBadge(x,'+4 mm');
-      offset.setAttribute('y','116');
+      offset.setAttribute('y','505');
       group.append(scale,offset);
       artwork.append(group);
       numberBadges.push({scale,offset});
@@ -93,6 +93,8 @@
       if(svg.localName!=='svg'||parsed.querySelector('parsererror'))throw new Error('SVG inválido');
       svg.removeAttribute('width');svg.removeAttribute('height');
       svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+      // Reserve side gutters for large status labels, aligned beside the two digits.
+      svg.setAttribute('viewBox','-190 0 1406 860.76');
       artwork=document.importNode(svg,true);
       createNumberBadges();
       stage.replaceChildren(artwork);
