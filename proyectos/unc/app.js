@@ -18,41 +18,31 @@
   let scaled=false, expanded=false, artwork=null;
   let numberBadges=[];
 
-  const makeBadge=(x,label,offsetX,width)=>{
+  const makeBadge=(x,label)=>{
     const ns='http://www.w3.org/2000/svg';
-    const group=document.createElementNS(ns,'g');
-    group.setAttribute('transform',`translate(${x+offsetX} 48)`);
-    group.setAttribute('class','number-status-badge');
-    group.setAttribute('aria-hidden','true');
-    const rect=document.createElementNS(ns,'rect');
-    rect.setAttribute('width',String(width));
-    rect.setAttribute('height','34');
-    rect.setAttribute('rx','4');
-    rect.setAttribute('fill','#071321');
-    rect.setAttribute('stroke','#d5b36a');
-    rect.setAttribute('stroke-width','2');
     const text=document.createElementNS(ns,'text');
-    text.setAttribute('x',String(width/2));
-    text.setAttribute('y','23');
+    text.setAttribute('x',String(x));
+    text.setAttribute('y','86');
+    text.setAttribute('class','number-status-label');
     text.setAttribute('text-anchor','middle');
     text.setAttribute('font-family','Arial, sans-serif');
-    text.setAttribute('font-size','19');
+    text.setAttribute('font-size','22');
     text.setAttribute('font-weight','700');
     text.setAttribute('letter-spacing','1');
-    text.setAttribute('fill','#f2f6fa');
+    text.setAttribute('fill','#737d86');
     text.textContent=label;
-    group.append(rect,text);
-    return group;
+    return text;
   };
 
   const createNumberBadges=()=>{
     const ns='http://www.w3.org/2000/svg';
     numberBadges=[];
-    [{x:170},{x:650}].forEach(({x})=>{
+    [{x:475},{x:875}].forEach(({x})=>{
       const group=document.createElementNS(ns,'g');
       group.setAttribute('class','number-status-group');
-      const scale=makeBadge(x,'101%',0,76);
-      const offset=makeBadge(x,'+4 mm',84,88);
+      const scale=makeBadge(x,'101%');
+      const offset=makeBadge(x,'+4 mm');
+      offset.setAttribute('y','116');
       group.append(scale,offset);
       artwork.append(group);
       numberBadges.push({scale,offset});
