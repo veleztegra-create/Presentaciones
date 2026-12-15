@@ -39,8 +39,16 @@
     <div class="two-col">
       <article class="panel artwork">
         <div class="panel-top"><span>NUMBER ARTWORK</span><span class="tag">TWILL</span></div>
-        <img src="archivos/back-twill/NUMERO.svg" alt="Arte vectorial de números para twill">
-        <p class="caption">Arte de números suministrado · vector original</p>
+        <div class="number-art-stage" id="numberArtStage">
+          <div class="art-loading" id="numberArtLoading">LOADING VECTOR ARTWORK…</div>
+        </div>
+        <div class="art-controls" aria-label="Number artwork controls">
+          <button type="button" id="scaleButton" aria-pressed="false"><span>+1%</span><small>SCALE ART</small></button>
+          <button type="button" id="offsetButton" aria-pressed="false"><span>+4 mm</span><small>SIDE EXPANSION</small></button>
+          <button type="button" id="resetArtButton" class="reset-art">RESET</button>
+        </div>
+        <div class="art-state" aria-live="polite"><span id="scaleState">SCALE · 100%</span><span id="offsetState">OFFSET · 0 mm</span></div>
+        <p class="caption">Vista vectorial interactiva · los controles se pueden combinar y restablecer al arte original.</p>
       </article>
       <article class="panel rules">
         <div class="panel-top"><span>ART TRANSFORMATION</span><span class="tag">01 → 02</span></div>
@@ -84,8 +92,8 @@
   <section class="section pending">
     <div class="section-head"><p class="eyebrow">05 / PRODUCTION REVIEW</p><h2>Open technical checks</h2></div>
     <div class="check-grid">
-      <div><span>01</span><strong>Confirmar medida de 16 × 25″</strong><p>La medida se conserva tal como fue indicada; confirmar unidad antes de liberar el montaje.</p></div>
-      <div><span>02</span><strong>Validar offset real de twill</strong><p>Verificar la expansión de 4 mm por lado sobre el contorno final al 101%.</p></div>
+      <div><span>01</span><strong>Validar offset real de twill</strong><p>Comprobar el contorno expandido sobre la escala física final antes de liberar.</p></div>
+      <div><span>02</span><strong>Validar dimensiones del montaje</strong><p>Confirmar que el arte transformado corresponde al montaje de producción de 16 × 25″.</p></div>
       <div><span>03</span><strong>Validar orientación de mangas</strong><p>Confirmar la posición final espejo sobre el patrón físico.</p></div>
     </div>
   </section>
