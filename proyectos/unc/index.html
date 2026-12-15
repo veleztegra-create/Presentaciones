@@ -78,7 +78,35 @@
   </section>
 
   <section class="section" id="screenprint">
-    <div class="section-head"><p class="eyebrow">04 / FRONT + BACK SCREEN PRINT</p><h2>Print sequence</h2><p class="section-intro">Los positivos se pintan en secuencia normal. La base blanca no se aplica a todos los colores: únicamente al Field Silver 07R.</p></div>
+    <div class="section-head"><p class="eyebrow">04 / FRONT + BACK SCREEN PRINT</p><h2>Print sequence</h2><p class="section-intro">Construcción visual de las pantallas en orden de producción. Los tres positivos de separación se presentan por tinta: Field Silver 07R, Metallic 877 C y College Navy.</p></div>
+    <article class="panel print-player">
+      <div class="panel-top"><span>SCREEN-BY-SCREEN BUILD</span><span class="tag">FRONT + BACK</span></div>
+      <div class="print-player-grid">
+        <div class="print-art-stage" id="printArtStage" aria-label="Construcción acumulativa de las pantallas de serigrafía">
+          <div class="print-art-loading" id="printArtLoading">LOADING PRINT SEPARATIONS…</div>
+          <img class="print-layer" data-screen-layer="0" src="archivos/referencias/BLOCKER_A.svg" alt="Pantalla A, Blocker" hidden>
+          <img class="print-layer" data-screen-layer="1" src="archivos/referencias/WHITE_BASE_B.svg" alt="Pantalla B, base blanca para los puntos del positivo 1" hidden>
+          <img class="print-layer" data-screen-layer="2" src="archivos/procesos/positive-1-field-silver.svg" alt="Positivo 1, Field Silver 07R" hidden>
+          <img class="print-layer" data-screen-layer="3" src="archivos/procesos/positive-2-metallic-877c.svg" alt="Positivo 2, Metallic 877 C" hidden>
+          <img class="print-layer" data-screen-layer="4" src="archivos/procesos/positive-3-college-navy.svg" alt="Positivo 3, College Navy" hidden>
+        </div>
+        <div class="print-step-info">
+          <p class="print-step-count" id="printStepCount">SCREEN 01 / 05</p>
+          <h3 id="printStepTitle">Blocker A</h3>
+          <p id="printStepDescription">Aplicación del blocker antes de las tintas de color.</p>
+          <div class="print-step-color"><span id="printColorChip"></span><strong id="printColorName">BLOCKER</strong></div>
+          <p class="print-whitebase-note" id="printWhiteBaseNote">La base blanca se reserva únicamente para los puntos del Field Silver 07R.</p>
+          <div class="print-controls">
+            <button type="button" id="printPrev" disabled>← PREVIOUS</button>
+            <button type="button" id="printNext">NEXT SCREEN →</button>
+            <button type="button" id="printReset" class="print-reset">RESET</button>
+          </div>
+          <div class="print-progress" id="printProgress" aria-label="Print sequence progress"><span class="active"></span><span></span><span></span><span></span><span></span></div>
+          <p class="print-finish-label" id="printFinishLabel" hidden>ALL SCREENS · FINISHED ARTWORK</p>
+        </div>
+      </div>
+      <p class="caption">Las separaciones mantienen el mismo viewBox y posición de origen. Las pantallas anteriores permanecen visibles al avanzar; el estado final reúne las cinco etapas.</p>
+    </article>
     <div class="sequence">
       <div class="sequence-card"><span class="seq-no">A</span><div><small>PASS A</small><h3>Blocker</h3><p>Blocker A</p></div></div>
       <div class="sequence-card"><span class="seq-no">B</span><div><small>PASS B</small><h3>White base</h3><p>Base blanca B · solo positivo 1</p></div></div>
