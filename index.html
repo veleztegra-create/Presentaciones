@@ -184,7 +184,7 @@ th{font-size:10px;color:#ff936f;text-transform:uppercase;letter-spacing:.15em}td
 #seqBlock{filter:grayscale(1) brightness(.12)}
 #seqWhite{filter:brightness(0) invert(1) drop-shadow(0 0 1px rgba(0,0,0,.65))}
 #seqOrange{filter:none}
-.sequence-table-wrap{margin-top:16px;max-height:270px;overflow:auto;border:1px solid var(--line);border-radius:12px}.sequence-table{width:100%;border-collapse:collapse;font-size:12px}.sequence-table th,.sequence-table td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--line)}.sequence-table th{position:sticky;top:0;background:var(--panel);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.sequence-table td:first-child{font-weight:800;color:var(--orange);width:48px}.sequence-table tr:last-child td{border-bottom:0}.sequence-table tr.is-active{background:rgba(255,115,55,.12)}.sequence-count{display:flex;align-items:center;gap:12px;margin-top:14px;padding:10px 12px;background:var(--panel);border-radius:10px}.sequence-count strong{font-size:27px;color:var(--orange)}.sequence-count span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}.sequence-stage{background:#d5dce4;min-height:470px}.simplified-sequence{grid-template-columns:minmax(0,1.55fr) minmax(250px,.55fr)}.sequence-stage .stage-layer{inset:2%;width:96%;height:96%;object-fit:contain}.sequence-stage #seqBlock{z-index:1;filter:grayscale(1) brightness(.58)}.sequence-stage #seqWhite{z-index:2;filter:brightness(0) invert(1) drop-shadow(0 0 1px rgba(0,0,0,.65))}.sequence-stage #seqOrange{z-index:3;filter:brightness(0) saturate(100%) invert(43%) sepia(96%) saturate(2500%) hue-rotate(354deg) brightness(101%) contrast(105%)}#seqBlock.show{transform:scale(.9983)}#seqWhite.show{transform:scale(.995)}#seqOrange.show{transform:scale(1)}
+.sequence-table-wrap{margin-top:16px;max-height:270px;overflow:auto;border:1px solid var(--line);border-radius:12px}.sequence-table{width:100%;border-collapse:collapse;font-size:12px}.sequence-table th,.sequence-table td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--line)}.sequence-table th{position:sticky;top:0;background:var(--panel);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.sequence-table td:first-child{font-weight:800;color:var(--orange);width:48px}.sequence-table tr:last-child td{border-bottom:0}.sequence-table tr.is-active{background:rgba(255,115,55,.12)}.sequence-count{display:flex;align-items:center;gap:12px;margin-top:14px;padding:10px 12px;background:var(--panel);border-radius:10px}.sequence-count strong{font-size:27px;color:var(--orange)}.sequence-count span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}.sequence-stage{background:radial-gradient(ellipse at 50% 48%,#f8fafc 0%,#dce3e9 72%,#cbd5df 100%);min-height:500px;display:flex;align-items:center;justify-content:center}.simplified-sequence{grid-template-columns:minmax(0,1.5fr) minmax(300px,.7fr);align-items:stretch}.sequence-stage .stage-layer{inset:3%;width:94%;height:94%;object-fit:contain;opacity:0;transition:opacity 1.15s cubic-bezier(.22,1,.36,1),transform 1.15s cubic-bezier(.22,1,.36,1);transform:scale(.975);mix-blend-mode:multiply}.sequence-stage #seqBlock{z-index:1;filter:grayscale(1) brightness(.58);opacity:0}.sequence-stage #seqWhite{z-index:2;filter:brightness(0) invert(1) drop-shadow(0 0 1px rgba(0,0,0,.55));opacity:0}.sequence-stage #seqOrange{z-index:3;filter:brightness(0) saturate(100%) invert(43%) sepia(96%) saturate(2500%) hue-rotate(354deg) brightness(101%) contrast(105%);opacity:0}.sequence-stage #seqBlock.show,.sequence-stage #seqWhite.show,.sequence-stage #seqOrange.show{opacity:.92;transform:scale(1)}.sequence-stage #seqWhite.show{opacity:.78}.sequence-stage #seqOrange.show{opacity:.88}.sequence-player{position:absolute;z-index:10;top:14px;left:14px;right:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sequence-player button{border:1px solid rgba(7,28,48,.22);background:rgba(7,28,48,.9);color:#fff;padding:10px 14px;border-radius:4px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s}.sequence-player button.primary{background:var(--orange);border-color:var(--orange)}.sequence-player button:hover{transform:translateY(-2px);filter:brightness(1.12)}.sequence-player .player-status{margin-left:auto;padding:8px 11px;background:rgba(7,28,48,.82);color:#fff;border-radius:3px;font-size:10px;letter-spacing:.08em;text-transform:uppercase}.sequence-info{justify-content:flex-start}.sequence-info .phase{font-size:clamp(34px,4vw,52px)}.sequence-table-wrap{max-height:none}.sequence-table tr{transition:background .35s,opacity .35s}.sequence-table tr:not(.is-active){opacity:.55}.sequence-table tr.is-active{opacity:1;background:rgba(255,115,55,.18);box-shadow:inset 3px 0 var(--orange)}.sequence-note{margin-top:auto}.sequence-count{margin-top:auto}
 .diagnostic-zoom{margin-top:26px;border:1px solid rgba(251,79,20,.45);background:#0b2037;padding:16px;border-radius:5px;transition:all .3s}
 .diagnostic-zoom:hover{box-shadow:0 0 30px rgba(251,79,20,.2)}
 .zoom-window{height:clamp(300px,48vw,560px);overflow:hidden;position:relative;background:#d8dee6;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;cursor:zoom-in}
@@ -379,13 +379,19 @@ th{font-size:10px;color:#ff936f;text-transform:uppercase;letter-spacing:.15em}td
 </div>
 <div class="sequence simplified-sequence">
 <div class="sequence-stage" id="sequenceStage">
-<img class="stage-layer show" id="seqBlock" src="archivos/svg/screen%20printng.svg" alt="Montaña con bloqueador C gris, reducción 0.17">
-<img class="stage-layer" id="seqWhite" src="archivos/svg/screen%20printng.svg" alt="Montaña con base blanca, reducción 0.5">
-<img class="stage-layer" id="seqOrange" src="archivos/svg/screen%20printng.svg" alt="Montaña con tinta naranja de cobertura">
+<div class="sequence-player">
+<button class="primary" id="sequencePlay" type="button">▶ Play</button>
+<button id="sequencePause" type="button">Ⅱ Pausa</button>
+<button id="sequenceReset" type="button">↺ Reiniciar</button>
+<span class="player-status" id="sequenceStatus">Listo · 1er proceso</span>
+</div>
+<img class="stage-layer" id="seqBlock" src="archivos/svg/screen%20printng.svg" alt="Representación de la pasada gris del bloqueador CHT">
+<img class="stage-layer" id="seqWhite" src="archivos/svg/screen%20printng.svg" alt="Representación acumulada de la base blanca Aqueflex Magna">
+<img class="stage-layer" id="seqOrange" src="archivos/svg/screen%20printng.svg" alt="Representación acumulada de la tinta naranja BRILLIANT ORANGE 89N">
 </div>
 <div class="sequence-info">
 <div class="phase" id="phaseNumber">01 / 03 · SCREEN C</div>
-<h3 id="phaseTitle">Bloqueador CHT</h3>
+<h3 id="phaseTitle">Bloquer CHT</h3>
 <p class="muted" id="phaseText">Tres impresiones · mallas 110, 157 y 122.</p>
 <div class="sequence-controls" id="sequenceControls">
 <button class="active" data-step="0">01 · Screen C</button>
@@ -568,23 +574,40 @@ if (window.soundEnabled) playSound('click');
 
 // SECUENCIA REAL: TRES GRUPOS DE TINTA, OCHO IMPRESIONES
 let sequenceIndex = 0;
+let sequenceTimer = null;
+const sequenceLabels = [
+ ['01 / 03 · SCREEN C','Bloquer CHT','Tres impresiones · mallas 110, 157 y 122.','1er proceso · positivo'],
+ ['02 / 03 · SCREEN B','Aqueflex Magna','Dos impresiones · mallas 157 y 122.','2do proceso · base blanca'],
+ ['03 / 03 · SCREEN 1','BRILLIANT ORANGE 89N','Tres impresiones · mallas 157, 122 y 198.','3er proceso · color final']
+];
 function showSequenceStep(index) {
  sequenceIndex = Math.max(0, Math.min(2, index));
- document.getElementById('seqBlock').classList.toggle('show', sequenceIndex === 0);
- document.getElementById('seqWhite').classList.toggle('show', sequenceIndex === 1);
- document.getElementById('seqOrange').classList.toggle('show', sequenceIndex === 2);
+ // Cada pasada se conserva: la tinta nueva se suma a las anteriores.
+ document.getElementById('seqBlock').classList.toggle('show', sequenceIndex >= 0);
+ document.getElementById('seqWhite').classList.toggle('show', sequenceIndex >= 1);
+ document.getElementById('seqOrange').classList.toggle('show', sequenceIndex >= 2);
  document.querySelectorAll('#sequenceControls [data-step]').forEach(b => b.classList.toggle('active', Number(b.dataset.step) === sequenceIndex));
  document.querySelectorAll('.sequence-table tr[data-ink]').forEach(row => row.classList.toggle('is-active', Number(row.dataset.ink) === sequenceIndex));
- const labels = [
-  ['01 / 03 · SCREEN C','Bloquer CHT','Tres impresiones · mallas 110, 157 y 122.'],
-  ['02 / 03 · SCREEN B','Aqueflex Magna','Dos impresiones · mallas 157 y 122.'],
-  ['03 / 03 · SCREEN 1','BRILLIANT ORANGE 89N','Tres impresiones · mallas 157, 122 y 198.']
- ];
- document.getElementById('phaseNumber').textContent = labels[sequenceIndex][0];
- document.getElementById('phaseTitle').textContent = labels[sequenceIndex][1];
- document.getElementById('phaseText').textContent = labels[sequenceIndex][2];
+ document.getElementById('phaseNumber').textContent = sequenceLabels[sequenceIndex][0];
+ document.getElementById('phaseTitle').textContent = sequenceLabels[sequenceIndex][1];
+ document.getElementById('phaseText').textContent = sequenceLabels[sequenceIndex][2];
+ document.getElementById('sequenceStatus').textContent = sequenceLabels[sequenceIndex][3];
 }
-document.querySelectorAll('#sequenceControls [data-step]').forEach(b => b.addEventListener('click', () => showSequenceStep(Number(b.dataset.step))));
+function stopSequence(){ if(sequenceTimer){clearTimeout(sequenceTimer);sequenceTimer=null;} }
+function playSequence(){
+ stopSequence();
+ if(sequenceIndex >= 2) showSequenceStep(0);
+ const advance=()=>{
+  if(sequenceIndex<2){sequenceTimer=setTimeout(()=>{showSequenceStep(sequenceIndex+1);advance();},1900);}
+  else {sequenceTimer=null;document.getElementById('sequenceStatus').textContent='Secuencia completa · 8 pasadas';}
+ };
+ document.getElementById('sequenceStatus').textContent='Reproduciendo secuencia…';
+ advance();
+}
+document.querySelectorAll('#sequenceControls [data-step]').forEach(b => b.addEventListener('click', () => {stopSequence();showSequenceStep(Number(b.dataset.step));}));
+document.getElementById('sequencePlay').addEventListener('click', playSequence);
+document.getElementById('sequencePause').addEventListener('click', ()=>{stopSequence();document.getElementById('sequenceStatus').textContent='Pausado · '+sequenceLabels[sequenceIndex][3];});
+document.getElementById('sequenceReset').addEventListener('click', ()=>{stopSequence();showSequenceStep(0);document.getElementById('sequenceStatus').textContent='Listo · 1er proceso';});
 showSequenceStep(0);
 
 // LUPA DE PRECISIÓN: AMPLIACIÓN ADICIONAL SOBRE LA IMAGEN
