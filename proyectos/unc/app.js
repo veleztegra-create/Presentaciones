@@ -18,8 +18,11 @@
     artwork.classList.toggle('is-scaled',scaled);
     artwork.classList.toggle('offset-active',expanded);
     artwork.querySelectorAll('path').forEach(path=>{
-      if(expanded){
-        path.style.stroke=getComputedStyle(path).fill;
+      // Only the dark outer silhouette (.st1) receives the 4 mm outward expansion.
+      // The gray inner shapes (.st0), decorative dots and all other details remain untouched.
+      const isOuterSilhouette=path.classList.contains('st1');
+      if(expanded && isOuterSilhouette){
+        path.style.stroke='#2e3443';
         path.style.strokeWidth='8mm';
         path.style.strokeLinejoin='round';
         path.style.strokeLinecap='round';
