@@ -122,27 +122,35 @@
   const note=document.getElementById('printWhiteBaseNote');
   const meshDetails=document.getElementById('printMeshDetails');
   const previous=document.getElementById('printPrev');
+  const play=document.getElementById('printPlay');
   const next=document.getElementById('printNext');
   const reset=document.getElementById('printReset');
   const progress=[...document.querySelectorAll('#printProgress span')];
   const finish=document.getElementById('printFinishLabel');
   const loading=document.getElementById('printArtLoading');
   const steps=[
-    {title:'Blocker A · Pass 1 of 3',description:'BLOCKER CHT · primera pasada de la estación A.',color:'#b1b9bd',name:'BLOCKER CHT',note:'Estación A · pasada 1 de 3.',mesh:'110/64',station:'A',pass:1,total:3,recipe:'Sin mezcla adicional indicada en la secuencia.'},
-    {title:'Blocker A · Pass 2 of 3',description:'BLOCKER CHT · segunda pasada de la estación A.',color:'#b1b9bd',name:'BLOCKER CHT',note:'Estación A · pasada 2 de 3.',mesh:'122/48',station:'A',pass:2,total:3,recipe:'Sin mezcla adicional indicada en la secuencia.'},
-    {title:'Blocker A · Pass 3 of 3',description:'BLOCKER CHT · tercera pasada de la estación A.',color:'#b1b9bd',name:'BLOCKER CHT',note:'Estación A · pasada 3 de 3.',mesh:'157/48',station:'A',pass:3,total:3,recipe:'Sin mezcla adicional indicada en la secuencia.'},
-    {title:'White Base B · Pass 1 of 1',description:'AQUAFLEX MAGNA V2 WHITE · pasada única de la estación B.',color:'#ffffff',name:'AQUAFLEX MAGNA V2 WHITE',note:'Estación B · base blanca exclusiva para los puntos de Field Silver 07R.',mesh:'198/48',station:'B',pass:1,total:1,recipe:'Tinta blanca; sin mezcla adicional indicada en la secuencia.'},
-    {title:'Positive 1 · Field Silver 07R · Pass 1 of 2',description:'FIELD SILVER 07R · primera pasada del positivo 1.',color:'#b1b9bd',name:'FIELD SILVER 07R',note:'WITH WHITE BASE · La base blanca aplica únicamente a los puntitos de este positivo.',mesh:'157/48',station:'1',pass:1,total:2,recipe:'3% CL500 + 5% ECOFLIX'},
-    {title:'Positive 1 · Field Silver 07R · Pass 2 of 2',description:'FIELD SILVER 07R · segunda pasada del positivo 1.',color:'#b1b9bd',name:'FIELD SILVER 07R',note:'WITH WHITE BASE · La base blanca aplica únicamente a los puntitos de este positivo.',mesh:'122/48',station:'1',pass:2,total:2,recipe:'3% CL500 + 5% ECOFLIX'},
-    {title:'Positive 2 · PMS 877 C · Pass 1 of 2',description:'PMS 877 C · primera pasada del positivo 2.',color:'#8d9090',name:'PMS 877 C',note:'NO WHITE BASE · PMS 877 C se imprime directamente.',mesh:'198/48',station:'2',pass:1,total:2,recipe:'Sin mezcla adicional indicada en la secuencia.'},
-    {title:'Positive 2 · PMS 877 C · Pass 2 of 2',description:'PMS 877 C · segunda pasada del positivo 2.',color:'#8d9090',name:'PMS 877 C',note:'NO WHITE BASE · PMS 877 C se imprime directamente.',mesh:'157/48',station:'2',pass:2,total:2,recipe:'Sin mezcla adicional indicada en la secuencia.'},
-    {title:'Positive 3 · College Navy 41S · Pass 1 of 2',description:'COLLEGE NAVY 41S · primera pasada del positivo 3.',color:'#2e3443',name:'COLLEGE NAVY 41S',note:'NO WHITE BASE · College Navy completa la separación.',mesh:'198/48',station:'3',pass:1,total:2,recipe:'10% MAT TOP COAT + 1.5% ANTITAC'},
-    {title:'Positive 3 · College Navy 41S · Pass 2 of 2',description:'COLLEGE NAVY 41S · segunda pasada del positivo 3.',color:'#2e3443',name:'COLLEGE NAVY 41S',note:'NO WHITE BASE · ALL SCREENS / FINISHED ARTWORK.',mesh:'157/48',station:'3',pass:2,total:2,recipe:'10% MAT TOP COAT + 1.5% ANTITAC'}
+    {title:'Blocker A · Pass 1 of 3',description:'BLOCKER CHT · primera pasada de la estación A.',color:'#b1b9bd',name:'BLOCKER CHT',note:'Estación A · pasada 1 de 3.',mesh:'110/64',station:'A',pass:1,total:3,layerIndex:0,recipe:'Sin mezcla adicional indicada en la secuencia.'},
+    {title:'Blocker A · Pass 2 of 3',description:'BLOCKER CHT · segunda pasada de la estación A.',color:'#b1b9bd',name:'BLOCKER CHT',note:'Estación A · pasada 2 de 3.',mesh:'122/48',station:'A',pass:2,total:3,layerIndex:0,recipe:'Sin mezcla adicional indicada en la secuencia.'},
+    {title:'Blocker A · Pass 3 of 3',description:'BLOCKER CHT · tercera pasada de la estación A.',color:'#b1b9bd',name:'BLOCKER CHT',note:'Estación A · pasada 3 de 3.',mesh:'157/48',station:'A',pass:3,total:3,layerIndex:0,recipe:'Sin mezcla adicional indicada en la secuencia.'},
+    {title:'White Base B · Pass 1 of 1',description:'AQUAFLEX MAGNA V2 WHITE · pasada única de la estación B.',color:'#ffffff',name:'AQUAFLEX MAGNA V2 WHITE',note:'Estación B · base blanca exclusiva para los puntos de Field Silver 07R.',mesh:'198/48',station:'B',pass:1,total:1,layerIndex:1,recipe:'Tinta blanca; sin mezcla adicional indicada en la secuencia.'},
+    {title:'Positive 1 · Field Silver 07R · Pass 1 of 2',description:'FIELD SILVER 07R · primera pasada del positivo 1.',color:'#b1b9bd',name:'FIELD SILVER 07R',note:'WITH WHITE BASE · La base blanca aplica únicamente a los puntitos de este positivo.',mesh:'157/48',station:'1',pass:1,total:2,layerIndex:2,recipe:'3% CL500 + 5% ECOFLIX'},
+    {title:'Positive 1 · Field Silver 07R · Pass 2 of 2',description:'FIELD SILVER 07R · segunda pasada del positivo 1.',color:'#b1b9bd',name:'FIELD SILVER 07R',note:'WITH WHITE BASE · La base blanca aplica únicamente a los puntitos de este positivo.',mesh:'122/48',station:'1',pass:2,total:2,layerIndex:2,recipe:'3% CL500 + 5% ECOFLIX'},
+    {title:'Positive 2 · PMS 877 C · Pass 1 of 2',description:'PMS 877 C · primera pasada del positivo 2.',color:'#8d9090',name:'PMS 877 C',note:'NO WHITE BASE · PMS 877 C se imprime directamente.',mesh:'198/48',station:'2',pass:1,total:2,layerIndex:3,recipe:'Sin mezcla adicional indicada en la secuencia.'},
+    {title:'Positive 2 · PMS 877 C · Pass 2 of 2',description:'PMS 877 C · segunda pasada del positivo 2.',color:'#8d9090',name:'PMS 877 C',note:'NO WHITE BASE · PMS 877 C se imprime directamente.',mesh:'157/48',station:'2',pass:2,total:2,layerIndex:3,recipe:'Sin mezcla adicional indicada en la secuencia.'},
+    {title:'Positive 3 · College Navy 41S · Pass 1 of 2',description:'COLLEGE NAVY 41S · primera pasada del positivo 3.',color:'#2e3443',name:'COLLEGE NAVY 41S',note:'NO WHITE BASE · College Navy completa la separación.',mesh:'198/48',station:'3',pass:1,total:2,layerIndex:4,recipe:'10% MAT TOP COAT + 1.5% ANTITAC'},
+    {title:'Positive 3 · College Navy 41S · Pass 2 of 2',description:'COLLEGE NAVY 41S · segunda pasada del positivo 3.',color:'#2e3443',name:'COLLEGE NAVY 41S',note:'NO WHITE BASE · ALL SCREENS / FINISHED ARTWORK.',mesh:'157/48',station:'3',pass:2,total:2,layerIndex:4,recipe:'10% MAT TOP COAT + 1.5% ANTITAC'}
   ];
   let current=0;
+  let playTimer=null;
+  const stopPlayback=()=>{
+    if(playTimer!==null){window.clearInterval(playTimer);playTimer=null;}
+    play.textContent='▶ PLAY';
+    play.setAttribute('aria-pressed','false');
+  };
   const render=()=>{
+    const activeLayer=steps[current].layerIndex;
     layers.forEach((layer,index)=>{
-      const visible=index<=current;
+      const visible=index<=activeLayer;
       layer.hidden=!visible;
       layer.classList.toggle('is-final',current===steps.length-1&&visible);
     });
@@ -172,8 +180,20 @@
     layer.addEventListener('load',resolve,{once:true});
     layer.addEventListener('error',resolve,{once:true});
   }))).then(()=>{if(loading)loading.remove();});
-  previous.addEventListener('click',()=>{if(current>0){current--;render();}});
-  next.addEventListener('click',()=>{if(current<steps.length-1){current++;render();}});
-  reset.addEventListener('click',()=>{current=0;render();});
+  const advance=()=>{
+    if(current<steps.length-1){current++;render();}
+    if(current===steps.length-1)stopPlayback();
+  };
+  const startPlayback=()=>{
+    if(playTimer!==null)return;
+    if(current===steps.length-1){current=0;render();}
+    play.textContent='Ⅱ PAUSE';
+    play.setAttribute('aria-pressed','true');
+    playTimer=window.setInterval(advance,1800);
+  };
+  play.addEventListener('click',()=>playTimer===null?startPlayback():stopPlayback());
+  previous.addEventListener('click',()=>{stopPlayback();if(current>0){current--;render();}});
+  next.addEventListener('click',()=>{stopPlayback();advance();});
+  reset.addEventListener('click',()=>{stopPlayback();current=0;render();});
   render();
 })();
