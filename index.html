@@ -184,7 +184,7 @@ th{font-size:10px;color:#ff936f;text-transform:uppercase;letter-spacing:.15em}td
 #seqBlock{filter:grayscale(1) brightness(.12)}
 #seqWhite{filter:brightness(0) invert(1) drop-shadow(0 0 1px rgba(0,0,0,.65))}
 #seqOrange{filter:none}
-.sequence-stage{background:#d5dce4;min-height:470px}.simplified-sequence{grid-template-columns:minmax(0,1.55fr) minmax(250px,.55fr)}.sequence-stage .stage-layer{inset:2%;width:96%;height:96%;object-fit:contain}.sequence-stage #seqBlock{z-index:1;filter:grayscale(1) brightness(.58)}.sequence-stage #seqWhite{z-index:2;filter:brightness(0) invert(1) drop-shadow(0 0 1px rgba(0,0,0,.65))}.sequence-stage #seqOrange{z-index:3;filter:brightness(0) saturate(100%) invert(43%) sepia(96%) saturate(2500%) hue-rotate(354deg) brightness(101%) contrast(105%)}#seqBlock.show{transform:scale(.9983)}#seqWhite.show{transform:scale(.995)}#seqOrange.show{transform:scale(1)}
+.sequence-table-wrap{margin-top:16px;max-height:270px;overflow:auto;border:1px solid var(--line);border-radius:12px}.sequence-table{width:100%;border-collapse:collapse;font-size:12px}.sequence-table th,.sequence-table td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--line)}.sequence-table th{position:sticky;top:0;background:var(--panel);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.sequence-table td:first-child{font-weight:800;color:var(--orange);width:48px}.sequence-table tr:last-child td{border-bottom:0}.sequence-table tr.is-active{background:rgba(255,115,55,.12)}.sequence-count{display:flex;align-items:center;gap:12px;margin-top:14px;padding:10px 12px;background:var(--panel);border-radius:10px}.sequence-count strong{font-size:27px;color:var(--orange)}.sequence-count span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}.sequence-stage{background:#d5dce4;min-height:470px}.simplified-sequence{grid-template-columns:minmax(0,1.55fr) minmax(250px,.55fr)}.sequence-stage .stage-layer{inset:2%;width:96%;height:96%;object-fit:contain}.sequence-stage #seqBlock{z-index:1;filter:grayscale(1) brightness(.58)}.sequence-stage #seqWhite{z-index:2;filter:brightness(0) invert(1) drop-shadow(0 0 1px rgba(0,0,0,.65))}.sequence-stage #seqOrange{z-index:3;filter:brightness(0) saturate(100%) invert(43%) sepia(96%) saturate(2500%) hue-rotate(354deg) brightness(101%) contrast(105%)}#seqBlock.show{transform:scale(.9983)}#seqWhite.show{transform:scale(.995)}#seqOrange.show{transform:scale(1)}
 .diagnostic-zoom{margin-top:26px;border:1px solid rgba(251,79,20,.45);background:#0b2037;padding:16px;border-radius:5px;transition:all .3s}
 .diagnostic-zoom:hover{box-shadow:0 0 30px rgba(251,79,20,.2)}
 .zoom-window{height:clamp(300px,48vw,560px);overflow:hidden;position:relative;background:#d8dee6;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;cursor:zoom-in}
@@ -375,8 +375,7 @@ th{font-size:10px;color:#ff936f;text-transform:uppercase;letter-spacing:.15em}td
 <div class="fade-up">
 <div class="kicker">03 · Secuencia de impresión</div>
 <h2>Montaje por etapas</h2>
-<p class="lead">La montaña se construye en tres pasadas: bloqueador (positivo C), base blanca (positivo B) Naranja: BRILLIANT ORANGE
-89N (Postivo 1).</p>
+<p class="lead">La secuencia real comprende ocho impresiones, organizadas en tres grupos de tinta: bloqueador CHT, base blanca Aqueflex Magna y BRILLIANT ORANGE 89N.</p>
 </div>
 <div class="sequence simplified-sequence">
 <div class="sequence-stage" id="sequenceStage">
@@ -385,15 +384,30 @@ th{font-size:10px;color:#ff936f;text-transform:uppercase;letter-spacing:.15em}td
 <img class="stage-layer" id="seqOrange" src="archivos/svg/screen%20printng.svg" alt="Montaña con tinta naranja de cobertura">
 </div>
 <div class="sequence-info">
-<div class="phase" id="phaseNumber">01 / 03</div>
-<h3 id="phaseTitle">Bloqueador C · gris</h3>
-<p class="muted" id="phaseText">Primera pasada: bloqueador C con reducción de −0.17.</p>
+<div class="phase" id="phaseNumber">01 / 03 · SCREEN C</div>
+<h3 id="phaseTitle">Bloqueador CHT</h3>
+<p class="muted" id="phaseText">Tres impresiones · mallas 110, 157 y 122.</p>
 <div class="sequence-controls" id="sequenceControls">
-<button class="active" data-step="0">01 · Bloqueador C</button>
-<button data-step="1">02 · Base blanca</button>
-<button data-step="2">03 · BRILLIANT ORANGE
-89N</button>
+<button class="active" data-step="0">01 · Screen C</button>
+<button data-step="1">02 · Screen B</button>
+<button data-step="2">03 · Screen 1</button>
 </div>
+<div class="sequence-table-wrap">
+<table class="sequence-table">
+<thead><tr><th>Screen</th><th>Nombre de la tinta</th><th>Malla</th></tr></thead>
+<tbody>
+<tr data-ink="0"><td>C</td><td>Bloquer CHT</td><td>110</td></tr>
+<tr data-ink="0"><td>C</td><td>Bloquer CHT</td><td>157</td></tr>
+<tr data-ink="0"><td>C</td><td>Bloquer CHT</td><td>122</td></tr>
+<tr data-ink="1"><td>B</td><td>Aqueflex Magna</td><td>157</td></tr>
+<tr data-ink="1"><td>B</td><td>Aqueflex Magna</td><td>122</td></tr>
+<tr data-ink="2"><td>1</td><td>BRILLIANT ORANGE 89N</td><td>157</td></tr>
+<tr data-ink="2"><td>1</td><td>BRILLIANT ORANGE 89N</td><td>122</td></tr>
+<tr data-ink="2"><td>1</td><td>BRILLIANT ORANGE 89N</td><td>198</td></tr>
+</tbody>
+</table>
+</div>
+<div class="sequence-count"><strong>8</strong><span>impresiones · 3 grupos de tinta</span></div>
 </div>
 </div>
 <div class="footer"><span>Layer-by-layer assembly simulation</span><span>05 / 06</span></div>
@@ -552,24 +566,26 @@ if (window.soundEnabled) playSound('click');
 });
 });
 
-// SECUENCIA DE MONTAÑA: BLOQUEADOR C GRIS, BASE BLANCA Y NARANJA
+// SECUENCIA REAL: TRES GRUPOS DE TINTA, OCHO IMPRESIONES
 let sequenceIndex = 0;
 function showSequenceStep(index) {
  sequenceIndex = Math.max(0, Math.min(2, index));
- document.getElementById('seqBlock').classList.toggle('show', sequenceIndex >= 0);
- document.getElementById('seqWhite').classList.toggle('show', sequenceIndex >= 1);
- document.getElementById('seqOrange').classList.toggle('show', sequenceIndex >= 2);
+ document.getElementById('seqBlock').classList.toggle('show', sequenceIndex === 0);
+ document.getElementById('seqWhite').classList.toggle('show', sequenceIndex === 1);
+ document.getElementById('seqOrange').classList.toggle('show', sequenceIndex === 2);
  document.querySelectorAll('#sequenceControls [data-step]').forEach(b => b.classList.toggle('active', Number(b.dataset.step) === sequenceIndex));
+ document.querySelectorAll('.sequence-table tr[data-ink]').forEach(row => row.classList.toggle('is-active', Number(row.dataset.ink) === sequenceIndex));
  const labels = [
-  ['01 / 03','Bloqueador C · gris','Primera pasada: bloqueador C con reducción de −0.17.'],
-  ['02 / 03','Base blanca','Segunda pasada: base blanca con reducción de −0.5.'],
-  ['03 / 03','Naranja','Tercera pasada: tinta naranja que cubre la base y completa la montaña.']
+  ['01 / 03 · SCREEN C','Bloquer CHT','Tres impresiones · mallas 110, 157 y 122.'],
+  ['02 / 03 · SCREEN B','Aqueflex Magna','Dos impresiones · mallas 157 y 122.'],
+  ['03 / 03 · SCREEN 1','BRILLIANT ORANGE 89N','Tres impresiones · mallas 157, 122 y 198.']
  ];
  document.getElementById('phaseNumber').textContent = labels[sequenceIndex][0];
  document.getElementById('phaseTitle').textContent = labels[sequenceIndex][1];
  document.getElementById('phaseText').textContent = labels[sequenceIndex][2];
 }
 document.querySelectorAll('#sequenceControls [data-step]').forEach(b => b.addEventListener('click', () => showSequenceStep(Number(b.dataset.step))));
+showSequenceStep(0);
 
 // LUPA DE PRECISIÓN: AMPLIACIÓN ADICIONAL SOBRE LA IMAGEN
 let manualZoom = false;
