@@ -16,3 +16,30 @@
 .art-controls button.reset-art{min-width:auto;justify-content:center;font-size:9px;letter-spacing:.13em;color:var(--muted);border-color:var(--line)}
 .art-state{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .art-state span{font-size:8px;letter-spacing:.12em;color:#d4deea;border:1px solid var(--line);padding:6px 8px}
+
+/* Interactive screen-print sequence */
+.print-player{margin-bottom:16px}
+.print-player-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(230px,.75fr);gap:22px;align-items:center}
+.print-art-stage{position:relative;width:100%;aspect-ratio:1152/1801;max-height:720px;min-height:380px;overflow:hidden;background:#e9ecef;border-radius:3px;display:flex;align-items:center;justify-content:center}
+.print-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.72;transition:opacity .25s ease}
+.print-layer[hidden]{display:none}
+.print-layer.is-final{opacity:1}
+.print-art-loading{position:absolute;color:#526170;font-size:10px;font-weight:800;letter-spacing:.14em}
+.print-step-info{padding:10px 4px}
+.print-step-count{font-size:9px;letter-spacing:.18em;color:var(--accent);font-weight:800}
+.print-step-info h3{font-size:clamp(24px,3vw,38px);letter-spacing:-.04em;margin:12px 0}
+.print-step-info>p:not(.print-step-count):not(.print-finish-label){font-size:12px;line-height:1.7;color:var(--muted)}
+.print-step-color{display:flex;align-items:center;gap:10px;margin:22px 0}
+.print-step-color span{width:17px;height:17px;border-radius:50%;background:#b1b9bd;border:1px solid rgba(0,0,0,.18)}
+.print-step-color strong{font-size:10px;letter-spacing:.14em}
+.print-whitebase-note{padding:12px;border-left:2px solid var(--gold);background:rgba(213,179,106,.07)}
+.print-controls{display:flex;gap:7px;flex-wrap:wrap;margin-top:24px}
+.print-controls button{appearance:none;border:1px solid rgba(213,179,106,.42);background:#0a1b2b;color:var(--text);padding:11px 12px;font-size:9px;font-weight:800;letter-spacing:.1em;cursor:pointer}
+.print-controls button:hover:not(:disabled){background:#24364a;border-color:var(--gold)}
+.print-controls button:disabled{opacity:.35;cursor:not-allowed}
+.print-controls .print-reset{border-color:var(--line);color:var(--muted)}
+.print-progress{display:flex;gap:6px;margin-top:18px}
+.print-progress span{height:3px;flex:1;background:rgba(220,235,248,.16)}
+.print-progress span.active{background:var(--gold)}
+.print-finish-label{font-size:9px!important;letter-spacing:.14em;color:var(--gold)!important;font-weight:800;margin-top:18px}
+@media(max-width:760px){.print-player-grid{grid-template-columns:1fr}.print-art-stage{min-height:320px;max-height:560px}.print-step-info{padding:8px 0}}
