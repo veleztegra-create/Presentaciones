@@ -142,23 +142,73 @@
   ];
   let current=0;
   let playTimer=null;
-  const stopPlayback=()=>{
-    if(playTimer!==null){window.clearInterval(playTimer);playTimer=null;}
-    play.textContent='▶ PLAY';
-    play.setAttribute('aria-pressed','false');
+  let wipeAnimation=null;
+  let wipeOverlay=null;
+  let lastRenderedIndex=-1;
+  const opacityForPass=pass=>[0,.42,.56,.68][Math.min(pass,3)]||.42;
+  const stopWipe=()=>{
+    if(wipeAnimation){wipeAnimation.cancel();wipeAnimation=null;}
+    if(wipeOverlay){wipeOverlay.remove();wipeOverlay=null;}
+  };
+  const playWipe=(layer,step,fromOpacity,toOpacity)=>{
+    stopWipe();
+    const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduced||toOpacity<=fromOpacity){
+      layer.style.opacity=String(toOpacity);
+      return;
+    }
+    layer.style.opacity=String(fromOpacity);
+    const overlay=document.createElement('img');
+    overlay.className='print-wipe-layer';
+    overlay.src=layer.currentSrc||layer.src;
+    overlay.alt='';
+    overlay.setAttribute('aria-hidden','true');
+    overlay.style.mixBlendMode=step.layerIndex===1?'normal':'multiply';
+    overlay.style.opacity=String((toOpacity-fromOpacity)/(1-fromOpacity));
+    stage.append(overlay);
+    wipeOverlay=overlay;
+    const finish=()=>{
+      if(wipeOverlay!==overlay)return;
+      layer.style.opacity=String(toOpacity);
+      overlay.remove();
+      wipeOverlay=null;
+      wipeAnimation=null;
+    };
+    if(typeof overlay.animate!=='function'){
+      finish();
+      return;
+    }
+    wipeAnimation=overlay.animate(
+      [{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)'}],
+      {duration:1250,easing:'cubic-bezier(.2,.65,.25,1)',fill:'both'}
+    );
+    wipeAnimation.onfinish=finish;
+    wipeAnimation.oncancel=()=>{};
   };
   const render=()=>{
-    const activeLayer=steps[current].layerIndex;
+    const step=steps[current];
+    const activeLayer=step.layerIndex;
+    const shouldWipe=current>lastRenderedIndex;
+    const completedPasses=steps.slice(0,current+1).filter(item=>item.layerIndex===activeLayer).length;
+    const final=current===steps.length-1;
     layers.forEach((layer,index)=>{
       const visible=index<=activeLayer;
-      const completedPasses=steps.slice(0,current+1).filter(step=>step.layerIndex===index).length;
-      const passOpacity=[0,.42,.56,.68][Math.min(completedPasses,3)]||.42;
       layer.hidden=!visible;
-      layer.style.opacity=visible?(current===steps.length-1?'1':index===1?'.72':String(passOpacity)):'';
-      layer.classList.toggle('is-final',current===steps.length-1&&visible);
+      layer.classList.toggle('is-final',final&&visible);
+      if(!visible){layer.style.opacity='';return;}
+      if(final){layer.style.opacity='1';return;}
+      if(index<activeLayer){
+        const passes=steps.slice(0,current+1).filter(item=>item.layerIndex===index).length;
+        layer.style.opacity=index===1?'.72':String(opacityForPass(passes));
+      }else{
+        const fromOpacity=activeLayer===1?0:opacityForPass(Math.max(0,completedPasses-1));
+        const toOpacity=activeLayer===1?.72:opacityForPass(completedPasses);
+        if(shouldWipe)playWipe(layer,step,fromOpacity,toOpacity);
+        else layer.style.opacity=String(toOpacity);
+      }
     });
-    const step=steps[current];
-    count.textContent=current===steps.length-1?'ALL SCREENS / FINISHED':'PRINT PASS '+String(current+1).padStart(2,'0')+' / '+String(steps.length).padStart(2,'0');
+    lastRenderedIndex=current;
+    count.textContent=final?'ALL SCREENS / FINISHED':'PRINT PASS '+String(current+1).padStart(2,'0')+' / '+String(steps.length).padStart(2,'0');
     title.textContent=step.title;
     description.textContent=step.description;
     chip.style.background=step.color;
@@ -173,10 +223,10 @@
       meshDetails.append(heading,list,recipe);
     }
     previous.disabled=current===0;
-    next.disabled=current===steps.length-1;
+    next.disabled=final;
     next.textContent=current===steps.length-2?'SHOW FINISHED ARTWORK →':'NEXT PRINT PASS →';
     progress.forEach((item,index)=>item.classList.toggle('active',index<=current));
-    finish.hidden=current!==steps.length-1;
+    finish.hidden=!final;
   };
   Promise.all(layers.map(layer=>new Promise(resolve=>{
     if(layer.complete&&layer.naturalWidth){resolve();return;}
