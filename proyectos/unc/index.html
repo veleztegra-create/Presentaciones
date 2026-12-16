@@ -11,7 +11,7 @@
 <header class="topbar">
   <a class="brand" href="../../index.html"><span>TEGRA</span><i>TECHNICAL PRESENTATIONS</i></a>
   <nav aria-label="Secciones">
-    <a href="#overview">Overview</a><a href="#twill">Twill</a><a href="#screenprint">Screen print</a><a href="#sleeves">Sleeves</a>
+    <a href="#overview">Overview</a><a href="#twill">Twill</a><a href="#screenprint">Screen print</a><a href="#sleeves">Sleeves</a><a href="#nameplates">Nameplates</a>
   </nav>
 </header>
 <main>
@@ -21,7 +21,7 @@
       <p class="code">JLCF-0MUM-CPU-XXX</p>
       <h1>Sacred<br><em>Saturdays</em></h1>
       <div class="meta"><span>UNC</span><span>MEN’S</span><span>LIMITED</span></div>
-      <p class="intro">Technical production review · Front, back twill, sleeves and screen-print sequence.</p>
+      <p class="intro">Technical production review · Twill, screen print, sleeves and laser-cut nameplates.</p>
     </div>
     <div class="hero-mark">
       <img src="https://raw.githubusercontent.com/veleztegra-create/Presentaciones/refs/heads/feature/portal-presentaciones/proyectos/unc/archivos/referencias/Interlocking_NC_1-300x235.avif" alt="UNC interlocking logo">
@@ -160,6 +160,29 @@
     </article>
   </section>
 
+  <section class="section" id="nameplates">
+    <div class="section-head"><p class="eyebrow">05 / NAMEPLATE PRODUCTION</p><h2>Nameplate · Print + laser cut</h2><p class="section-intro">El montaje utiliza un campo de impresión de 15 × 15 pulgadas. Primero se imprime la plasta completa y después el láser corta el contorno delineado de cada nameplate.</p></div>
+    <article class="panel nameplate-panel">
+      <div class="panel-top"><span>NAMEPLATE PRODUCTION LAYOUT</span><span class="tag">15 × 15″ PRINT FIELD</span></div>
+      <div class="nameplate-art-stage" id="nameplateArtStage" aria-label="Montaje de nameplates con trayectorias de corte láser">
+        <img src="archivos/referencias/NAMEPLATE.svg" alt="Referencia de impresión de nameplates: campos Bloquer y Metallic 877 C">
+        <svg class="nameplate-cut-overlay" id="nameplateCutOverlay" viewBox="0 0 2850.79 1520.99" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+        <span class="nameplate-art-loading" id="nameplateArtLoading">LOADING NAMEPLATE ARTWORK…</span>
+      </div>
+      <div class="nameplate-controls">
+        <button type="button" id="nameplateCutPlay" aria-pressed="false">▶ RUN LASER CUT</button>
+        <button type="button" id="nameplateCutReset" class="print-reset">RESET CUT</button>
+        <span id="nameplateCutStatus" aria-live="polite">CUT PATH · READY</span>
+      </div>
+      <div class="nameplate-process-grid">
+        <div><span class="seq-no">01</span><strong>BLOCKER</strong><p>Plasta completa sobre el campo de 15 × 15″.</p></div>
+        <div><span class="seq-no">02</span><strong>METALLIC 877 C</strong><p>Segunda tinta indicada en la referencia, también como plasta completa.</p></div>
+        <div><span class="seq-no">03</span><strong>LASER CUT</strong><p>El láser sigue los delineados del nameplate para separar cada pieza después de imprimir.</p></div>
+      </div>
+      <p class="caption">La animación resalta los trazos delineados como recorrido de corte. No representa velocidad, potencia, kerf ni parámetros reales de la máquina láser.</p>
+    </article>
+  </section>
+
   <dialog class="sleeve-modal" id="sleeveModal" aria-label="Inspección ampliada de manga">
     <div class="sleeve-modal-head"><div><span>ARTWORK INSPECTION</span><h3 id="sleeveModalTitle">LEFT SLEEVE</h3></div><button type="button" class="sleeve-modal-close" id="sleeveModalClose" aria-label="Cerrar vista ampliada">×</button></div>
     <div class="sleeve-modal-stage"><img id="sleeveModalImage" src="" alt=""></div>
@@ -167,7 +190,7 @@
   </dialog>
 
   <section class="section pending">
-    <div class="section-head"><p class="eyebrow">05 / PRODUCTION REVIEW</p><h2>Open technical checks</h2></div>
+    <div class="section-head"><p class="eyebrow">06 / PRODUCTION REVIEW</p><h2>Open technical checks</h2></div>
     <div class="check-grid">
       <div><span>01</span><strong>Validar offset real de twill</strong><p>Comprobar el contorno expandido sobre la escala física final antes de liberar.</p></div>
       <div><span>02</span><strong>Validar dimensiones del montaje</strong><p>Confirmar que el arte transformado corresponde al montaje de producción de 16 × 25″.</p></div>
