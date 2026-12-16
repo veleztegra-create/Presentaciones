@@ -312,3 +312,29 @@
   reset.addEventListener('click',()=>{stopPlayback();stopWipe(false);current=0;lastRenderedIndex=-1;render();});
   render();
 })();
+
+
+// Click-to-inspect sleeve artwork in a focused modal.
+(()=>{
+  const modal=document.getElementById('sleeveModal');
+  const modalImage=document.getElementById('sleeveModalImage');
+  const modalTitle=document.getElementById('sleeveModalTitle');
+  const closeButton=document.getElementById('sleeveModalClose');
+  const selectButtons=[...document.querySelectorAll('.sleeve-select')];
+  if(!modal||!modalImage||!modalTitle||!closeButton||!selectButtons.length)return;
+  const close=()=>{if(modal.open)modal.close();};
+  selectButtons.forEach(button=>{
+    button.addEventListener('click',()=>{
+      const source=button.dataset.sleeveSrc;
+      const title=button.dataset.sleeveTitle||'SLEEVE ARTWORK';
+      if(!source)return;
+      modalTitle.textContent=title;
+      modalImage.src=source;
+      modalImage.alt=title+' · enlarged artwork';
+      if(typeof modal.showModal==='function')modal.showModal();
+      else modal.setAttribute('open','');
+    });
+  });
+  closeButton.addEventListener('click',close);
+  modal.addEventListener('click',event=>{if(event.target===modal)close();});
+})();
