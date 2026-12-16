@@ -149,7 +149,10 @@
   let wipeTargetLayer=null;
   let wipeTargetOpacity=null;
   let lastRenderedIndex=-1;
-  const opacityForPass=pass=>[0,.42,.56,.68][Math.min(pass,3)]||.42;
+  // Pass 0 means no ink has been laid down yet; keep it at true zero.
+  // Avoid `|| .42` here because it turns the zero baseline into 42%,
+  // preventing the first Field Silver / Metallic / College Navy wipe.
+  const opacityForPass=pass=>pass<=0?0:[0,.42,.56,.68][Math.min(pass,3)];
   const stopWipe=(complete=true)=>{
     if(complete&&wipeTargetLayer&&wipeTargetOpacity!==null){
       wipeTargetLayer.style.opacity=String(wipeTargetOpacity);
