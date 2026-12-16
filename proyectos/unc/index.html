@@ -108,16 +108,32 @@
   </section>
 
   <section class="section" id="sleeves">
-    <div class="section-head"><p class="eyebrow">04 / SLEEVE ARTWORK</p><h2>Mirror placement</h2><p class="section-intro">Duplicar el arte en espejo para formar manga izquierda y derecha, orientadas hacia abajo según el montaje del patrón.</p></div>
+    <div class="section-head"><p class="eyebrow">04 / SLEEVE ARTWORK</p><h2>Sleeve artwork</h2><p class="section-intro">Inspección individual de cada manga. Selecciona una pieza para verla ampliada y revisar su geometría y anotaciones.</p></div>
     <div class="two-col sleeve-grid">
-      <article class="panel sleeve-original"><div class="panel-top"><span>ORIGINAL ART</span><span class="tag">SOURCE SVG</span></div><img src="archivos/mangas/mangas.svg" alt="Arte original de mangas"><p class="caption">Archivo vectorial de mangas suministrado.</p></article>
-      <article class="panel mirror-panel"><div class="panel-top"><span>MIRROR PAIR · CONCEPT</span><span class="tag">L / R</span></div>
-        <div class="mirror-stage"><div class="mirror-item"><span>LEFT</span><img src="archivos/mangas/mangas.svg" alt="Vista conceptual manga izquierda"></div><div class="mirror-item"><span>RIGHT · MIRRORED</span><img src="archivos/mangas/mangas-right.svg" alt="Vista conceptual manga derecha con geometría reflejada y texto legible"></div></div>
-        <p class="warning">Vista conceptual de duplicación espejo. La orientación y posición finales se ajustan al patrón aprobado.</p>
+      <article class="panel sleeve-original">
+        <div class="panel-top"><span>LEFT SLEEVE</span><span class="tag">SELECT TO INSPECT</span></div>
+        <button class="sleeve-select" type="button" data-sleeve-src="archivos/mangas/mangas.svg" data-sleeve-title="LEFT SLEEVE" aria-label="Ampliar manga izquierda">
+          <img src="archivos/mangas/mangas.svg" alt="Arte de manga izquierda">
+          <span class="sleeve-select-hint">CLICK TO ENLARGE ↗</span>
+        </button>
+      </article>
+      <article class="panel mirror-panel">
+        <div class="panel-top"><span>RIGHT SLEEVE</span><span class="tag">SELECT TO INSPECT</span></div>
+        <button class="sleeve-select" type="button" data-sleeve-src="archivos/mangas/mangas-right.svg" data-sleeve-title="RIGHT SLEEVE" aria-label="Ampliar manga derecha">
+          <img src="archivos/mangas/mangas-right.svg" alt="Vista actual de manga derecha">
+          <span class="sleeve-select-hint">CLICK TO ENLARGE ↗</span>
+        </button>
       </article>
     </div>
-    <div class="rule-banner"><span class="rule-icon">!</span><div><strong>SIMETRÍA OBLIGATORIA</strong><p>Las mangas no deben prepararse como piezas asimétricas: ambos lados del patrón no son exactamente iguales. Utilizar la misma geometría reflejada para mantener correspondencia.</p></div></div>
+    <div class="rule-banner sleeve-symmetry-note"><span class="rule-icon">!</span><div><strong>SIMETRÍA</strong><p>Las mangas no pueden prepararse como piezas asimétricas: ambos lados del patrón no son iguales, por ende no pueden utilizar la misma geometría en los lados izquierdo y derecho.</p></div></div>
+    <p class="warning sleeve-art-warning">Nota de arte: la vista actual de la manga derecha sigue siendo un reflejo del SVG izquierdo. Se necesita el vector específico del lado derecho para representar correctamente ambas geometrías; no debe liberarse como arte final.</p>
   </section>
+
+  <dialog class="sleeve-modal" id="sleeveModal" aria-label="Inspección ampliada de manga">
+    <div class="sleeve-modal-head"><div><span>ARTWORK INSPECTION</span><h3 id="sleeveModalTitle">LEFT SLEEVE</h3></div><button type="button" class="sleeve-modal-close" id="sleeveModalClose" aria-label="Cerrar vista ampliada">×</button></div>
+    <div class="sleeve-modal-stage"><img id="sleeveModalImage" src="" alt=""></div>
+    <p class="sleeve-modal-foot">Vista ampliada · proporciones originales conservadas</p>
+  </dialog>
 
   <section class="section pending">
     <div class="section-head"><p class="eyebrow">05 / PRODUCTION REVIEW</p><h2>Open technical checks</h2></div>
