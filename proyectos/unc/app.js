@@ -504,12 +504,16 @@
       sourceSvg.setAttribute('preserveAspectRatio','xMidYMid meet');
       sourceSvg.classList.add('nameplate-source-svg');
       sourceSvg.setAttribute('aria-label','Plasta impresa de nameplate sin delineados de corte');
-      stage.insertBefore(document.importNode(sourceSvg,true),overlay);
+      stage.querySelector('img')?.remove();
+      const visibleSvg=document.importNode(sourceSvg,true);
+      stage.insertBefore(visibleSvg,overlay);
       if(loading)loading.remove();
 
       // The source SVG's contour paths stay hidden in the print view.
       // Separate copies are used only for the subsequent laser animation.
-      const orderedPaths=sourcePaths.map(path=>({path,y:(()=>{try{return path.getBBox().y}catch(_){return 0}})()})).sort((a,b)=>a.y-b.y);
+      const orderedPaths=[...visibleSvg.querySelectorAll('path.st2')]
+        .map(path=>({path,y:(()=>{try{return path.getBBox().y}catch(_){return 0}})()}))
+        .sort((a,b)=>a.y-b.y);
       overlay.setAttribute('viewBox',sourceSvg.getAttribute('viewBox')||'0 0 2850.79 1520.99');
       orderedPaths.forEach(({path:sourcePath},index)=>{
         const path=sourcePath.cloneNode(true);
