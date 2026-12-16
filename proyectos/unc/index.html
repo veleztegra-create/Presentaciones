@@ -11,7 +11,7 @@
 <header class="topbar">
   <a class="brand" href="../../index.html"><span>TEGRA</span><i>TECHNICAL PRESENTATIONS</i></a>
   <nav aria-label="Secciones">
-    <a href="#overview">Overview</a><a href="#twill">Twill</a><a href="#screenprint">Screen print</a><a href="#sleeves">Sleeves</a><a href="#nameplates">Nameplates</a>
+    <a href="#overview">Overview</a><a href="#twill">Twill</a><a href="#screenprint">Screen print</a><a href="#sleeves">Sleeves</a><a href="#nameplates">Nameplates</a><a href="#nameplates">Nameplates</a>
   </nav>
 </header>
 <main>
@@ -183,7 +183,28 @@
     </article>
   </section>
 
-  <dialog class="sleeve-modal" id="sleeveModal" aria-label="Inspección ampliada de manga">
+    <section class="section" id="nameplates">
+    <div class="section-head"><p class="eyebrow">05 / NAMEPLATE PRODUCTION</p><h2>Nameplate · print + laser cut</h2><p class="section-intro">El nameplate parte de una plasta impresa completa de 15 × 15 pulgadas. Primero se aplican únicamente Blocker y Metallic 877 C; después, el láser recorta el contorno delineado de cada letra.</p></div>
+    <article class="panel nameplate-player">
+      <div class="panel-top"><span>15 × 15″ · FULL-SQUARE PRINT</span><span class="tag">BLOCKER + METALLIC 877 C</span></div>
+      <div class="nameplate-art-stage" id="nameplateArtStage" aria-label="Montaje de nameplate con plasta impresa y contornos de corte láser">
+        <div class="nameplate-art-loading" id="nameplateArtLoading">LOADING NAMEPLATE REFERENCE…</div>
+      </div>
+      <div class="nameplate-controls">
+        <button type="button" id="nameplateLaserPlay">▶ RUN LASER CUT</button>
+        <button type="button" id="nameplateLaserReset" class="nameplate-reset">RESET CUT</button>
+        <span class="nameplate-laser-status" id="nameplateLaserStatus" aria-live="polite">CUT PATH · READY</span>
+      </div>
+      <div class="nameplate-process">
+        <div><span>01</span><strong>BLOCKER</strong><p>Plasta completa sobre el cuadro de 15 × 15″.</p></div>
+        <div><span>02</span><strong>METALLIC 877 C</strong><p>Segunda aplicación sobre el mismo tamaño de plasta.</p></div>
+        <div><span>03</span><strong>LASER CUT</strong><p>El láser sigue el delineado vectorial de cada letra para separar la forma final del nameplate.</p></div>
+      </div>
+      <p class="caption">La línea naranja es una representación visual de la trayectoria de corte. El archivo de referencia conserva los contornos originales; no se modifica la geometría del arte.</p>
+    </article>
+  </section>
+
+<dialog class="sleeve-modal" id="sleeveModal" aria-label="Inspección ampliada de manga">
     <div class="sleeve-modal-head"><div><span>ARTWORK INSPECTION</span><h3 id="sleeveModalTitle">LEFT SLEEVE</h3></div><button type="button" class="sleeve-modal-close" id="sleeveModalClose" aria-label="Cerrar vista ampliada">×</button></div>
     <div class="sleeve-modal-stage"><img id="sleeveModalImage" src="" alt=""></div>
     <p class="sleeve-modal-foot">Vista ampliada · proporciones originales conservadas</p>
