@@ -143,12 +143,16 @@
   let current=0;
   let playTimer=null;
   let wipeAnimation=null;
+  let squeegeeAnimation=null;
   let wipeOverlay=null;
+  let wipeSqueegee=null;
   let lastRenderedIndex=-1;
   const opacityForPass=pass=>[0,.42,.56,.68][Math.min(pass,3)]||.42;
   const stopWipe=()=>{
     if(wipeAnimation){wipeAnimation.cancel();wipeAnimation=null;}
+    if(squeegeeAnimation){squeegeeAnimation.cancel();squeegeeAnimation=null;}
     if(wipeOverlay){wipeOverlay.remove();wipeOverlay=null;}
+    if(wipeSqueegee){wipeSqueegee.remove();wipeSqueegee=null;}
   };
   const playWipe=(layer,step,fromOpacity,toOpacity)=>{
     stopWipe();
@@ -165,22 +169,39 @@
     overlay.setAttribute('aria-hidden','true');
     overlay.style.mixBlendMode=step.layerIndex===1?'normal':'multiply';
     overlay.style.opacity=String((toOpacity-fromOpacity)/(1-fromOpacity));
-    stage.append(overlay);
+    const squeegee=document.createElement('div');
+    squeegee.className='print-squeegee';
+    squeegee.setAttribute('aria-hidden','true');
+    const grip=document.createElement('span');
+    grip.className='print-squeegee-grip';
+    const blade=document.createElement('span');
+    blade.className='print-squeegee-blade';
+    squeegee.append(grip,blade);
+    stage.append(overlay,squeegee);
     wipeOverlay=overlay;
+    wipeSqueegee=squeegee;
     const finish=()=>{
       if(wipeOverlay!==overlay)return;
       layer.style.opacity=String(toOpacity);
       overlay.remove();
+      squeegee.remove();
       wipeOverlay=null;
+      wipeSqueegee=null;
       wipeAnimation=null;
+      squeegeeAnimation=null;
     };
-    if(typeof overlay.animate!=='function'){
+    if(typeof overlay.animate!=='function'||typeof squeegee.animate!=='function'){
       finish();
       return;
     }
+    const timing={duration:1250,easing:'cubic-bezier(.2,.65,.25,1)',fill:'both'};
     wipeAnimation=overlay.animate(
       [{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)'}],
-      {duration:1250,easing:'cubic-bezier(.2,.65,.25,1)',fill:'both'}
+      timing
+    );
+    squeegeeAnimation=squeegee.animate(
+      [{transform:'translateY(-18px)'},{transform:'translateY('+String(stage.clientHeight+18)+'px)'}],
+      timing
     );
     wipeAnimation.onfinish=finish;
     wipeAnimation.oncancel=()=>{};
