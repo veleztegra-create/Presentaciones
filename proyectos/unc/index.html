@@ -127,6 +127,37 @@
     </div>
     <div class="rule-banner sleeve-symmetry-note"><span class="rule-icon">!</span><div><strong>SIMETRÍA</strong><p>Las mangas no pueden prepararse como piezas asimétricas: ambos lados del patrón no son  iguales por ende no pueden utilizar la misma geometría en lados izquierdo y derecho.</p></div></div>
     <p class="warning sleeve-art-warning">Nota de arte: la vista actual de la manga derecha sigue siendo un reflejo del SVG izquierdo. Se necesita el vector específico del lado derecho para representar correctamente ambas geometrías; no debe liberarse como arte final.</p>
+    <article class="panel sleeve-print-player">
+      <div class="panel-top"><span>SLEEVE SCREEN-PRINT BUILD</span><span class="tag">LEFT + RIGHT · SHARED REGISTER</span></div>
+      <div class="print-player-grid">
+        <div class="sleeve-print-stage" id="sleevePrintStage" aria-label="Secuencia acumulativa de impresión sobre el patrón de mangas">
+          <img class="sleeve-print-pattern" src="archivos/mangas/mangas%20sep_mangas.svg" alt="Patrón base de ambas mangas">
+          <div class="sleeve-ink-layer" data-sleeve-ink="0" aria-hidden="true"></div>
+          <div class="sleeve-ink-layer" data-sleeve-ink="1" aria-hidden="true"></div>
+          <div class="sleeve-ink-layer" data-sleeve-ink="2" aria-hidden="true"></div>
+          <div class="sleeve-ink-layer" data-sleeve-ink="3" aria-hidden="true"></div>
+          <div class="sleeve-ink-layer" data-sleeve-ink="4" aria-hidden="true"></div>
+          <div class="print-art-loading" id="sleevePrintLoading">LOADING SLEEVE PATTERN…</div>
+        </div>
+        <div class="print-step-info">
+          <p class="print-step-count" id="sleevePrintCount">PRINT PASS 01 / 09</p>
+          <h3 id="sleevePrintTitle">Barrier Base</h3>
+          <p id="sleevePrintDescription">Primera pasada de la estación A.</p>
+          <div class="print-step-color"><span id="sleevePrintChip"></span><strong id="sleevePrintInk">BARRIER BASE</strong></div>
+          <p class="sleeve-register-note">REGISTRO ÚNICO · Todas las estaciones se superponen exactamente en el mismo centro del patrón. Sin desplazamientos entre tintas.</p>
+          <div class="print-mesh-details" id="sleevePrintMeshDetails" aria-live="polite"></div>
+          <p class="sleeve-visual-note">Simulación visual de acumulación y registro. Los tonos de pantalla son ilustrativos; no representan una formulación ni el color físico exacto de cada tinta.</p>
+          <div class="print-controls">
+            <button type="button" id="sleevePrintPlay" class="print-play" aria-pressed="false">▶ PLAY</button>
+            <button type="button" id="sleevePrintPrev" disabled>← PREVIOUS</button>
+            <button type="button" id="sleevePrintNext">NEXT PRINT PASS →</button>
+            <button type="button" id="sleevePrintReset" class="print-reset">RESET</button>
+          </div>
+          <div class="print-progress sleeve-print-progress" id="sleevePrintProgress" aria-label="Progreso de secuencia de mangas"><span class="active"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <p class="print-finish-label" id="sleevePrintFinish" hidden>ALL 5 STATIONS · FINISHED SLEEVE SEQUENCE</p>
+        </div>
+      </div>
+    </article>
   </section>
 
   <dialog class="sleeve-modal" id="sleeveModal" aria-label="Inspección ampliada de manga">
