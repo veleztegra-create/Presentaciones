@@ -11,7 +11,7 @@
 <header class="topbar">
   <a class="brand" href="../../index.html"><span>TEGRA</span><i>TECHNICAL PRESENTATIONS</i></a>
   <nav aria-label="Secciones">
-    <a href="#overview">Overview</a><a href="#twill">Twill</a><a href="#screenprint">Screen print</a><a href="#sleeves">Sleeves</a><a href="#nameplates">Nameplates</a><a href="#nameplates">Nameplates</a>
+    <a href="#overview">Overview</a><a href="#twill">Twill</a><a href="#screenprint">Screen print</a><a href="#sleeves">Sleeves</a><a href="#nameplates">Nameplates</a>
   </nav>
 </header>
 <main>
@@ -161,33 +161,10 @@
   </section>
 
   <section class="section" id="nameplates">
-    <div class="section-head"><p class="eyebrow">05 / NAMEPLATE PRODUCTION</p><h2>Nameplate · Print + laser cut</h2><p class="section-intro">El montaje utiliza un campo de impresión de 15 × 15 pulgadas. Primero se imprime la plasta completa y después el láser corta el contorno delineado de cada nameplate.</p></div>
-    <article class="panel nameplate-panel">
-      <div class="panel-top"><span>NAMEPLATE PRODUCTION LAYOUT</span><span class="tag">15 × 15″ PRINT FIELD</span></div>
-      <div class="nameplate-art-stage" id="nameplateArtStage" aria-label="Montaje de nameplates con trayectorias de corte láser">
-        <img src="archivos/referencias/NAMEPLATE.svg" alt="Referencia de impresión de nameplates: campos Bloquer y Metallic 877 C">
-        <svg class="nameplate-cut-overlay" id="nameplateCutOverlay" viewBox="0 0 2850.79 1520.99" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
-        <span class="nameplate-art-loading" id="nameplateArtLoading">LOADING NAMEPLATE ARTWORK…</span>
-      </div>
-      <div class="nameplate-controls">
-        <button type="button" id="nameplateCutPlay" aria-pressed="false">▶ RUN LASER CUT</button>
-        <button type="button" id="nameplateCutReset" class="print-reset">RESET CUT</button>
-        <span id="nameplateCutStatus" aria-live="polite">CUT PATH · READY</span>
-      </div>
-      <div class="nameplate-process-grid">
-        <div><span class="seq-no">01</span><strong>BLOCKER</strong><p>Plasta completa sobre el campo de 15 × 15″.</p></div>
-        <div><span class="seq-no">02</span><strong>METALLIC 877 C</strong><p>Segunda tinta indicada en la referencia, también como plasta completa.</p></div>
-        <div><span class="seq-no">03</span><strong>LASER CUT</strong><p>El láser sigue los delineados del nameplate para separar cada pieza después de imprimir.</p></div>
-      </div>
-      <p class="caption">La animación resalta los trazos delineados como recorrido de corte. No representa velocidad, potencia, kerf ni parámetros reales de la máquina láser.</p>
-    </article>
-  </section>
-
-    <section class="section" id="nameplates">
-    <div class="section-head"><p class="eyebrow">05 / NAMEPLATE PRODUCTION</p><h2>Nameplate · print + laser cut</h2><p class="section-intro">El nameplate parte de una plasta impresa completa de 15 × 15 pulgadas. Primero se aplican únicamente Blocker y Metallic 877 C; después, el láser recorta el contorno delineado de cada letra.</p></div>
+    <div class="section-head"><p class="eyebrow">05 / NAMEPLATE PRODUCTION</p><h2>Nameplate · print + laser cut</h2><p class="section-intro">Primero se imprime la plasta completa de 15 × 15 pulgadas, sin delineados visibles. Después, el láser recorre de arriba hacia abajo las trayectorias de corte para separar cada nameplate.</p></div>
     <article class="panel nameplate-player">
       <div class="panel-top"><span>15 × 15″ · FULL-SQUARE PRINT</span><span class="tag">BLOCKER + METALLIC 877 C</span></div>
-      <div class="nameplate-art-stage" id="nameplateArtStage" aria-label="Montaje de nameplate con plasta impresa y contornos de corte láser">
+      <div class="nameplate-art-stage" id="nameplateArtStage" aria-label="Plasta impresa en gris, sin delineados; el corte láser se representa después">
         <div class="nameplate-art-loading" id="nameplateArtLoading">LOADING NAMEPLATE REFERENCE…</div>
       </div>
       <div class="nameplate-controls">
@@ -200,7 +177,7 @@
         <div><span>02</span><strong>METALLIC 877 C</strong><p>Segunda aplicación sobre el mismo tamaño de plasta.</p></div>
         <div><span>03</span><strong>LASER CUT</strong><p>El láser sigue el delineado vectorial de cada letra para separar la forma final del nameplate.</p></div>
       </div>
-      <p class="caption">La línea naranja es una representación visual de la trayectoria de corte. El archivo de referencia conserva los contornos originales; no se modifica la geometría del arte.</p>
+      <p class="caption">La plasta se muestra primero sin líneas de corte. Al activar el láser, los contornos aparecen progresivamente de arriba hacia abajo; no forman parte de la impresión.</p>
     </article>
   </section>
 
