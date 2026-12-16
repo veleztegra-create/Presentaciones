@@ -470,9 +470,9 @@
 (()=>{
   const stage=document.getElementById('nameplateArtStage');
   const overlay=document.getElementById('nameplateCutOverlay');
-  const play=document.getElementById('nameplateCutPlay');
-  const reset=document.getElementById('nameplateCutReset');
-  const status=document.getElementById('nameplateCutStatus');
+  const play=document.getElementById('nameplateLaserPlay');
+  const reset=document.getElementById('nameplateLaserReset');
+  const status=document.getElementById('nameplateLaserStatus');
   const loading=document.getElementById('nameplateArtLoading');
   if(!stage||!overlay||!play||!reset||!status)return;
 
