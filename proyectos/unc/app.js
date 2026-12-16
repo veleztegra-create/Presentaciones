@@ -369,33 +369,47 @@
     {station:'Y',name:'INFINITY FX SE GEL CLEAR',title:'Infinity FX SE Gel Clear · Pass 1 of 2',mesh:'122/55',pass:1,total:2,color:'#70becd',layer:4,opacity:.34},
     {station:'Y',name:'INFINITY FX SE GEL CLEAR',title:'Infinity FX SE Gel Clear · Pass 2 of 2',mesh:'157/48',pass:2,total:2,color:'#70becd',layer:4,opacity:.46}
   ];
-  let current=0, timer=null, wipeAnimation=null, bladeAnimation=null, activeLayer=null, activeBlade=null;
+  let current=0, timer=null, wipeAnimation=null, bladeAnimation=null, activeLayer=null, activeBlade=null, activeReveal=null, activeTargetOpacity=null;
   const stopWipe=(complete=true)=>{
-    if(complete&&activeLayer){activeLayer.style.opacity=activeLayer.dataset.targetOpacity||'0';activeLayer.style.clipPath='none';}
+    if(complete&&activeLayer&&activeTargetOpacity!==null)activeLayer.style.opacity=String(activeTargetOpacity);
     if(wipeAnimation){wipeAnimation.cancel();wipeAnimation=null;}
     if(bladeAnimation){bladeAnimation.cancel();bladeAnimation=null;}
     if(activeBlade){activeBlade.remove();activeBlade=null;}
-    activeLayer=null;
+    if(activeReveal){activeReveal.remove();activeReveal=null;}
+    activeLayer=null;activeTargetOpacity=null;
   };
-  const wipe=(layer,target)=>{
+  const wipe=(layer,target,from=0)=>{
     stopWipe(false);
-    layer.style.opacity='0';
-    layer.style.clipPath='inset(0 0 100% 0)';
-    layer.dataset.targetOpacity=String(target);
+    const reveal=layer.cloneNode(false);
+    reveal.removeAttribute('id');
+    reveal.style.display='block';
+    reveal.style.opacity=String((target-from)/(1-from));
+    reveal.style.clipPath='inset(0 0 100% 0)';
+    reveal.style.zIndex='3';
+    reveal.style.pointerEvents='none';
+    layer.style.opacity=String(from);
+    stage.append(reveal);
     const blade=document.createElement('div');
     blade.className='print-squeegee';
     blade.setAttribute('aria-hidden','true');
     const grip=document.createElement('span');grip.className='print-squeegee-grip';
     const edge=document.createElement('span');edge.className='print-squeegee-blade';
     blade.append(grip,edge);stage.append(blade);
-    activeLayer=layer;activeBlade=blade;
-    if(typeof layer.animate!=='function'||typeof blade.animate!=='function'){
-      layer.style.opacity=String(target);layer.style.clipPath='none';blade.remove();activeLayer=null;activeBlade=null;return;
+    activeLayer=layer;activeBlade=blade;activeReveal=reveal;activeTargetOpacity=target;
+    const finish=()=>{
+      if(activeLayer!==layer)return;
+      layer.style.opacity=String(target);
+      reveal.remove();blade.remove();
+      activeLayer=null;activeBlade=null;activeReveal=null;activeTargetOpacity=null;
+      wipeAnimation=null;bladeAnimation=null;
+    };
+    if(typeof reveal.animate!=='function'||typeof blade.animate!=='function'){
+      finish();return;
     }
     const timing={duration:1650,easing:'cubic-bezier(.22,.7,.2,1)',fill:'forwards'};
-    wipeAnimation=layer.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)'}],timing);
+    wipeAnimation=reveal.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)'}],timing);
     bladeAnimation=blade.animate([{transform:'translateY(-18px)'},{transform:'translateY('+String(stage.clientHeight+18)+'px)'}],timing);
-    wipeAnimation.onfinish=()=>{if(activeLayer===layer){layer.style.opacity=String(target);layer.style.clipPath='none';stopWipe(false);}};
+    wipeAnimation.onfinish=finish;
   };
   const render=(animate=false)=>{
     const step=steps[current];
@@ -403,9 +417,11 @@
       const seen=index<=step.layer;
       layer.style.display=seen?'block':'none';
       if(!seen){layer.style.opacity='0';layer.style.clipPath='none';return;}
-      const lastPass=steps.slice(0,current+1).filter(x=>x.layer===index).at(-1);
+      const layerPasses=steps.slice(0,current+1).filter(x=>x.layer===index);
+      const lastPass=layerPasses.at(-1);
       const target=lastPass?lastPass.opacity:0;
-      if(index===step.layer&&animate)wipe(layer,target);
+      const previousPass=layerPasses.length>1?layerPasses[layerPasses.length-2].opacity:0;
+      if(index===step.layer&&animate)wipe(layer,target,previousPass);
       else{layer.style.opacity=String(target);layer.style.clipPath='none';}
     });
     count.textContent='PRINT PASS '+String(current+1).padStart(2,'0')+' / 09';
