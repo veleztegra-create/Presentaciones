@@ -53,7 +53,7 @@
 .sequence-card p{overflow-wrap:anywhere}
 
 /* Screen build: translucent cumulative layers and autoplay control */
-.print-layer{opacity:.72;mix-blend-mode:multiply}
+.print-layer{opacity:.42;mix-blend-mode:multiply}
 /* White Base B must remain visible; multiply turns pure white transparent. */
 .print-layer[data-screen-layer="1"]{mix-blend-mode:normal}
 .print-layer.is-final{opacity:1}
