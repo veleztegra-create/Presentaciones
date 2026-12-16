@@ -89,3 +89,20 @@
 .sleeve-modal-stage img{display:block;width:100%;height:auto;max-height:68vh;object-fit:contain}
 .sleeve-modal-foot{margin:12px 0 0;color:var(--muted);font-size:9px;letter-spacing:.12em}
 @media(max-width:760px){.sleeve-select{min-height:250px}.sleeve-select img{height:225px}.sleeve-modal{padding:13px}.sleeve-modal-stage{min-height:220px}.sleeve-modal-stage img{max-height:65vh}}
+
+
+/* Sleeve screen-print sequence: all inks share the exact same centered pattern register. */
+.sleeve-print-player{margin-top:18px}
+.sleeve-print-stage{position:relative;width:100%;aspect-ratio:1482.91/1919.06;max-height:720px;min-height:390px;overflow:hidden;background:#e9ecef;border-radius:3px;display:flex;align-items:center;justify-content:center}
+.sleeve-print-pattern{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
+.sleeve-ink-layer{position:absolute;inset:0;z-index:2;opacity:0;pointer-events:none;mask-image:url("archivos/mangas/mangas%20sep_mangas.svg");-webkit-mask-image:url("archivos/mangas/mangas%20sep_mangas.svg");mask-size:contain;-webkit-mask-size:contain;mask-position:center;-webkit-mask-position:center;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat;mix-blend-mode:multiply}
+.sleeve-ink-layer[data-sleeve-ink="0"]{background:#68737c}
+.sleeve-ink-layer[data-sleeve-ink="1"]{background:#fff;mix-blend-mode:normal}
+.sleeve-ink-layer[data-sleeve-ink="2"]{background:#dce4e9;mix-blend-mode:normal}
+.sleeve-ink-layer[data-sleeve-ink="3"]{background:#254d86}
+.sleeve-ink-layer[data-sleeve-ink="4"]{background:rgba(112,190,205,.72);mix-blend-mode:screen}
+.sleeve-register-note{padding:12px;border-left:2px solid var(--gold);background:rgba(213,179,106,.07);font-size:11px;line-height:1.65;color:#d7e0e9}
+.sleeve-visual-note{font-size:10px;line-height:1.6;color:var(--muted)}
+.sleeve-print-progress{grid-template-columns:repeat(9,minmax(0,1fr))}
+.sleeve-print-stage .print-squeegee{z-index:5}
+@media(max-width:760px){.sleeve-print-stage{min-height:320px;max-height:560px}.sleeve-print-player .print-player-grid{grid-template-columns:1fr}}
