@@ -95,7 +95,12 @@
 .sleeve-print-player{margin-top:18px}
 .sleeve-print-stage{position:relative;width:100%;aspect-ratio:1482.91/1919.06;max-height:720px;min-height:390px;overflow:hidden;background:#e9ecef;border-radius:3px;display:flex;align-items:center;justify-content:center}
 .sleeve-print-pattern{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
-.sleeve-ink-layer{position:absolute;inset:0;z-index:2;opacity:0;pointer-events:none;mask-image:url("archivos/mangas/mangas%20sep_mangas.svg");-webkit-mask-image:url("archivos/mangas/mangas%20sep_mangas.svg");mask-size:contain;-webkit-mask-size:contain;mask-position:center;-webkit-mask-position:center;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat;mix-blend-mode:multiply}
+.sleeve-ink-layer{position:absolute;inset:0;z-index:2;opacity:0;pointer-events:none;mask-size:contain;-webkit-mask-size:contain;mask-position:center;-webkit-mask-position:center;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat;mix-blend-mode:multiply}
+.sleeve-ink-layer[data-sleeve-ink="0"]{mask-image:url("archivos/mangas/A%20BARRIER%20BASE.svg");-webkit-mask-image:url("archivos/mangas/A%20BARRIER%20BASE.svg")}
+.sleeve-ink-layer[data-sleeve-ink="1"]{mask-image:url("archivos/mangas/B%20POLY%20WHITE.svg");-webkit-mask-image:url("archivos/mangas/B%20POLY%20WHITE.svg")}
+.sleeve-ink-layer[data-sleeve-ink="2"]{mask-image:url("archivos/mangas/1%20POLY%20WHITE.svg");-webkit-mask-image:url("archivos/mangas/1%20POLY%20WHITE.svg")}
+.sleeve-ink-layer[data-sleeve-ink="3"]{mask-image:url("archivos/mangas/4%20VALOUR%20BLUE%204EY.svg");-webkit-mask-image:url("archivos/mangas/4%20VALOUR%20BLUE%204EY.svg")}
+.sleeve-ink-layer[data-sleeve-ink="4"]{mask-image:url("archivos/mangas/Y%20INFINITY%20FX%20SE%20GEL%20CLEAR.svg");-webkit-mask-image:url("archivos/mangas/Y%20INFINITY%20FX%20SE%20GEL%20CLEAR.svg")}
 .sleeve-ink-layer[data-sleeve-ink="0"]{background:#68737c}
 .sleeve-ink-layer[data-sleeve-ink="1"]{background:#fff;mix-blend-mode:normal}
 .sleeve-ink-layer[data-sleeve-ink="2"]{background:#dce4e9;mix-blend-mode:normal}
