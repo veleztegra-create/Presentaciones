@@ -544,3 +544,83 @@
     status.textContent=paths.length?'CUT PATH · READY':'CUT PATH · LOADING';
   });
 })();
+
+
+// Nameplate laser-cut visualization: animate the outlined letter paths from the reference SVG.
+(()=>{
+  const stage=document.getElementById('nameplateArtStage');
+  const overlay=document.getElementById('nameplateCutOverlay');
+  const play=document.getElementById('nameplateCutPlay');
+  const reset=document.getElementById('nameplateCutReset');
+  const status=document.getElementById('nameplateCutStatus');
+  const loading=document.getElementById('nameplateArtLoading');
+  if(!stage||!overlay||!play||!reset||!status)return;
+
+  const source='archivos/referencias/NAMEPLATE.svg';
+  const svgNS='http://www.w3.org/2000/svg';
+  let pathCount=0;
+
+  const resetCut=()=>{
+    overlay.classList.remove('is-cutting');
+    overlay.querySelectorAll('path').forEach(path=>{
+      path.style.animation='none';
+      path.style.strokeDashoffset='1000';
+    });
+    play.setAttribute('aria-pressed','false');
+    play.textContent='▶ RUN LASER CUT';
+    status.textContent='CUT PATH · READY';
+  };
+
+  fetch(source)
+    .then(response=>{if(!response.ok)throw new Error('No se pudo cargar el SVG');return response.text();})
+    .then(markup=>{
+      const parsed=new DOMParser().parseFromString(markup,'image/svg+xml');
+      const sourceSvg=parsed.documentElement;
+      const sourcePaths=[...parsed.querySelectorAll('path.st2')];
+      if(sourceSvg.localName!=='svg'||parsed.querySelector('parsererror')||!sourcePaths.length)throw new Error('No se encontraron los delineados de corte');
+      overlay.setAttribute('viewBox',sourceSvg.getAttribute('viewBox')||'0 0 2850.79 1520.99');
+      sourcePaths.forEach((sourcePath,index)=>{
+        const path=sourcePath.cloneNode(true);
+        path.removeAttribute('class');
+        path.setAttribute('fill','none');
+        path.setAttribute('stroke','#ff4e36');
+        path.setAttribute('stroke-width','5');
+        path.setAttribute('stroke-linecap','round');
+        path.setAttribute('stroke-linejoin','round');
+        path.setAttribute('pathLength','1000');
+        path.style.strokeDasharray='1000';
+        path.style.strokeDashoffset='1000';
+        path.style.setProperty('--cut-index',String(index));
+        path.addEventListener('animationend',()=>{
+          pathCount++;
+          if(pathCount===sourcePaths.length){
+            status.textContent='LASER PATH · COMPLETE';
+            play.textContent='↻ RUN AGAIN';
+            play.setAttribute('aria-pressed','false');
+          }
+        });
+        overlay.append(path);
+      });
+      pathCount=0;
+      if(loading)loading.remove();
+      status.textContent='CUT PATH · '+sourcePaths.length+' OUTLINED VECTORS READY';
+    })
+    .catch(error=>{
+      if(loading)loading.textContent='NAMEPLATE VECTOR COULD NOT LOAD';
+      status.textContent='CUT PATH · VECTOR UNAVAILABLE';
+      console.error(error);
+    });
+
+  play.addEventListener('click',()=>{
+    if(!overlay.querySelector('path'))return;
+    resetCut();
+    pathCount=0;
+    overlay.querySelectorAll('path').forEach(path=>{path.style.animation='';});
+    void overlay.getBoundingClientRect();
+    overlay.classList.add('is-cutting');
+    play.setAttribute('aria-pressed','true');
+    play.textContent='LASER CUTTING…';
+    status.textContent='LASER ACTIVE · FOLLOWING OUTLINES';
+  });
+  reset.addEventListener('click',resetCut);
+})();
