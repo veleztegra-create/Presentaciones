@@ -278,7 +278,7 @@
     playTimer=window.setInterval(advance,2600);
   };
   play.addEventListener('click',()=>{if(playTimer===null)startPlayback();else{stopPlayback();stopWipe(true);}});
-  previous.addEventListener('click',()=>{stopPlayback();stopWipe(true);if(current>0){current--;render();}});
+  previous.addEventListener('click',()=>{stopPlayback();stopWipe(true);if(current>0){current--;lastRenderedIndex=current;render();}});
   next.addEventListener('click',()=>{stopPlayback();stopWipe(true);advance();});
   reset.addEventListener('click',()=>{stopPlayback();stopWipe(false);current=0;lastRenderedIndex=-1;render();});
   render();
