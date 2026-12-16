@@ -466,86 +466,6 @@
 })();
 
 
-// Nameplate: preserve the supplied 15 × 15 in print reference and animate the
-// outlined letter contours as a laser-cut path (no source geometry is altered).
-(()=>{
-  const stage=document.getElementById('nameplateArtStage');
-  const play=document.getElementById('nameplateLaserPlay');
-  const reset=document.getElementById('nameplateLaserReset');
-  const status=document.getElementById('nameplateLaserStatus');
-  const loading=document.getElementById('nameplateArtLoading');
-  if(!stage||!play||!reset||!status)return;
-  let svg=null;
-  let paths=[];
-  let animations=[];
-  const clearAnimations=()=>{
-    animations.forEach(animation=>animation.cancel());
-    animations=[];
-    paths.forEach(path=>{
-      path.style.strokeDasharray='';
-      path.style.strokeDashoffset='';
-      path.classList.remove('nameplate-laser-path');
-    });
-  };
-  fetch('archivos/referencias/NAMEPLATE.svg')
-    .then(response=>{if(!response.ok)throw new Error('HTTP '+response.status);return response.text();})
-    .then(source=>{
-      const parsed=new DOMParser().parseFromString(source,'image/svg+xml');
-      const sourceSvg=parsed.documentElement;
-      if(sourceSvg.localName!=='svg'||parsed.querySelector('parsererror'))throw new Error('SVG inválido');
-      sourceSvg.removeAttribute('width');
-      sourceSvg.removeAttribute('height');
-      sourceSvg.setAttribute('preserveAspectRatio','xMidYMid meet');
-      sourceSvg.setAttribute('role','img');
-      sourceSvg.setAttribute('aria-label','Referencia de nameplate: plasta Blocker y Metallic 877 C con contornos de corte');
-      svg=document.importNode(sourceSvg,true);
-      stage.replaceChildren(svg);
-      paths=[...svg.querySelectorAll('.st2')];
-      if(loading)loading.remove();
-      if(!paths.length)throw new Error('No se encontraron los contornos delineados de corte');
-      status.textContent='CUT PATH · '+paths.length+' VECTOR SEGMENTS READY';
-    })
-    .catch(error=>{
-      if(loading)loading.textContent='NO SE PUDO CARGAR EL SVG · '+error.message;
-      status.textContent='CUT PATH · UNAVAILABLE';
-      play.disabled=true;
-    });
-  play.addEventListener('click',()=>{
-    if(!paths.length)return;
-    clearAnimations();
-    play.disabled=true;
-    status.textContent='LASER CUT · TRACING CONTOURS';
-    const duration=420;
-    paths.forEach((path,index)=>{
-      let length=0;
-      try{length=path.getTotalLength();}catch(_){return;}
-      if(!Number.isFinite(length)||length<=0)return;
-      path.classList.add('nameplate-laser-path');
-      path.style.strokeDasharray=String(length);
-      path.style.strokeDashoffset=String(length);
-      const animation=path.animate(
-        [{strokeDashoffset:String(length)},{strokeDashoffset:'0'}],
-        {duration,delay:index*75,easing:'linear',fill:'forwards'}
-      );
-      animations.push(animation);
-    });
-    const totalDuration=duration+Math.max(0,paths.length-1)*75;
-    window.setTimeout(()=>{
-      paths.forEach(path=>{path.style.strokeDashoffset='0';});
-      animations.forEach(animation=>animation.cancel());
-      animations=[];
-      play.disabled=false;
-      status.textContent='LASER CUT · COMPLETE';
-    },totalDuration+80);
-  });
-  reset.addEventListener('click',()=>{
-    clearAnimations();
-    play.disabled=!paths.length;
-    status.textContent=paths.length?'CUT PATH · READY':'CUT PATH · LOADING';
-  });
-})();
-
-
 // Nameplate laser-cut visualization: animate the outlined letter paths from the reference SVG.
 (()=>{
   const stage=document.getElementById('nameplateArtStage');
@@ -568,7 +488,7 @@
     });
     play.setAttribute('aria-pressed','false');
     play.textContent='▶ RUN LASER CUT';
-    status.textContent='CUT PATH · READY';
+    status.textContent='PRINT ONLY · NO CUT LINES';
   };
 
   fetch(source)
@@ -578,8 +498,20 @@
       const sourceSvg=parsed.documentElement;
       const sourcePaths=[...parsed.querySelectorAll('path.st2')];
       if(sourceSvg.localName!=='svg'||parsed.querySelector('parsererror')||!sourcePaths.length)throw new Error('No se encontraron los delineados de corte');
+
+      sourceSvg.removeAttribute('width');
+      sourceSvg.removeAttribute('height');
+      sourceSvg.setAttribute('preserveAspectRatio','xMidYMid meet');
+      sourceSvg.classList.add('nameplate-source-svg');
+      sourceSvg.setAttribute('aria-label','Plasta impresa de nameplate sin delineados de corte');
+      stage.insertBefore(document.importNode(sourceSvg,true),overlay);
+      if(loading)loading.remove();
+
+      // The source SVG's contour paths stay hidden in the print view.
+      // Separate copies are used only for the subsequent laser animation.
+      const orderedPaths=sourcePaths.map(path=>({path,y:(()=>{try{return path.getBBox().y}catch(_){return 0}})()})).sort((a,b)=>a.y-b.y);
       overlay.setAttribute('viewBox',sourceSvg.getAttribute('viewBox')||'0 0 2850.79 1520.99');
-      sourcePaths.forEach((sourcePath,index)=>{
+      orderedPaths.forEach(({path:sourcePath},index)=>{
         const path=sourcePath.cloneNode(true);
         path.removeAttribute('class');
         path.setAttribute('fill','none');
@@ -593,7 +525,7 @@
         path.style.setProperty('--cut-index',String(index));
         path.addEventListener('animationend',()=>{
           pathCount++;
-          if(pathCount===sourcePaths.length){
+          if(pathCount===orderedPaths.length){
             status.textContent='LASER PATH · COMPLETE';
             play.textContent='↻ RUN AGAIN';
             play.setAttribute('aria-pressed','false');
@@ -602,8 +534,7 @@
         overlay.append(path);
       });
       pathCount=0;
-      if(loading)loading.remove();
-      status.textContent='CUT PATH · '+sourcePaths.length+' OUTLINED VECTORS READY';
+      status.textContent='PRINT COMPLETE · LASER PATH READY';
     })
     .catch(error=>{
       if(loading)loading.textContent='NAMEPLATE VECTOR COULD NOT LOAD';
@@ -620,7 +551,7 @@
     overlay.classList.add('is-cutting');
     play.setAttribute('aria-pressed','true');
     play.textContent='LASER CUTTING…';
-    status.textContent='LASER ACTIVE · FOLLOWING OUTLINES';
+    status.textContent='LASER ACTIVE · CUTTING TOP TO BOTTOM';
   });
   reset.addEventListener('click',resetCut);
 })();
