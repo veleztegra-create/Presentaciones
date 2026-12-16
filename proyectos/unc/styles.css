@@ -111,3 +111,23 @@
 .sleeve-print-progress{grid-template-columns:repeat(9,minmax(0,1fr))}
 .sleeve-print-stage .print-squeegee{z-index:5}
 @media(max-width:760px){.sleeve-print-stage{min-height:320px;max-height:560px}.sleeve-print-player .print-player-grid{grid-template-columns:1fr}}
+
+/* Nameplate print layout and laser-cut path visualization */
+.nameplate-panel{margin-top:8px}
+.nameplate-art-stage{position:relative;width:100%;aspect-ratio:2850.79/1520.99;max-height:650px;overflow:hidden;background:#e8ebed;border-radius:3px;display:flex;align-items:center;justify-content:center}
+.nameplate-art-stage>img{display:block;width:100%;height:100%;object-fit:contain}
+.nameplate-cut-overlay{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.nameplate-cut-overlay path{fill:none;stroke:#ff4e36;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 5px rgba(255,78,54,.8));stroke-dasharray:1000;stroke-dashoffset:1000}
+.nameplate-cut-overlay.is-cutting path{animation:nameplate-laser-draw .72s ease forwards;animation-delay:calc(var(--cut-index)*.035s)}
+@keyframes nameplate-laser-draw{to{stroke-dashoffset:0}}
+.nameplate-art-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#526170;font-size:10px;font-weight:800;letter-spacing:.14em;pointer-events:none}
+.nameplate-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:14px}
+.nameplate-controls button{appearance:none;border:1px solid rgba(213,179,106,.55);background:#0a1b2b;color:var(--gold);padding:11px 14px;font-size:9px;font-weight:800;letter-spacing:.1em;cursor:pointer}
+.nameplate-controls button:hover{background:#24364a;border-color:var(--gold)}
+.nameplate-controls #nameplateCutStatus{font-size:9px;letter-spacing:.13em;color:var(--muted);margin-left:auto}
+.nameplate-process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.nameplate-process-grid>div{padding:17px 15px;background:var(--panel2);border:1px solid var(--line)}
+.nameplate-process-grid .seq-no{margin-bottom:12px}
+.nameplate-process-grid strong{font-size:11px;letter-spacing:.1em;color:var(--gold)}
+.nameplate-process-grid p{font-size:11px;line-height:1.6;color:var(--muted);margin:8px 0 0}
+@media(max-width:760px){.nameplate-art-stage{min-height:190px}.nameplate-process-grid{grid-template-columns:1fr}.nameplate-controls #nameplateCutStatus{width:100%;margin-left:0}}
