@@ -520,7 +520,7 @@
         path.removeAttribute('class');
         path.setAttribute('fill','none');
         path.setAttribute('stroke','#ff4e36');
-        path.setAttribute('stroke-width','5');
+        path.setAttribute('stroke-width','1.8');
         path.setAttribute('stroke-linecap','round');
         path.setAttribute('stroke-linejoin','round');
         path.setAttribute('pathLength','1000');
