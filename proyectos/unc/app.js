@@ -129,9 +129,9 @@
   const finish=document.getElementById('printFinishLabel');
   const loading=document.getElementById('printArtLoading');
   const steps=[
-    {title:'Blocker A · Pass 1 of 3',description:'BLOCKER CHT · primera pasada de la estación A.',color:'#b1b9bd',name:'BLOCKER CHT',note:'Estación A · pasada 1 de 3.',mesh:'110/64',station:'A',pass:1,total:3,layerIndex:0,recipe:'Sin mezcla adicional indicada en la secuencia.'},
-    {title:'Blocker A · Pass 2 of 3',description:'BLOCKER CHT · segunda pasada de la estación A.',color:'#b1b9bd',name:'BLOCKER CHT',note:'Estación A · pasada 2 de 3.',mesh:'122/48',station:'A',pass:2,total:3,layerIndex:0,recipe:'Sin mezcla adicional indicada en la secuencia.'},
-    {title:'Blocker A · Pass 3 of 3',description:'BLOCKER CHT · tercera pasada de la estación A.',color:'#b1b9bd',name:'BLOCKER CHT',note:'Estación A · pasada 3 de 3.',mesh:'157/48',station:'A',pass:3,total:3,layerIndex:0,recipe:'Sin mezcla adicional indicada en la secuencia.'},
+    {title:'Blocker A · Pass 1 of 3',description:'BLOCKER CHT · primera pasada de la estación A.',color:'#858e94',name:'BLOCKER CHT',note:'Estación A · pasada 1 de 3.',mesh:'110/64',station:'A',pass:1,total:3,layerIndex:0,recipe:'Sin mezcla adicional indicada en la secuencia.'},
+    {title:'Blocker A · Pass 2 of 3',description:'BLOCKER CHT · segunda pasada de la estación A.',color:'#858e94',name:'BLOCKER CHT',note:'Estación A · pasada 2 de 3.',mesh:'122/48',station:'A',pass:2,total:3,layerIndex:0,recipe:'Sin mezcla adicional indicada en la secuencia.'},
+    {title:'Blocker A · Pass 3 of 3',description:'BLOCKER CHT · tercera pasada de la estación A.',color:'#858e94',name:'BLOCKER CHT',note:'Estación A · pasada 3 de 3.',mesh:'157/48',station:'A',pass:3,total:3,layerIndex:0,recipe:'Sin mezcla adicional indicada en la secuencia.'},
     {title:'White Base B · Pass 1 of 1',description:'AQUAFLEX MAGNA V2 WHITE · pasada única de la estación B.',color:'#ffffff',name:'AQUAFLEX MAGNA V2 WHITE',note:'Estación B · base blanca exclusiva para los puntos de Field Silver 07R.',mesh:'198/48',station:'B',pass:1,total:1,layerIndex:1,recipe:'Tinta blanca; sin mezcla adicional indicada en la secuencia.'},
     {title:'Positive 1 · Field Silver 07R · Pass 1 of 2',description:'FIELD SILVER 07R · primera pasada del positivo 1.',color:'#b1b9bd',name:'FIELD SILVER 07R',note:'WITH WHITE BASE · La base blanca aplica únicamente a los puntitos de este positivo.',mesh:'157/48',station:'1',pass:1,total:2,layerIndex:2,recipe:'3% CL500 + 5% ECOFLIX'},
     {title:'Positive 1 · Field Silver 07R · Pass 2 of 2',description:'FIELD SILVER 07R · segunda pasada del positivo 1.',color:'#b1b9bd',name:'FIELD SILVER 07R',note:'WITH WHITE BASE · La base blanca aplica únicamente a los puntitos de este positivo.',mesh:'122/48',station:'1',pass:2,total:2,layerIndex:2,recipe:'3% CL500 + 5% ECOFLIX'},
@@ -151,7 +151,10 @@
     const activeLayer=steps[current].layerIndex;
     layers.forEach((layer,index)=>{
       const visible=index<=activeLayer;
+      const completedPasses=steps.slice(0,current+1).filter(step=>step.layerIndex===index).length;
+      const passOpacity=[0,.42,.56,.68][Math.min(completedPasses,3)]||.42;
       layer.hidden=!visible;
+      layer.style.opacity=visible?(current===steps.length-1?'1':index===1?'.72':String(passOpacity)):'';
       layer.classList.toggle('is-final',current===steps.length-1&&visible);
     });
     const step=steps[current];
