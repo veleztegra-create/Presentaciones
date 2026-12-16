@@ -359,8 +359,8 @@
   const finish=document.getElementById('sleevePrintFinish');
   const loading=document.getElementById('sleevePrintLoading');
   const steps=[
-    {station:'A',name:'BARRIER BASE',title:'Barrier Base · Pass 1 of 2',mesh:'122/55',pass:1,total:2,color:'#68737c',layer:0,opacity:.42},
-    {station:'A',name:'BARRIER BASE',title:'Barrier Base · Pass 2 of 2',mesh:'157/48',pass:2,total:2,color:'#68737c',layer:0,opacity:.56},
+    {station:'A',name:'BARRIER BASE',title:'Barrier Base · Pass 1 of 2',mesh:'122/55',pass:1,total:2,color:'#858585',layer:0,opacity:.42},
+    {station:'A',name:'BARRIER BASE',title:'Barrier Base · Pass 2 of 2',mesh:'157/48',pass:2,total:2,color:'#858585',layer:0,opacity:.56},
     {station:'B',name:'POLY WHITE',title:'Poly White · Pass 1 of 2',mesh:'198/48',pass:1,total:2,color:'#ffffff',layer:1,opacity:.48},
     {station:'B',name:'POLY WHITE',title:'Poly White · Pass 2 of 2',mesh:'157/48',pass:2,total:2,color:'#ffffff',layer:1,opacity:.62},
     {station:'1',name:'REF. POLY WHITE',title:'Ref. Poly White · Pass 1 of 1',mesh:'198/48',pass:1,total:1,color:'#dce4e9',layer:2,opacity:.42},
