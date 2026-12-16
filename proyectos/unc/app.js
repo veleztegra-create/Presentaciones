@@ -96,6 +96,22 @@
       // Reserve side gutters for large status labels, aligned beside the two digits.
       svg.setAttribute('viewBox','-190 0 1406 860.76');
       artwork=document.importNode(svg,true);
+      // Preserve the three original artwork fills when the SVG is embedded inline.
+      // Explicit inline fills prevent surrounding page styles from suppressing the gray body.
+      artwork.querySelectorAll('.st0').forEach(shape=>{
+        shape.setAttribute('fill','#8c9091');
+        shape.style.setProperty('fill','#8c9091','important');
+        shape.style.setProperty('opacity','1','important');
+        shape.style.setProperty('display','inline','important');
+      });
+      artwork.querySelectorAll('.st1').forEach(shape=>{
+        shape.setAttribute('fill','#2e3443');
+        shape.style.setProperty('fill','#2e3443','important');
+      });
+      artwork.querySelectorAll('.st2').forEach(shape=>{
+        shape.setAttribute('fill','#b1b9bd');
+        shape.style.setProperty('fill','#b1b9bd','important');
+      });
       createNumberBadges();
       stage.replaceChildren(artwork);
       renderState();
