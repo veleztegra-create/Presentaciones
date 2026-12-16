@@ -95,7 +95,7 @@
 .sleeve-print-player{margin-top:18px}
 .sleeve-print-stage{position:relative;width:100%;aspect-ratio:1482.91/1919.06;max-height:720px;min-height:390px;overflow:hidden;background:#e9ecef;border-radius:3px;display:flex;align-items:center;justify-content:center}
 .sleeve-print-pattern{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
-.sleeve-ink-layer{position:absolute;inset:0;z-index:2;opacity:0;pointer-events:none;mask-mode:alpha;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;mix-blend-mode:multiply}
+.sleeve-ink-layer{position:absolute;inset:0;z-index:2;opacity:0;pointer-events:none;mask-mode:alpha;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;mix-blend-mode:normal}
 .sleeve-ink-layer[data-sleeve-ink="0"]{mask-image:url("archivos/mangas/mask-barrier-base.svg");-webkit-mask-image:url("archivos/mangas/mask-barrier-base.svg")}
 .sleeve-ink-layer[data-sleeve-ink="1"]{mask-image:url("archivos/mangas/mask-poly-white.svg");-webkit-mask-image:url("archivos/mangas/mask-poly-white.svg")}
 .sleeve-ink-layer[data-sleeve-ink="2"]{mask-image:url("archivos/mangas/mask-ref-poly-white.svg");-webkit-mask-image:url("archivos/mangas/mask-ref-poly-white.svg")}
