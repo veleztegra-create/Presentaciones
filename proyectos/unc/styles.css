@@ -150,3 +150,9 @@
 .nameplate-process strong{font-size:11px;letter-spacing:.12em}
 .nameplate-process p{font-size:11px;line-height:1.6;color:var(--muted);margin:7px 0 0}
 @media(max-width:760px){.nameplate-art-stage{min-height:190px}.nameplate-process{grid-template-columns:1fr}}
+
+/* Nameplate: printed field is shown clean; laser contours live only in the overlay. */
+.nameplate-art-stage>.nameplate-source-svg{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+.nameplate-art-stage>.nameplate-source-svg .st2{opacity:0!important;stroke-opacity:0!important;fill-opacity:0!important}
+.nameplate-art-stage>.nameplate-cut-overlay{z-index:2}
+.nameplate-art-stage>.nameplate-art-loading{z-index:3}
