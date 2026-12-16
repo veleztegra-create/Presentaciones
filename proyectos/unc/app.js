@@ -190,6 +190,7 @@
     stage.append(overlay,squeegee);
     wipeOverlay=overlay;
     wipeSqueegee=squeegee;
+    let started=false;
     const finish=()=>{
       if(wipeOverlay!==overlay)return;
       layer.style.opacity=String(toOpacity);
@@ -202,21 +203,37 @@
       wipeTargetLayer=null;
       wipeTargetOpacity=null;
     };
-    if(typeof overlay.animate!=='function'||typeof squeegee.animate!=='function'){
-      finish();
-      return;
+    const startAnimations=()=>{
+      if(started||wipeOverlay!==overlay)return;
+      started=true;
+      if(typeof overlay.animate!=='function'||typeof squeegee.animate!=='function'){
+        finish();
+        return;
+      }
+      const timing={duration:1650,easing:'cubic-bezier(.22,.7,.2,1)',fill:'both'};
+      wipeAnimation=overlay.animate(
+        [{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)'}],
+        timing
+      );
+      squeegeeAnimation=squeegee.animate(
+        [{transform:'translateY(-18px)'},{transform:'translateY('+String(stage.clientHeight+18)+'px)'}],
+        timing
+      );
+      wipeAnimation.onfinish=finish;
+      squeegeeAnimation.onfinish=finish;
+      wipeAnimation.oncancel=()=>{};
+      squeegeeAnimation.oncancel=()=>{};
+    };
+    // Wait until the new screen image is decoded so the squeegee and ink reveal
+    // begin together, rather than letting the blade pass over a blank image.
+    if(typeof overlay.decode==='function'){
+      overlay.decode().then(startAnimations).catch(startAnimations);
+    }else if(overlay.complete){
+      startAnimations();
+    }else{
+      overlay.addEventListener('load',startAnimations,{once:true});
+      overlay.addEventListener('error',startAnimations,{once:true});
     }
-    const timing={duration:1650,easing:'cubic-bezier(.22,.7,.2,1)',fill:'both'};
-    wipeAnimation=overlay.animate(
-      [{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)'}],
-      timing
-    );
-    squeegeeAnimation=squeegee.animate(
-      [{transform:'translateY(-18px)'},{transform:'translateY('+String(stage.clientHeight+18)+'px)'}],
-      timing
-    );
-    wipeAnimation.onfinish=finish;
-    wipeAnimation.oncancel=()=>{};
   };
   const render=()=>{
     const step=steps[current];
