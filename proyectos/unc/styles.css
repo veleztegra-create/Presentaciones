@@ -117,8 +117,8 @@
 .nameplate-art-stage{position:relative;width:100%;aspect-ratio:2850.79/1520.99;max-height:650px;overflow:hidden;background:#e8ebed;border-radius:3px;display:flex;align-items:center;justify-content:center}
 .nameplate-art-stage>img{display:block;width:100%;height:100%;object-fit:contain}
 .nameplate-cut-overlay{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.nameplate-cut-overlay path{fill:none;stroke:#ff4e36;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 5px rgba(255,78,54,.8));stroke-dasharray:1000;stroke-dashoffset:1000}
-.nameplate-cut-overlay.is-cutting path{animation:nameplate-laser-draw .72s ease forwards;animation-delay:calc(var(--cut-index)*.035s)}
+.nameplate-cut-overlay path{fill:none;stroke:#ff4e36;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 2px rgba(255,78,54,.55));stroke-dasharray:1000;stroke-dashoffset:1000}
+.nameplate-cut-overlay.is-cutting path{animation:nameplate-laser-draw 1.15s ease forwards;animation-delay:calc(var(--cut-index)*.065s)}
 @keyframes nameplate-laser-draw{to{stroke-dashoffset:0}}
 .nameplate-art-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#526170;font-size:10px;font-weight:800;letter-spacing:.14em;pointer-events:none}
 .nameplate-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:14px}
