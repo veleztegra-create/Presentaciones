@@ -239,7 +239,7 @@
   };
   const startPlayback=()=>{
     if(playTimer!==null)return;
-    if(current===steps.length-1){current=0;render();}
+    if(current===steps.length-1){current=0;lastRenderedIndex=-1;render();}
     play.textContent='Ⅱ PAUSE';
     play.setAttribute('aria-pressed','true');
     playTimer=window.setInterval(advance,1800);
@@ -247,6 +247,6 @@
   play.addEventListener('click',()=>playTimer===null?startPlayback():stopPlayback());
   previous.addEventListener('click',()=>{stopPlayback();if(current>0){current--;render();}});
   next.addEventListener('click',()=>{stopPlayback();advance();});
-  reset.addEventListener('click',()=>{stopPlayback();current=0;render();});
+  reset.addEventListener('click',()=>{stopPlayback();current=0;lastRenderedIndex=-1;render();});
   render();
 })();
