@@ -249,13 +249,14 @@
       layer.hidden=!visible;
       layer.classList.toggle('is-final',final&&visible);
       if(!visible){layer.style.opacity='';return;}
-      if(final){layer.style.opacity='1';return;}
+      // Keep earlier inks fully visible, but let the last active screen finish its own squeegee pass.
+      if(final&&index<activeLayer){layer.style.opacity='1';return;}
       if(index<activeLayer){
         const passes=steps.slice(0,current+1).filter(item=>item.layerIndex===index).length;
         layer.style.opacity=index===1?'.72':String(opacityForPass(passes));
       }else{
         const fromOpacity=activeLayer===1?0:opacityForPass(Math.max(0,completedPasses-1));
-        const toOpacity=activeLayer===1?.72:opacityForPass(completedPasses);
+        const toOpacity=final?1:(activeLayer===1?.72:opacityForPass(completedPasses));
         if(shouldWipe)playWipe(layer,step,fromOpacity,toOpacity);
         else layer.style.opacity=String(toOpacity);
       }
