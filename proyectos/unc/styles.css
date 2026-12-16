@@ -61,3 +61,6 @@
 .print-controls .print-play[aria-pressed="true"]{background:#35465a;color:#fff}
 .print-progress{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
 .print-progress span{min-width:0}
+
+/* Top-to-bottom squeegee pass overlay */
+.print-wipe-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;z-index:6;clip-path:inset(0 0 100% 0);will-change:clip-path}
