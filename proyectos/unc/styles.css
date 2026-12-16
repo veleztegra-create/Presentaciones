@@ -54,6 +54,8 @@
 
 /* Screen build: translucent cumulative layers and autoplay control */
 .print-layer{opacity:.72;mix-blend-mode:multiply}
+/* White Base B must remain visible; multiply turns pure white transparent. */
+.print-layer[data-screen-layer="1"]{mix-blend-mode:normal}
 .print-layer.is-final{opacity:1}
 .print-controls .print-play{border-color:rgba(213,179,106,.75);color:var(--gold);min-width:88px}
 .print-controls .print-play[aria-pressed="true"]{background:#35465a;color:#fff}
