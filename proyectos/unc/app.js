@@ -266,6 +266,14 @@
     layer.addEventListener('load',resolve,{once:true});
     layer.addEventListener('error',resolve,{once:true});
   }))).then(()=>{if(loading)loading.remove();});
+  const stopPlayback=()=>{
+    if(playTimer!==null){
+      window.clearInterval(playTimer);
+      playTimer=null;
+    }
+    play.textContent='▶ PLAY';
+    play.setAttribute('aria-pressed','false');
+  };
   const advance=()=>{
     if(current<steps.length-1){current++;render();}
     if(current===steps.length-1)stopPlayback();
