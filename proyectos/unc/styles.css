@@ -69,3 +69,23 @@
 .print-squeegee{position:absolute;left:3%;width:94%;height:12px;top:0;z-index:7;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(12,20,28,.38));will-change:transform}
 .print-squeegee-grip{position:absolute;left:34%;right:34%;top:-19px;height:20px;border:1px solid rgba(42,52,62,.85);border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,#aeb8bf 0%,#687580 38%,#3e4b56 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 1px 2px rgba(0,0,0,.3)}
 .print-squeegee-blade{position:absolute;left:0;right:0;bottom:0;height:7px;border:1px solid #303943;border-radius:1px;background:linear-gradient(180deg,#4b5660 0%,#202a33 65%,#111a22 100%);box-shadow:0 1px 0 rgba(255,255,255,.45)}
+
+
+/* Individual sleeve inspection */
+.sleeve-select{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:310px;padding:12px;border:1px solid rgba(220,235,248,.14);border-radius:3px;background:#e8ebed;cursor:zoom-in;overflow:hidden}
+.sleeve-select img{display:block;width:100%;height:290px;object-fit:contain;transition:transform .25s ease}
+.sleeve-select:hover img,.sleeve-select:focus-visible img{transform:scale(1.035)}
+.sleeve-select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.sleeve-select-hint{position:absolute;right:10px;bottom:10px;padding:7px 9px;background:rgba(7,19,33,.88);color:#f2f6fa;font-size:8px;font-weight:800;letter-spacing:.13em}
+.sleeve-symmetry-note{margin-top:16px}
+.sleeve-art-warning{margin:12px 0 0;padding:12px 14px;border-left:2px solid var(--accent);background:rgba(232,91,50,.07);font-size:11px;line-height:1.65;color:#d5c2b9}
+.sleeve-modal{width:min(1100px,94vw);max-width:none;max-height:92vh;padding:20px;border:1px solid rgba(220,235,248,.2);border-radius:5px;background:#0b1c2c;color:var(--text);box-shadow:0 24px 90px rgba(0,0,0,.65)}
+.sleeve-modal::backdrop{background:rgba(2,8,15,.82);backdrop-filter:blur(5px)}
+.sleeve-modal-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:14px}
+.sleeve-modal-head span{font-size:9px;letter-spacing:.16em;color:var(--gold);font-weight:800}
+.sleeve-modal-head h3{font-size:clamp(20px,3vw,30px);letter-spacing:-.03em;margin:5px 0 0}
+.sleeve-modal-close{width:38px;height:38px;flex:none;border:1px solid var(--line);background:#10243a;color:var(--text);font-size:27px;line-height:1;cursor:pointer}
+.sleeve-modal-stage{display:flex;align-items:center;justify-content:center;min-height:300px;max-height:72vh;padding:12px;background:#e8ebed;border-radius:3px;overflow:auto}
+.sleeve-modal-stage img{display:block;width:100%;height:auto;max-height:68vh;object-fit:contain}
+.sleeve-modal-foot{margin:12px 0 0;color:var(--muted);font-size:9px;letter-spacing:.12em}
+@media(max-width:760px){.sleeve-select{min-height:250px}.sleeve-select img{height:225px}.sleeve-modal{padding:13px}.sleeve-modal-stage{min-height:220px}.sleeve-modal-stage img{max-height:65vh}}
