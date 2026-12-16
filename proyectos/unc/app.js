@@ -338,3 +338,113 @@
   closeButton.addEventListener('click',close);
   modal.addEventListener('click',event=>{if(event.target===modal)close();});
 })();
+
+ 
+// Sleeve print sequence: nine consecutive passes, all registered to one fixed center pattern.
+(()=>{
+  const stage=document.getElementById('sleevePrintStage');
+  if(!stage)return;
+  const layers=[...stage.querySelectorAll('[data-sleeve-ink]')];
+  const count=document.getElementById('sleevePrintCount');
+  const title=document.getElementById('sleevePrintTitle');
+  const description=document.getElementById('sleevePrintDescription');
+  const chip=document.getElementById('sleevePrintChip');
+  const ink=document.getElementById('sleevePrintInk');
+  const details=document.getElementById('sleevePrintMeshDetails');
+  const previous=document.getElementById('sleevePrintPrev');
+  const play=document.getElementById('sleevePrintPlay');
+  const next=document.getElementById('sleevePrintNext');
+  const reset=document.getElementById('sleevePrintReset');
+  const progress=[...document.querySelectorAll('#sleevePrintProgress span')];
+  const finish=document.getElementById('sleevePrintFinish');
+  const loading=document.getElementById('sleevePrintLoading');
+  const steps=[
+    {station:'A',name:'BARRIER BASE',title:'Barrier Base · Pass 1 of 2',mesh:'122/55',pass:1,total:2,color:'#68737c',layer:0,opacity:.42},
+    {station:'A',name:'BARRIER BASE',title:'Barrier Base · Pass 2 of 2',mesh:'157/48',pass:2,total:2,color:'#68737c',layer:0,opacity:.56},
+    {station:'B',name:'POLY WHITE',title:'Poly White · Pass 1 of 2',mesh:'198/48',pass:1,total:2,color:'#ffffff',layer:1,opacity:.48},
+    {station:'B',name:'POLY WHITE',title:'Poly White · Pass 2 of 2',mesh:'157/48',pass:2,total:2,color:'#ffffff',layer:1,opacity:.62},
+    {station:'1',name:'REF. POLY WHITE',title:'Ref. Poly White · Pass 1 of 1',mesh:'198/48',pass:1,total:1,color:'#dce4e9',layer:2,opacity:.42},
+    {station:'4',name:'VALOUR BLUE 4EY',title:'Valour Blue 4EY · Pass 1 of 2',mesh:'198/48',pass:1,total:2,color:'#254d86',layer:3,opacity:.42},
+    {station:'4',name:'VALOUR BLUE 4EY',title:'Valour Blue 4EY · Pass 2 of 2',mesh:'157/48',pass:2,total:2,color:'#254d86',layer:3,opacity:.56},
+    {station:'Y',name:'INFINITY FX SE GEL CLEAR',title:'Infinity FX SE Gel Clear · Pass 1 of 2',mesh:'122/55',pass:1,total:2,color:'#70becd',layer:4,opacity:.34},
+    {station:'Y',name:'INFINITY FX SE GEL CLEAR',title:'Infinity FX SE Gel Clear · Pass 2 of 2',mesh:'157/48',pass:2,total:2,color:'#70becd',layer:4,opacity:.46}
+  ];
+  let current=0, timer=null, wipeAnimation=null, bladeAnimation=null, activeLayer=null, activeBlade=null;
+  const stopWipe=(complete=true)=>{
+    if(complete&&activeLayer){activeLayer.style.opacity=activeLayer.dataset.targetOpacity||'0';activeLayer.style.clipPath='none';}
+    if(wipeAnimation){wipeAnimation.cancel();wipeAnimation=null;}
+    if(bladeAnimation){bladeAnimation.cancel();bladeAnimation=null;}
+    if(activeBlade){activeBlade.remove();activeBlade=null;}
+    activeLayer=null;
+  };
+  const wipe=(layer,target)=>{
+    stopWipe(false);
+    layer.style.opacity='0';
+    layer.style.clipPath='inset(0 0 100% 0)';
+    layer.dataset.targetOpacity=String(target);
+    const blade=document.createElement('div');
+    blade.className='print-squeegee';
+    blade.setAttribute('aria-hidden','true');
+    const grip=document.createElement('span');grip.className='print-squeegee-grip';
+    const edge=document.createElement('span');edge.className='print-squeegee-blade';
+    blade.append(grip,edge);stage.append(blade);
+    activeLayer=layer;activeBlade=blade;
+    if(typeof layer.animate!=='function'||typeof blade.animate!=='function'){
+      layer.style.opacity=String(target);layer.style.clipPath='none';blade.remove();activeLayer=null;activeBlade=null;return;
+    }
+    const timing={duration:1650,easing:'cubic-bezier(.22,.7,.2,1)',fill:'forwards'};
+    wipeAnimation=layer.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)'}],timing);
+    bladeAnimation=blade.animate([{transform:'translateY(-18px)'},{transform:'translateY('+String(stage.clientHeight+18)+'px)'}],timing);
+    wipeAnimation.onfinish=()=>{if(activeLayer===layer){layer.style.opacity=String(target);layer.style.clipPath='none';stopWipe(false);}};
+  };
+  const render=(animate=false)=>{
+    const step=steps[current];
+    layers.forEach((layer,index)=>{
+      const seen=index<=step.layer;
+      layer.style.display=seen?'block':'none';
+      if(!seen){layer.style.opacity='0';layer.style.clipPath='none';return;}
+      const lastPass=steps.slice(0,current+1).filter(x=>x.layer===index).at(-1);
+      const target=lastPass?lastPass.opacity:0;
+      if(index===step.layer&&animate)wipe(layer,target);
+      else{layer.style.opacity=String(target);layer.style.clipPath='none';}
+    });
+    count.textContent='PRINT PASS '+String(current+1).padStart(2,'0')+' / 09';
+    title.textContent=step.title;
+    description.textContent='Estación '+step.station+' · pasada '+step.pass+' de '+step.total+'. Aplicación sobre el mismo registro central.';
+    chip.style.background=step.color;
+    ink.textContent=step.name;
+    details.replaceChildren();
+    const heading=document.createElement('p');heading.className='mesh-heading';heading.textContent='STATION '+step.station+' · PASS '+step.pass+' OF '+step.total;
+    const list=document.createElement('div');list.className='mesh-list';
+    const tag=document.createElement('span');tag.className='mesh-tag';tag.textContent='MESH '+step.mesh;list.append(tag);
+    const recipe=document.createElement('p');recipe.className='mesh-recipe';recipe.textContent='INK ADDITIVES · No additive information supplied for this station.';
+    details.append(heading,list,recipe);
+    previous.disabled=current===0;
+    next.disabled=current===steps.length-1;
+    next.textContent=current===steps.length-2?'SHOW FINISHED SLEEVE SEQUENCE →':'NEXT PRINT PASS →';
+    progress.forEach((item,index)=>item.classList.toggle('active',index<=current));
+    finish.hidden=current!==steps.length-1;
+  };
+  const stopPlayback=()=>{
+    if(timer!==null){clearInterval(timer);timer=null;}
+    play.textContent='▶ PLAY';play.setAttribute('aria-pressed','false');
+  };
+  const advance=()=>{
+    if(current<steps.length-1){current++;render(true);}
+    if(current===steps.length-1)stopPlayback();
+  };
+  const startPlayback=()=>{
+    if(timer!==null)return;
+    if(current===steps.length-1){current=0;stopWipe(false);render(false);}
+    play.textContent='Ⅱ PAUSE';play.setAttribute('aria-pressed','true');
+    timer=window.setInterval(advance,2600);
+  };
+  play.addEventListener('click',()=>{if(timer===null)startPlayback();else{stopPlayback();stopWipe(true);}});
+  previous.addEventListener('click',()=>{stopPlayback();stopWipe(true);if(current>0){current--;render(false);}});
+  next.addEventListener('click',()=>{stopPlayback();stopWipe(true);if(current<steps.length-1){current++;render(false);}});
+  reset.addEventListener('click',()=>{stopPlayback();stopWipe(false);current=0;render(false);});
+  const pattern=stage.querySelector('.sleeve-print-pattern');
+  if(pattern&&pattern.complete&&pattern.naturalWidth&&loading)loading.remove();
+  else if(pattern&&loading){pattern.addEventListener('load',()=>loading.remove(),{once:true});pattern.addEventListener('error',()=>loading.remove(),{once:true});}
+  render(false);
+})();
