@@ -146,19 +146,29 @@
   let squeegeeAnimation=null;
   let wipeOverlay=null;
   let wipeSqueegee=null;
+  let wipeTargetLayer=null;
+  let wipeTargetOpacity=null;
   let lastRenderedIndex=-1;
   const opacityForPass=pass=>[0,.42,.56,.68][Math.min(pass,3)]||.42;
-  const stopWipe=()=>{
+  const stopWipe=(complete=true)=>{
+    if(complete&&wipeTargetLayer&&wipeTargetOpacity!==null){
+      wipeTargetLayer.style.opacity=String(wipeTargetOpacity);
+    }
     if(wipeAnimation){wipeAnimation.cancel();wipeAnimation=null;}
     if(squeegeeAnimation){squeegeeAnimation.cancel();squeegeeAnimation=null;}
     if(wipeOverlay){wipeOverlay.remove();wipeOverlay=null;}
     if(wipeSqueegee){wipeSqueegee.remove();wipeSqueegee=null;}
+    wipeTargetLayer=null;
+    wipeTargetOpacity=null;
   };
   const playWipe=(layer,step,fromOpacity,toOpacity)=>{
-    stopWipe();
+    stopWipe(false);
+    wipeTargetLayer=layer;
+    wipeTargetOpacity=toOpacity;
     const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(reduced||toOpacity<=fromOpacity){
       layer.style.opacity=String(toOpacity);
+      wipeTargetLayer=null;wipeTargetOpacity=null;
       return;
     }
     layer.style.opacity=String(fromOpacity);
@@ -189,12 +199,14 @@
       wipeSqueegee=null;
       wipeAnimation=null;
       squeegeeAnimation=null;
+      wipeTargetLayer=null;
+      wipeTargetOpacity=null;
     };
     if(typeof overlay.animate!=='function'||typeof squeegee.animate!=='function'){
       finish();
       return;
     }
-    const timing={duration:1250,easing:'cubic-bezier(.2,.65,.25,1)',fill:'both'};
+    const timing={duration:1650,easing:'cubic-bezier(.22,.7,.2,1)',fill:'both'};
     wipeAnimation=overlay.animate(
       [{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)'}],
       timing
@@ -263,11 +275,11 @@
     if(current===steps.length-1){current=0;lastRenderedIndex=-1;render();}
     play.textContent='Ⅱ PAUSE';
     play.setAttribute('aria-pressed','true');
-    playTimer=window.setInterval(advance,1800);
+    playTimer=window.setInterval(advance,2600);
   };
-  play.addEventListener('click',()=>playTimer===null?startPlayback():stopPlayback());
-  previous.addEventListener('click',()=>{stopPlayback();if(current>0){current--;render();}});
-  next.addEventListener('click',()=>{stopPlayback();advance();});
-  reset.addEventListener('click',()=>{stopPlayback();current=0;lastRenderedIndex=-1;render();});
+  play.addEventListener('click',()=>{if(playTimer===null)startPlayback();else{stopPlayback();stopWipe(true);}});
+  previous.addEventListener('click',()=>{stopPlayback();stopWipe(true);if(current>0){current--;render();}});
+  next.addEventListener('click',()=>{stopPlayback();stopWipe(true);advance();});
+  reset.addEventListener('click',()=>{stopPlayback();stopWipe(false);current=0;lastRenderedIndex=-1;render();});
   render();
 })();
